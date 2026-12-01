@@ -126,6 +126,7 @@ class ExperimentRunner(Node):
         self.recoveries = 0
         self.recording = False
         self.goal_handle = None            # active Nav2 goal (cancelled on Ctrl+C)
+        self.last_scan = self.last_odom = 0.0   # wall time of the last message
         self.samples = []
         self.t0 = None
         self.cued = False
@@ -138,6 +139,7 @@ class ExperimentRunner(Node):
 
     # ── sensors ─────────────────────────────────────────────────────────────
     def _on_scan(self, m: LaserScan):
+        self.last_scan = time.time()
         half = math.radians(self.g('front_half_angle'))
         front, allr = float('inf'), float('inf')
         a = m.angle_min
@@ -154,6 +156,7 @@ class ExperimentRunner(Node):
         self.cmd = (m.linear.x, m.angular.z)
 
     def _on_odom(self, m: Odometry):
+        self.last_odom = time.time()
         self.odom = (m.twist.twist.linear.x, m.twist.twist.angular.z)
 
     def robot_pose(self):
@@ -197,11 +200,15 @@ class ExperimentRunner(Node):
             print('\a', end='', flush=True)
 
     # ── Nav2 helpers ────────────────────────────────────────────────────────
+    def robot_data_ok(self, max_age=1.0):
+        now = time.time()
+        return now - self.last_odom < max_age and now - self.last_scan < max_age
+
     def controller_name(self):
         if self.g('controller_label'):
             return self.g('controller_label')
         cli = self.create_client(GetParameters, '/controller_server/get_parameters')
-        if not cli.wait_for_service(timeout_sec=5.0):
+        if not cli.wait_for_service(timeout_sec=30.0):
             return 'unknown'
         fut = cli.call_async(GetParameters.Request(names=['FollowPath.plugin']))
         t_end = time.time() + 5.0
@@ -309,6 +316,11 @@ class ExperimentRunner(Node):
             print('Nav2 navigate_to_pose not available — is navigation.launch.py running?')
             return
         ctrl = self.controller_name()
+        if ctrl == 'unknown':
+            print('Cannot read the controller from /controller_server (Nav2 still starting?).\n'
+                  'Wait until RViz shows the map, then start again '
+                  '(or pass -p controller_label:=dwb|mppi).')
+            return
         case = g('case')
         out_dir = os.path.join(os.path.expanduser(g('results_dir')), f'{ctrl}_{case}')
         os.makedirs(out_dir, exist_ok=True)
@@ -328,12 +340,20 @@ class ExperimentRunner(Node):
                         f'i = re-send initial pose first, q = quit: ').strip().lower()
             if ans == 'q':
                 break
+            if not self.robot_data_ok():
+                print('  !! no /odom or /scan from the robot in the last second '
+                      '(WiFi / bringup?) - not started')
+                continue
             if need_init or ans == 'i':
                 print('initial pose -> start (robot must be on the tape)')
                 self.set_initial_pose()
                 need_init = False
             print('driving ...')
             status, t_total = self.navigate(g('goal'), record=True)
+            if status == 'REJECTED':
+                print('  !! Nav2 rejected the goal (not active yet / not localized) - not saved, '
+                      'same run number again')
+                continue
             m = self.metrics(status, t_total)
             m.update(run=run, controller=ctrl, case=case, stamp=time.strftime('%Y-%m-%d %H:%M:%S'))
             note = input(f'  {status}  {t_total:.1f} s  max|lat| {m.get("max_abs_lat")} m  '
