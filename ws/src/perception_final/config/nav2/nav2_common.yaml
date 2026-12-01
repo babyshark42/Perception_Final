@@ -252,8 +252,8 @@ local_costmap:
           obstacle_min_range: 0.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        inflation_radius: 0.35           # FINAL
-        cost_scaling_factor: 5.0         # FINAL
+        inflation_radius: 0.20           # FINAL (0.35 -> 0.20 on 2026-12-01: 77 cm corridor + box,
+        cost_scaling_factor: 10.0        #  MPPI found no acceptable path; same for both controllers)
       always_send_full_costmap: True
 
 global_costmap:
@@ -290,6 +290,6 @@ global_costmap:
           obstacle_min_range: 0.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        inflation_radius: 0.35           # FINAL
-        cost_scaling_factor: 5.0         # FINAL
+        inflation_radius: 0.20           # FINAL (0.35 -> 0.20 on 2026-12-01: 77 cm corridor + box,
+        cost_scaling_factor: 10.0        #  MPPI found no acceptable path; same for both controllers)
       always_send_full_costmap: True

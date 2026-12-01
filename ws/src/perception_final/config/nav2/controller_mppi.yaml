@@ -71,8 +71,8 @@ controller_server:
         collision_cost: 10000.0         # trajectory that hits something
         collision_margin_distance: 0.1  # extra margin [m]
         near_goal_distance: 0.5
-        inflation_radius: 0.35          # MUST match nav2_common.yaml inflation_layer
-        cost_scaling_factor: 5.0        # MUST match nav2_common.yaml inflation_layer
+        inflation_radius: 0.20          # MUST match nav2_common.yaml inflation_layer
+        cost_scaling_factor: 10.0       # MUST match nav2_common.yaml inflation_layer
       GoalCritic:                       # end of trajectory near the goal (when close)
         enabled: true
         cost_power: 1
