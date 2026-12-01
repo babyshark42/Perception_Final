@@ -1,0 +1,2 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+10,mppi,static,2026-12-01 16:37:12,SUCCEEDED,42.99,15.45,5.486,0.086,0.065,-21.108,0.318,0.155,0,4,0.14,add object
