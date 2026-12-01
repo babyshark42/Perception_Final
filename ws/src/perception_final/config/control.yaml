@@ -29,6 +29,10 @@ drive_controller:
     stamped_cmd_vel: false  # true if `ros2 topic info /cmd_vel -v` shows TwistStamped
     test_w_bias: 0.0        # Gazebo only: add constant w to fake unequal wheels. Real robot: 0
 
+    # SAFETY (first mapping run: WiFi delay 2-3 s -> PID over-corrected -> robot spun by itself)
+    max_correction: 0.3     # [rad/s] the PID may change w by at most this much
+    feedback_timeout: 0.3   # [s] EKF not updated for this long -> PASS mode (no correction)
+
     manual_topic: /cmd_vel_manual   # teleop: ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
     auto_topic: /cmd_vel_auto       # Nav2 velocity_smoother output
     odom_topic: /ekf/odom

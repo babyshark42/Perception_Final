@@ -7,9 +7,9 @@ Starts (on the PC; the robot runs turtlebot3_bringup + camera itself):
   drive_controller  /cmd_vel_manual -> /cmd_vel        [control / PID] (use_pid)
   rviz2                                                 (rviz)
 
-Drive with teleop (straight lines are held by the PID when use_pid:=true):
-  ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
-  (use_pid:=false -> plain `teleop_keyboard` publishing /cmd_vel)
+Drive with teleop:
+  use_pid:=false (default): ros2 run turtlebot3_teleop teleop_keyboard
+  use_pid:=true:            ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
 
 Save the map when done:
   ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/<name>
@@ -31,7 +31,9 @@ def generate_launch_description():
     rviz = LaunchConfiguration('rviz')
 
     return LaunchDescription([
-        DeclareLaunchArgument('use_pid', default_value='true',
+        # false by default: a human driving the teleop corrects the heading anyway,
+        # and over a slow WiFi the PID made the robot spin (first mapping run).
+        DeclareLaunchArgument('use_pid', default_value='false',
                               description='EKF + drive_controller between teleop and robot'),
         DeclareLaunchArgument('rviz', default_value='true'),
 

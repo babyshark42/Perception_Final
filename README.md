@@ -66,15 +66,20 @@ ros2 launch turtlebot3_bringup robot.launch.py
 ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:="/dev/video0" \
   -p image_size:="[320,240]" -p time_per_frame:="[1,10]" -p image_raw.jpeg_quality:=60
 
-# คอม T1: scan_fix + slam_toolbox + EKF + PID + RViz
+# คอม T1: scan_fix + slam_toolbox + RViz (PID ปิดไว้ ดูหมายเหตุด้านล่าง)
 ros2 launch perception_final mapping.launch.py
-# คอม T2: ขับ (ผ่าน PID → วิ่งตรงเมื่อไม่กดเลี้ยว)
-ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
+# คอม T2: ขับตรงเข้าหุ่น
+ros2 run turtlebot3_teleop teleop_keyboard
 # คอม T3: อัด bag ไว้ (ภาพ + scan + odom + tf)
 tools/record_bag.sh mapping
 # เสร็จแล้วบันทึก map
 ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/l_field
 ```
+
+**หมายเหตุ (เก็บ map ครั้งแรก 1 ธ.ค.):** หุ่นหมุนเองไปมาถึง ±150° เพราะ WiFi หน่วง 2–3 s
+(วัดจาก bag: คำสั่ง `/cmd_vel` → gyro ตอบสนองช้า 2.0–2.9 s) ทำให้ PID โหมด HOLD แก้ทิศเกินไปเรื่อยๆ จนแกว่งหมุน
+แก้: ปิด PID ตอนเก็บ map เป็นค่าเริ่มต้น, เพิ่ม `max_correction` (จำกัดแรงแก้) และ `feedback_timeout`
+(ข้อมูล EKF ค้าง → ไม่แก้) ใน `config/control.yaml`
 
 เทคนิค: ขับช้าๆ ให้เห็นทุกมุม วนกลับมาที่จุดเริ่มเพื่อให้เกิด loop closure และระวังอย่าให้คนเดินเข้าไปใน scan
 

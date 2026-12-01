@@ -30,6 +30,15 @@ Subscribes: /cmd_vel_manual, /cmd_vel_auto (geometry_msgs/Twist), /ekf/odom (nav
 Publishes:  /cmd_vel (Twist, or TwistStamped if stamped_cmd_vel)
             /drive_controller/debug  std_msgs/Float64MultiArray  fields = DEBUG_FIELDS
 
+SAFETY (added after the first mapping run, 2026-12-01): over a congested WiFi
+the robot answered commands 2-3 s late; the heading PID then over-corrected,
+the error grew and the robot spun +-150 deg by itself. Two guards:
+  max_correction    the PID may change w by at most this much [rad/s]
+  feedback_timeout  if the EKF state has not advanced for this long [s]
+                    (odom/imu stuck on WiFi) -> PASS mode, no correction
+A feedback loop cannot work with seconds of delay: fix the network first
+(fewer subscribers to robot topics, camera off when not needed).
+
 Gains can be changed live, e.g.
   ros2 param set /drive_controller heading_gains "[3.0, 0.5, 0.0]"
   ros2 param set /drive_controller enable_correction false
@@ -46,7 +55,8 @@ from perception_final.common.utils import Pid, clamp, spin_node, wrap, yaw_from_
 # order of values in /drive_controller/debug
 DEBUG_FIELDS = ['mode', 'v_ref', 'w_ref', 'v_out', 'w_out', 'yaw', 'hold_yaw', 'heading_err', 'w_meas']
 MODE_ID = {'STOP': 0, 'HOLD': 1, 'RATE': 2, 'PASS': 3}
-LIVE_PARAMS = ('enable_correction', 'heading_gains', 'rate_gains', 'hold_on_auto', 'test_w_bias')
+LIVE_PARAMS = ('enable_correction', 'heading_gains', 'rate_gains', 'hold_on_auto', 'test_w_bias',
+               'max_correction', 'feedback_timeout')
 
 
 class DriveControllerNode(Node):
@@ -65,6 +75,8 @@ class DriveControllerNode(Node):
         p('hold_on_auto', False)           # also lock heading when Nav2 says w=0
         p('stamped_cmd_vel', False)        # true if the robot expects TwistStamped
         p('test_w_bias', 0.0)              # add constant w (simulate bad wheels, sim only)
+        p('max_correction', 0.3)           # [rad/s] PID may change w by at most this
+        p('feedback_timeout', 0.3)         # [s] EKF not updated this long -> PASS (no correction)
         p('manual_topic', '/cmd_vel_manual')
         p('auto_topic', '/cmd_vel_auto')
         p('odom_topic', '/ekf/odom')
@@ -79,12 +91,16 @@ class DriveControllerNode(Node):
         self.hold_on_auto = g('hold_on_auto')
         self.stamped = g('stamped_cmd_vel')
         self.test_w_bias = g('test_w_bias')
+        self.max_corr = g('max_correction')
+        self.fb_timeout = g('feedback_timeout')
         self.heading_pid = Pid(*g('heading_gains'), out_limit=1.0, i_limit=0.5)
         self.rate_pid = Pid(*g('rate_gains'), out_limit=1.0, i_limit=0.5)
 
         self.cmd = {'manual': None, 'auto': None}   # source -> (Twist, receive time)
         self.yaw = None          # [rad] from EKF
         self.w_meas = 0.0        # [rad/s] from EKF
+        self.fb_stamp = None     # last EKF header stamp seen
+        self.fb_time = None      # PC time when that stamp last CHANGED
         self.hold_yaw = None     # locked yaw in HOLD mode
         self.mode = 'STOP'
 
@@ -118,6 +134,10 @@ class DriveControllerNode(Node):
                 self.hold_on_auto = prm.value
             elif prm.name == 'test_w_bias':
                 self.test_w_bias = prm.value
+            elif prm.name == 'max_correction':
+                self.max_corr = prm.value
+            elif prm.name == 'feedback_timeout':
+                self.fb_timeout = prm.value
             self.get_logger().info(f'param {prm.name} -> {prm.value}')
         return SetParametersResult(successful=True)
 
@@ -127,6 +147,22 @@ class DriveControllerNode(Node):
     def _on_odom(self, msg):
         self.yaw = yaw_from_quat(msg.pose.pose.orientation)
         self.w_meas = msg.twist.twist.angular.z
+        # ekf_node republishes the same state at 50 Hz even when no sensor data
+        # arrives; the header stamp only advances with new odom/imu data.
+        stamp = (msg.header.stamp.sec, msg.header.stamp.nanosec)
+        if stamp != self.fb_stamp:
+            self.fb_stamp = stamp
+            self.fb_time = self.get_clock().now()
+
+    def _feedback_ok(self):
+        if self.yaw is None or self.fb_time is None:
+            return False
+        age = (self.get_clock().now() - self.fb_time).nanoseconds * 1e-9
+        if age > self.fb_timeout:
+            self.get_logger().warn(f'EKF feedback {age:.2f} s old -> PASS (no correction)',
+                                   throttle_duration_sec=2.0)
+            return False
+        return True
 
     def _fresh(self, source):
         c = self.cmd[source]
@@ -161,7 +197,7 @@ class DriveControllerNode(Node):
         if ref is None or (abs(v_ref) < 1e-3 and abs(w_ref) < 1e-3):
             self._set_mode('STOP')
             v_out, w_out = 0.0, 0.0
-        elif not self.enable or self.yaw is None:
+        elif not self.enable or not self._feedback_ok():
             self._set_mode('PASS')
             v_out, w_out = v_ref, w_ref
         elif abs(w_ref) < self.w_deadband and (source == 'manual' or self.hold_on_auto):
@@ -169,11 +205,13 @@ class DriveControllerNode(Node):
             if self.hold_yaw is None:
                 self.hold_yaw = self.yaw
             v_out = v_ref
-            w_out = self.heading_pid.step(wrap(self.hold_yaw - self.yaw), self.dt)
+            w_out = clamp(self.heading_pid.step(wrap(self.hold_yaw - self.yaw), self.dt),
+                          -self.max_corr, self.max_corr)
         else:
             self._set_mode('RATE')
             v_out = v_ref
-            w_out = w_ref + self.rate_pid.step(w_ref - self.w_meas, self.dt)
+            w_out = w_ref + clamp(self.rate_pid.step(w_ref - self.w_meas, self.dt),
+                                  -self.max_corr, self.max_corr)
 
         if v_out != 0.0 or w_out != 0.0:
             w_out += self.test_w_bias

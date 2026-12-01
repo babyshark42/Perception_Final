@@ -34,11 +34,11 @@ cd ~/Perception_Final && ./build.sh
 
 ## 2. สร้าง map (ข้อ 1.1)
 ```bash
-# C1: scan_fix + slam_toolbox + EKF + PID + RViz
+# C1: scan_fix + slam_toolbox + RViz   (PID ปิดไว้: WiFi หน่วง 2-3 s ทำให้ PID พาหุ่นหมุนเอง)
 ros2 launch perception_final mapping.launch.py
-#     ไม่ใช้ PID: ros2 launch perception_final mapping.launch.py use_pid:=false
-# C2: ขับ (ผ่าน PID)  [ถ้า use_pid:=false ให้ตัด -r ... ออก]
-ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
+# C2: ขับ (ตรงเข้าหุ่น ไม่ผ่าน PID)
+ros2 run turtlebot3_teleop teleop_keyboard
+#     ถ้าจะใช้ PID: mapping.launch.py use_pid:=true  แล้ว teleop ต้องใส่ --ros-args -r cmd_vel:=/cmd_vel_manual
 # C3: อัด bag (ภาพ + scan + odom + tf)     ใส่ --no-image ถ้าไม่เอาภาพ
 ~/Perception_Final/tools/record_bag.sh mapping
 # เสร็จแล้ว: บันทึก map (ตอน slam ยังเปิดอยู่) แล้ว Ctrl+C ที่ C3
@@ -51,6 +51,7 @@ ros2 param set /scan_fix_node yaw_offset_deg 2.0                    # มุม 
 ros2 param set /drive_controller heading_gains "[3.0, 0.5, 0.0]"    # PID ล็อกทิศ
 ros2 param set /drive_controller rate_gains "[0.5, 1.0, 0.0]"       # PID ความเร็วหมุน
 ros2 param set /drive_controller enable_correction false            # ปิด PID (baseline)
+ros2 param set /drive_controller max_correction 0.2                 # จำกัดแรงแก้ของ PID [rad/s]
 ros2 topic echo /drive_controller/debug     # [mode, v_ref, w_ref, v_out, w_out, yaw, hold_yaw, heading_err, w_meas]
 ```
 ถ้าค่าที่ลองแล้วดี ให้เอาไปใส่ใน `config/*.yaml` ด้วย ไม่งั้นเปิดรอบหน้าจะกลับเป็นค่าเดิม
