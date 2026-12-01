@@ -2,7 +2,8 @@
 
 โจทย์: [assignment/FRA503_AMR-Assignment 10.pdf](assignment/FRA503_AMR-Assignment%2010.pdf)
 
-**คำสั่งทั้งหมด + ที่เก็บไฟล์: [COMMANDS.md](COMMANDS.md)**
+**คำสั่งทั้งหมด + ที่เก็บไฟล์: [COMMANDS.md](COMMANDS.md)**  
+**ปัญหาที่เจอและวิธีแก้: [docs/PROBLEMS.md](docs/PROBLEMS.md)**
 
 - สนามกำแพงรูปตัว L ทดสอบเฉพาะการวิ่งเส้นตรง
 - 1.1 สร้าง map → 1.2 เทียบ DWA กับ MPPI → 1.3 สิ่งกีดขวางนิ่ง 10 ครั้ง
