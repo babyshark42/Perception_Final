@@ -44,6 +44,10 @@ ros2 run turtlebot3_teleop teleop_keyboard
 # เสร็จแล้ว: บันทึก map (ตอน slam ยังเปิดอยู่) แล้ว Ctrl+C ที่ C3
 ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/l_field
 ```
+ลืม save หรือ map_saver ไม่สร้างไฟล์: ดึง map ล่าสุดจาก bag แทนได้
+```bash
+python3 ~/Perception_Final/tools/map_from_bag.py ~/Perception_Final/bags/<bag> ~/Perception_Final/maps/l_field
+```
 
 ## 3. ปรับจูนระหว่างรัน (ไม่ต้องปิด node)
 ```bash
