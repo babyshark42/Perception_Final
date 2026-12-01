@@ -1,0 +1,45 @@
+# ════════════════════════════════════════════════════════════════════════════
+# EXPERIMENT parameters  (experiment_runner)
+# Coordinates are in the MAP frame of maps/l_field (robot on the start tape = 0,0
+# facing +x). Get real values with:  ros2 run perception_final where_am_i
+# Values below were read from the map on 2026-12-01 — check them on the field.
+#
+# Run:
+#   ros2 run perception_final experiment_runner --ros-args \
+#     --params-file ~/Perception_Final/ws/src/perception_final/config/experiment.yaml \
+#     -p case:=static          # static | cross_rl | cross_lr | free
+# ════════════════════════════════════════════════════════════════════════════
+experiment_runner:
+  ros__parameters:
+    case: free                  # overridden on the command line
+    n_runs: 10                  # assignment: 10 per case
+
+    start: [0.0, 0.0, 0.0]      # [x, y, yaw_deg]  the tape in the green box
+    # measured with where_am_i on 2026-12-01: [2.679, -2.755, 93.5] (robot was facing back
+    # toward the corner). Yaw set to -90 = the direction the robot ARRIVES in, so it does not
+    # have to turn around 180 deg at the goal (that would add time unrelated to avoidance).
+    goal: [2.679, -2.755, -90.0]  # [x, y, yaw_deg]
+
+    # straight segment = leg 2 after the corner (what the assignment measures)
+    seg_a: [2.65, -0.45]        # just after the corner
+    seg_b: [2.679, -2.755]      # = goal x, y
+    seg_half_width: 0.5         # [m] farther than this from the line = not in the segment
+
+    # "GO" cue for the person (cross_rl / cross_lr). Walk zone ≈ along 1.30 .. 2.05 m.
+    # At 0.15 m/s the robot needs ~ (1.65 - cue_along) / 0.15 s to reach the walk-zone centre:
+    # cue_along 1.0 -> ~4 s. Keep the same value for every run and both controllers.
+    cue_along: 1.0              # [m] along the segment from seg_a
+    cue_sound: true
+
+    timeout: 120.0              # [s] cancel the goal (counted as TIMEOUT)
+    return_to_start: true       # Nav2 drives back after each run (keeps AMCL tracking)
+
+    log_rate: 20.0              # [Hz] per-run CSV
+    front_half_angle: 30.0      # [deg] sector for min_front
+    stop_speed: 0.01            # [m/s]
+    stop_time: 0.5              # [s] standing this long = 1 stop
+
+    results_dir: ~/Perception_Final/results
+    scan_topic: /scan_fixed
+    cmd_topic: /cmd_vel
+    controller_label: ""        # "" = read from /controller_server (dwb / mppi)

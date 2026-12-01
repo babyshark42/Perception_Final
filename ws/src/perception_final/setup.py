@@ -4,7 +4,7 @@
   control/       drive_controller_node              (Week 9 PID)
   vision/        image_rotate_node, yolo_tracker    (Week 10)          [coming]
   perception/    obstacle_tracker_node              (LiDAR + camera)   [coming]
-  experiment/    experiment_runner_node             (Week 8 style)     [coming]
+  experiment/    experiment_runner_node, where_am_i (Week 8 style)
 
 Every node reads its parameters from config/<module>.yaml.
 Add a node: write it, then add a line to ENTRY_POINTS below.
@@ -20,6 +20,8 @@ ENTRY_POINTS = [
     f'scan_fix_node = {PKG}.localization.scan_fix_node:main',
     f'ekf_node = {PKG}.localization.ekf_node:main',
     f'drive_controller = {PKG}.control.drive_controller_node:main',
+    f'experiment_runner = {PKG}.experiment.experiment_runner_node:main',
+    f'where_am_i = {PKG}.experiment.where_am_i:main',
 ]
 
 setup(
