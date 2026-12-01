@@ -17,7 +17,7 @@
 | mapping | slam_toolbox + `mapping.launch.py` | — | ✅ |
 | `vision/` | YOLO + ByteTrack หาคน | Week 10 | ⏳ |
 | `perception/` | ติดตามสิ่งกีดขวางด้วย LiDAR + ติดป้าย "คน" จากกล้อง | Week 10/11 | ⏳ |
-| navigation | Nav2 + `controller:=dwb\|mppi` | Week 7/8 | ⏳ |
+| navigation | Nav2 + `controller:=dwb\|mppi` (`navigation.launch.py`, `config/nav2/`) | Week 7/8 | ✅ (ทดสอบใน sim แล้ว) |
 | `experiment/` | รันทดลองอัตโนมัติ + บันทึกผล | Week 8 | ⏳ |
 
 ## โครงสร้าง

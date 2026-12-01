@@ -1,0 +1,113 @@
+# ════════════════════════════════════════════════════════════════════════════
+# LOCAL CONTROLLER: MPPI  (Model Predictive Path Integral)     controller:=mppi
+#
+# Every control cycle (20 Hz):
+#   1. start from last cycle's best control SEQUENCE (warm start), shifted by one step
+#   2. add Gaussian noise (vx_std, wz_std) -> batch_size different sequences,
+#      each time_steps long; every step may have a different (v, w)
+#   3. roll each sequence out with the DiffDrive model -> batch_size trajectories
+#      of time_steps * model_dt seconds (56 * 0.05 = 2.8 s)
+#   4. critics give every trajectory a cost
+#   5. new sequence = weighted AVERAGE of all sequences,
+#      weight = exp(-cost / temperature)   (good ones dominate, bad ones ~0)
+#   6. send the first (v, w) of that sequence
+#
+# Differences to DWB that you should see in the data:
+#   - curved, multi-step avoidance manoeuvres (not just constant arcs)
+#   - smoother commands (averaging + warm start)
+#   - PathAlignCritic switches itself off when the path is blocked
+#     (max_path_occupancy_ratio), so MPPI is allowed to leave the path
+#   - much more CPU (2000 x 56 rollouts at 20 Hz) — fine on the PC
+#
+# FAIRNESS vs DWB: keep vx_max / wz_max equal to max_vel_x / max_vel_theta in
+# controller_dwb.yaml, and model_dt = 1 / controller_frequency (nav2_common.yaml).
+# Parameter reference: Nav2 Humble nav2_mppi_controller README.
+# ════════════════════════════════════════════════════════════════════════════
+controller_server:
+  ros__parameters:
+    FollowPath:
+      plugin: "nav2_mppi_controller::MPPIController"
+      time_steps: 56                    # horizon length in steps
+      model_dt: 0.05                    # step [s] = 1 / controller_frequency
+      batch_size: 2000                  # number of sampled sequences per cycle
+      iteration_count: 1
+      vx_std: 0.2                       # sampling noise on v [m/s]   (exploration)
+      vy_std: 0.2
+      wz_std: 0.4                       # sampling noise on w [rad/s] (exploration of turns)
+
+      # ── velocity limits (same as DWB) ──
+      vx_max: 0.15                      # FINAL [m/s]
+      vx_min: 0.0                       # no reversing (same as DWB min_vel_x)
+      vy_max: 0.0
+      wz_max: 1.0                       # FINAL [rad/s]
+
+      temperature: 0.3                  # lower = trust the single best sample more (greedier)
+      gamma: 0.015                      # control-effort penalty (smoothness)
+      motion_model: "DiffDrive"
+      prune_distance: 1.7               # only use the path this far ahead [m]
+      transform_tolerance: 0.5
+      reset_period: 1.0
+      regenerate_noises: false
+      visualize: true                   # sampled trajectories in RViz: /trajectories
+      TrajectoryVisualizer:
+        trajectory_step: 5
+        time_step: 3
+      AckermannConstraints:
+        min_turning_r: 0.2              # unused for DiffDrive
+
+      critics: ["ConstraintCritic", "ObstaclesCritic", "GoalCritic", "GoalAngleCritic",
+                "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"]
+
+      ConstraintCritic:                 # penalise breaking the velocity limits
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+      ObstaclesCritic:                  # stay away from obstacles
+        enabled: true
+        cost_power: 1
+        repulsion_weight: 1.5           # push away from inflated cells (raise = more clearance)
+        critical_weight: 20.0           # cost inside the inscribed radius
+        consider_footprint: false       # round robot -> circle check is enough
+        collision_cost: 10000.0         # trajectory that hits something
+        collision_margin_distance: 0.1  # extra margin [m]
+        near_goal_distance: 0.5
+        inflation_radius: 0.35          # MUST match nav2_common.yaml inflation_layer
+        cost_scaling_factor: 5.0        # MUST match nav2_common.yaml inflation_layer
+      GoalCritic:                       # end of trajectory near the goal (when close)
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 1.4
+      GoalAngleCritic:                  # goal yaw (only very close to the goal)
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.0
+        threshold_to_consider: 0.5
+      PathAlignCritic:                  # trajectory lies ON the path
+        enabled: true
+        cost_power: 1
+        cost_weight: 14.0
+        max_path_occupancy_ratio: 0.05  # path >5% blocked -> this critic turns off (allow leaving)
+        trajectory_point_step: 3
+        threshold_to_consider: 0.5
+        offset_from_furthest: 20
+        use_path_orientations: false
+      PathFollowCritic:                 # make progress ALONG the path
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        offset_from_furthest: 5
+        threshold_to_consider: 1.4
+      PathAngleCritic:                  # nose toward the path ahead
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.0
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5
+        max_angle_to_furthest: 1.0
+        forward_preference: true
+      PreferForwardCritic:              # prefer driving forward
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 0.5

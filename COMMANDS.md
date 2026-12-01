@@ -55,10 +55,25 @@ ros2 topic echo /drive_controller/debug     # [mode, v_ref, w_ref, v_out, w_out,
 ```
 ถ้าค่าที่ลองแล้วดี ให้เอาไปใส่ใน `config/*.yaml` ด้วย ไม่งั้นเปิดรอบหน้าจะกลับเป็นค่าเดิม
 
-## 4. ⏳ ทดสอบวิ่งตรง / Nav2 DWB-MPPI / กล้อง / รันการทดลอง
+## 4. Nav2: DWB / MPPI
+```bash
+# map ต้องมีก่อน (ข้อ 2) — ค่าเริ่มต้นใช้ maps/l_field.yaml
+ros2 launch perception_final navigation.launch.py controller:=dwb
+ros2 launch perception_final navigation.launch.py controller:=mppi
+#   map:=~/Perception_Final/maps/<ชื่อ>.yaml   ใช้ map อื่น
+#   global_obstacles:=false   global planner ไม่เห็นสิ่งกีดขวาง → ให้ controller หลบเองล้วนๆ
+#   use_pid:=false            Nav2 สั่ง /cmd_vel ตรง ไม่ผ่าน PID
+#   rviz:=false
+```
+ใน RViz: กด **2D Pose Estimate** ตรงตำแหน่งหุ่นก่อน แล้วกด **Nav2 Goal**
+ขับ teleop ระหว่างที่ Nav2 เปิดอยู่: `ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual` (manual ชนะ Nav2 เสมอ)
+
+ดูใน RViz: `/trajectories` = เส้นที่ MPPI สุ่ม, `/marker` = เส้นโค้งที่ DWB สุ่ม
+
+## 5. ⏳ ทดสอบวิ่งตรง / กล้อง / รันการทดลอง
 (จะเพิ่มเมื่อเขียนเสร็จ)
 
-## 5. Git
+## 6. Git
 ```bash
 cd ~/Perception_Final
 git add -A && git commit -m "ข้อความ"
@@ -79,7 +94,11 @@ gh repo create babyshark42/Perception_Final --private --source=. --remote=origin
 | ├ มุม LiDAR, EKF | `config/localization.yaml` | ✅ |
 | ├ PID | `config/control.yaml` | ✅ |
 | ├ การสร้าง map | `config/slam_toolbox.yaml` | ✅ |
-| └ ⏳ Nav2 DWB / MPPI, กล้อง, tracker, การทดลอง | `config/nav2/`, `config/vision.yaml`, `config/perception.yaml`, `config/experiment.yaml` | ✅ |
+| ├ Nav2 ส่วนกลาง (AMCL, planner, costmap, smoother) | `config/nav2/nav2_common.yaml` | ✅ |
+| ├ DWB | `config/nav2/controller_dwb.yaml` | ✅ |
+| ├ MPPI | `config/nav2/controller_mppi.yaml` | ✅ |
+| ├ โหมด reactive ล้วน | `config/nav2/global_reactive.yaml` | ✅ |
+| └ ⏳ กล้อง, tracker, การทดลอง | `config/vision.yaml`, `config/perception.yaml`, `config/experiment.yaml` | ✅ |
 | โค้ดแต่ละ node | `ws/src/perception_final/perception_final/<module>/` | ✅ |
 | launch files | `ws/src/perception_final/launch/` | ✅ |
 | RViz config | `ws/src/perception_final/rviz/` | ✅ |

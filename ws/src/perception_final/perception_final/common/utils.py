@@ -93,8 +93,10 @@ def spin_node(node_cls, keep_context=False):
         rclpy.spin(node)
     except KeyboardInterrupt:
         pass
-    except Exception as e:  # ExternalShutdownException and friends
-        if type(e).__name__ != 'ExternalShutdownException':
+    except Exception:
+        # ExternalShutdownException / RCLError "context is not valid" are raised
+        # when launch already shut the context down: a normal exit, not a bug.
+        if rclpy.ok():
             raise
     finally:
         # Ctrl+C in a launch terminal delivers SIGINT twice; do not let the

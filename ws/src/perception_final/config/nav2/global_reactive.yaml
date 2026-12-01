@@ -1,0 +1,9 @@
+# Loaded on top of nav2_common.yaml when  global_obstacles:=false
+#
+# The global planner then only sees the walls of the saved map, so the global
+# path is a straight line THROUGH the obstacle. Avoiding it is left entirely
+# to the local controller (DWB or MPPI) = "reactive avoidance".
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ["static_layer", "inflation_layer"]
