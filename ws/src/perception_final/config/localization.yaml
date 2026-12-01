@@ -1,0 +1,36 @@
+# ════════════════════════════════════════════════════════════════════════════
+# LOCALIZATION parameters  (scan_fix_node, ekf_node)
+# Edit, then restart the node (with --symlink-install no rebuild is needed).
+# ════════════════════════════════════════════════════════════════════════════
+
+scan_fix_node:
+  ros__parameters:
+    in_topic: /scan
+    out_topic: /scan_fixed
+    # LiDAR mounting yaw [deg], + = LiDAR turned left (CCW) of the robot axis.
+    # Week 8 calibration: +1.8. Re-check if the LiDAR was remounted:
+    # drive straight along a wall, the wall in /scan_fixed should stay parallel.
+    # Can be changed live: ros2 param set /scan_fix_node yaw_offset_deg 2.0
+    yaw_offset_deg: 1.8
+    # >0 drops returns closer than this [m] (e.g. cables / camera mount seen by the LiDAR)
+    range_min_override: 0.0
+
+ekf_node:
+  ros__parameters:
+    rate: 50.0              # publish rate of /ekf/odom [Hz]
+    odom_topic: /odom       # wheel odometry from the robot
+    imu_topic: /imu         # IMU on OpenCR
+    out_topic: /ekf/odom
+    use_imu: true           # false = wheels only (to show what the IMU adds)
+
+    # Process noise Q (std per sqrt(s)) for state [x, y, theta, v, w]
+    #   bigger = trust the motion model less, follow sensors faster but noisier
+    #   v, w are large because the model assumes constant speed but the robot accelerates
+    q: [0.01, 0.01, 0.01, 0.5, 1.0]
+
+    # Measurement noise R (std). Bigger = trust that sensor less.
+    r_odom_v: 0.02          # encoder linear speed [m/s]
+    r_odom_w: 0.10          # encoder yaw rate [rad/s] (high: wheels slip when turning)
+    r_imu_w: 0.02           # gyro z [rad/s] (trusted more than the wheels)
+    # Check: lift the robot so the wheels spin in the air. If theta in /ekf/odom
+    # still changes, the filter trusts the wheels too much -> raise r_odom_w.

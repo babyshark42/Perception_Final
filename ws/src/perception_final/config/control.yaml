@@ -1,0 +1,35 @@
+# ════════════════════════════════════════════════════════════════════════════
+# CONTROL parameters  (drive_controller = PID inner loop between Nav2/teleop and the robot)
+# Gains can also be changed live:
+#   ros2 param set /drive_controller heading_gains "[3.0, 0.5, 0.0]"
+#   ros2 param set /drive_controller enable_correction false     # baseline, no PID
+# ════════════════════════════════════════════════════════════════════════════
+
+drive_controller:
+  ros__parameters:
+    rate: 50.0              # loop rate [Hz]
+    max_v: 0.22             # [m/s] burger max 0.22
+    max_w: 2.84             # [rad/s] burger max 2.84
+    cmd_timeout: 0.5        # a command older than this [s] is ignored -> robot stops
+    enable_correction: true # false = PASS (forward commands unchanged)
+
+    # HOLD mode (manual / straight_test going straight): yaw error [rad] -> w [rad/s]
+    #   slowly drifts away and never comes back -> raise kp
+    #   wobbles left-right                    -> lower kp or add kd
+    #   always drifts to the same side        -> ki compensates the wheel mismatch
+    heading_gains: [2.0, 0.5, 0.0]
+
+    # RATE mode (Nav2 / turning): (w_cmd - w_measured) [rad/s] -> extra w [rad/s]
+    #   makes the real turn rate match what Nav2 asked for
+    #   too much ki -> overshoot when a turn starts / stops
+    rate_gains: [0.5, 1.0, 0.0]
+
+    w_deadband: 0.01        # |w_cmd| below this counts as "drive straight" [rad/s]
+    hold_on_auto: false     # true = also lock heading when Nav2 sends w = 0
+    stamped_cmd_vel: false  # true if `ros2 topic info /cmd_vel -v` shows TwistStamped
+    test_w_bias: 0.0        # Gazebo only: add constant w to fake unequal wheels. Real robot: 0
+
+    manual_topic: /cmd_vel_manual   # teleop: ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/cmd_vel_manual
+    auto_topic: /cmd_vel_auto       # Nav2 velocity_smoother output
+    odom_topic: /ekf/odom
+    out_topic: /cmd_vel

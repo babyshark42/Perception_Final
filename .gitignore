@@ -1,0 +1,14 @@
+# colcon
+ws/build/
+ws/install/
+ws/log/
+__pycache__/
+*.pyc
+# rosbags stay on this PC only (too big for GitHub)
+bags/
+*.db3
+*.mcap
+# model weights (downloaded automatically)
+*.pt
+# office lock files
+.~lock.*#
