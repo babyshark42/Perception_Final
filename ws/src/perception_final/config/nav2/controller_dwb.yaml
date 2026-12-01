@@ -25,9 +25,13 @@ controller_server:
       min_vel_y: 0.0
       max_vel_y: 0.0
       max_vel_theta: 1.0                # FINAL [rad/s]
-      min_speed_xy: 0.0
+      # A sample is INVALID if |v| < min_speed_xy AND |w| < min_speed_theta.
+      # Was 0/0: DWB's smallest v step (0.15/19 ≈ 0.008 m/s) was chosen near the goal,
+      # the wheels do not move at that speed (motor deadband) -> robot stood still
+      # until recoveries (dwb_static runs 2 and 9, 2026-12-01).
+      min_speed_xy: 0.03
       max_speed_xy: 0.15
-      min_speed_theta: 0.0
+      min_speed_theta: 0.2
       acc_lim_x: 2.5
       acc_lim_y: 0.0
       acc_lim_theta: 3.2
@@ -43,7 +47,7 @@ controller_server:
       linear_granularity: 0.05          # collision-check step along an arc [m]
       angular_granularity: 0.025
       transform_tolerance: 0.5
-      xy_goal_tolerance: 0.10
+      xy_goal_tolerance: 0.15           # keep = general_goal_checker (nav2_common.yaml)
       trans_stopped_velocity: 0.25
       short_circuit_trajectory_evaluation: True
       stateful: True

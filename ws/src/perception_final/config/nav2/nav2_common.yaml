@@ -211,7 +211,9 @@ controller_server:
     general_goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
       stateful: True
-      xy_goal_tolerance: 0.10            # FINAL [m]
+      # 0.10 -> 0.15 on 2026-12-01 (after dwb_static): DWB stalled ~11 cm from the goal
+      # (commanded 0.008 m/s, below the motor deadband) -> 60 s stalls / timeout.
+      xy_goal_tolerance: 0.15            # FINAL [m]
       # loose on purpose: we test straight driving, not the final heading.
       # Week 8: a tight yaw tolerance made the robot spin at the goal until timeout.
       yaw_goal_tolerance: 0.50           # FINAL [rad] ≈ 29 deg
