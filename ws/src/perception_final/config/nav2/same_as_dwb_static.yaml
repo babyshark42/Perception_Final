@@ -1,0 +1,8 @@
+# Load with extra_params:= to run under the SAME goal conditions as results/dwb_static
+# (that run used xy_goal_tolerance 0.10, before it was raised to 0.15).
+#   ros2 launch perception_final navigation.launch.py controller:=mppi \
+#     extra_params:=~/Perception_Final/ws/src/perception_final/config/nav2/same_as_dwb_static.yaml
+controller_server:
+  ros__parameters:
+    general_goal_checker:
+      xy_goal_tolerance: 0.10
