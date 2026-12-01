@@ -8,6 +8,7 @@ Arguments
   map               path to the map yaml (default: ~/Perception_Final/maps/l_field.yaml)
   global_obstacles  true | false  false = global planner ignores obstacles -> pure reactive
                                   avoidance by the local controller (config/nav2/global_reactive.yaml)
+  extra_params      path to a yaml loaded LAST (try a value without editing the main files)
   use_pid           true | false  true = Nav2 -> /cmd_vel_auto -> drive_controller (PID) -> /cmd_vel
                                   false = Nav2 -> /cmd_vel directly
   rviz              true | false
@@ -62,6 +63,9 @@ def _setup(context):
     nav_params = [cfg('nav2', 'nav2_common.yaml'), cfg('nav2', f'controller_{controller}.yaml')]
     if not global_obstacles:
         nav_params.append(cfg('nav2', 'global_reactive.yaml'))
+    extra = LaunchConfiguration('extra_params').perform(context)
+    if extra:   # quick experiments without touching the main files
+        nav_params.append(os.path.expanduser(extra))
     # Where the final Nav2 velocity goes
     nav_out = '/cmd_vel_auto' if use_pid else '/cmd_vel'
 
@@ -130,6 +134,8 @@ def generate_launch_description():
         DeclareLaunchArgument('global_obstacles', default_value='true',
                               description='false = pure reactive avoidance (local controller only)'),
         DeclareLaunchArgument('use_pid', default_value='true'),
+        DeclareLaunchArgument('extra_params', default_value='',
+                              description='optional yaml loaded last (overrides the rest)'),
         DeclareLaunchArgument('rviz', default_value='true'),
         OpaqueFunction(function=_setup),
     ])
