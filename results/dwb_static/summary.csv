@@ -1,0 +1,6 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,dwb,static,2026-12-01 16:53:19,SUCCEEDED,37.32,17.65,4.816,0.215,0.106,-27.382,0.327,0.17,0,0,0.149,
+2,dwb,static,2026-12-01 16:54:29,SUCCEEDED,38.21,18.3,4.757,0.228,0.07,0.959,0.187,0.16,1,1,0.156,
+3,dwb,static,2026-12-01 16:55:41,SUCCEEDED,39.71,19.25,4.842,0.181,0.1,8.908,0.223,0.159,1,0,0.142,
+4,dwb,static,2026-12-01 16:56:50,SUCCEEDED,39.09,19.3,4.767,0.214,0.083,1.593,0.226,0.166,1,1,0.148,
+5,dwb,static,2026-12-01 16:57:50,SUCCEEDED,40.26,20.8,4.809,0.195,0.104,0.054,0.121,0.121,1,0,0.144,
