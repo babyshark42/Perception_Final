@@ -127,6 +127,7 @@ class ExperimentRunner(Node):
         self.recording = False
         self.goal_handle = None            # active Nav2 goal (cancelled on Ctrl+C)
         self.last_scan = self.last_odom = 0.0   # wall time of the last message
+        self.odom_age = 0.0                      # smoothed delay of /odom [s] (2026-12-02: 2 s lag)
         self.samples = []
         self.t0 = None
         self.cued = False
@@ -157,6 +158,9 @@ class ExperimentRunner(Node):
 
     def _on_odom(self, m: Odometry):
         self.last_odom = time.time()
+        # age of the data when it arrives (robot and PC clocks agree: /scan is ~0.02 s)
+        age = self.last_odom - (m.header.stamp.sec + m.header.stamp.nanosec * 1e-9)
+        self.odom_age = 0.8 * self.odom_age + 0.2 * age
         self.odom = (m.twist.twist.linear.x, m.twist.twist.angular.z)
 
     def robot_pose(self):
@@ -200,9 +204,16 @@ class ExperimentRunner(Node):
             print('\a', end='', flush=True)
 
     # ── Nav2 helpers ────────────────────────────────────────────────────────
-    def robot_data_ok(self, max_age=1.0):
+    def robot_data_ok(self, max_age=1.0, max_odom_delay=0.5):
         now = time.time()
-        return now - self.last_odom < max_age and now - self.last_scan < max_age
+        if not (now - self.last_odom < max_age and now - self.last_scan < max_age):
+            print('  !! no /odom or /scan from the robot in the last second (WiFi / bringup?)')
+            return False
+        if self.odom_age > max_odom_delay:
+            print(f'  !! /odom arrives {self.odom_age:.1f} s late (WiFi / robot CPU) - '
+                  'Nav2 would use a stale pose')
+            return False
+        return True
 
     def controller_name(self):
         if self.g('controller_label'):
@@ -362,8 +373,7 @@ class ExperimentRunner(Node):
             if ans == 'q':
                 break
             if not self.robot_data_ok():
-                print('  !! no /odom or /scan from the robot in the last second '
-                      '(WiFi / bringup?) - not started')
+                print('  not started')
                 continue
             if need_init or ans == 'i':
                 print('initial pose -> start (robot must be on the tape)')
@@ -389,6 +399,9 @@ class ExperimentRunner(Node):
                 continue
             m = self.metrics(status, t_total)
             m.update(run=run, controller=ctrl, case=case, stamp=time.strftime('%Y-%m-%d %H:%M:%S'))
+            if isinstance(m.get('path_len'), float) and m['path_len'] < 0.5:
+                print(f'  !! robot moved only {m["path_len"]:.2f} m - this run is probably bogus '
+                      '(stale TF / Nav2 not ready): type x to discard')
             note = input(f'  {status}  {t_total:.1f} s  max|lat| {m.get("max_abs_lat")} m  '
                          f'stops {m.get("n_stops")}  -> note (Enter = none, x = discard run): ').strip()
             if note.lower() == 'x':
