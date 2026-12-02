@@ -3,7 +3,7 @@
 
   python3 ~/Perception_Final/tools/check_robot.py          # prints a verdict, exit 0 = OK
 
-Waits up to 10 s for discovery (a phone hotspot can delay it by seconds), then
+Waits up to 20 s for discovery (a phone hotspot can delay it by seconds), then
 listens for 5 s and reports, for /odom and /scan:
   rate   messages per second       (odom ~20 Hz, scan ~5 Hz)
   delay  PC time - message stamp   (must be small; 2026-12-02 /odom was 2 s late
@@ -37,7 +37,7 @@ def main():
     node.create_subscription(LaserScan, '/scan', cb('/scan'), qos_profile_sensor_data)
 
     t0 = time.time()
-    while time.time() - t0 < 10.0 and not all(data.values()):   # discovery
+    while time.time() - t0 < 20.0 and not all(data.values()):   # discovery (hotspot: up to ~15 s)
         rclpy.spin_once(node, timeout_sec=0.1)
     for v in data.values():
         v.clear()
