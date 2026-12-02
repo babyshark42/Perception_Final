@@ -128,6 +128,8 @@ class ExperimentRunner(Node):
         self.goal_handle = None            # active Nav2 goal (cancelled on Ctrl+C)
         self.last_scan = self.last_odom = 0.0   # wall time of the last message
         self.odom_age = 0.0                      # smoothed delay of /odom [s] (2026-12-02: 2 s lag)
+        self.max_odom_age = 0.0                  # worst delay during the current run
+        self.warned_late = False
         self.samples = []
         self.t0 = None
         self.cued = False
@@ -190,6 +192,11 @@ class ExperimentRunner(Node):
             self.cued = True
             self.cue_pub.publish(Bool(data=True))
             threading.Thread(target=self._announce_go, daemon=True).start()
+        self.max_odom_age = max(self.max_odom_age, self.odom_age)
+        if self.odom_age > 0.5 and not self.warned_late:
+            self.warned_late = True
+            print(f'\n  !! /odom is {self.odom_age:.1f} s late DURING the run (WiFi) - '
+                  'robot may oscillate; consider x (discard)', flush=True)
         with self.lock:
             mf, ma = self.scan_min_front, self.scan_min_all
         self.samples.append([time.time() - self.t0, x, y, yaw, along, lat, *self.cmd,
@@ -288,6 +295,7 @@ class ExperimentRunner(Node):
         t_start = time.time()
         if record:
             self.samples, self.cued, self.t0 = [], False, t_start
+            self.max_odom_age, self.warned_late = 0.0, False
             self.recording = True
         res_fut = handle.get_result_async()
         timeout = self.g('timeout')
@@ -399,6 +407,9 @@ class ExperimentRunner(Node):
                 continue
             m = self.metrics(status, t_total)
             m.update(run=run, controller=ctrl, case=case, stamp=time.strftime('%Y-%m-%d %H:%M:%S'))
+            if self.max_odom_age > 0.5:
+                print(f'  !! /odom was up to {self.max_odom_age:.1f} s late in this run - '
+                      'results unreliable, type x to discard')
             if isinstance(m.get('path_len'), float) and m['path_len'] < 0.5:
                 print(f'  !! robot moved only {m["path_len"]:.2f} m - this run is probably bogus '
                       '(stale TF / Nav2 not ready): type x to discard')

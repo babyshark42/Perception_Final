@@ -42,9 +42,13 @@ MPPI_EXTRA="$CFG/nav2/mppi_narrow.yaml"
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 
 # topics in every bag: robot pose/scan/commands + Nav2 plans + MPPI samples (no images = no WiFi load)
-BAG_TOPICS="/scan /scan_fixed /odom /imu /tf /tf_static /cmd_vel /cmd_vel_nav /cmd_vel_auto \
+# Only ONE copy of robot data may cross the WiFi: every extra subscriber to a robot topic
+# (/scan, /odom, /imu) gets its own copy. 2 Dec: with /scan /odom /imu in the bag, /odom
+# arrived 1.2 s late during the run and DWB oscillated. /scan_fixed is the PC-side copy.
+BAG_TOPICS="/scan_fixed /tf /tf_static /cmd_vel /cmd_vel_nav /cmd_vel_auto \
 /amcl_pose /initialpose /plan /local_plan /trajectories /map /experiment/cue \
 /drive_controller/debug /navigate_to_pose/_action/feedback /navigate_to_pose/_action/status"
+USE_PID=${USE_PID:-false}   # PID amplifies oscillation when robot data is late (2 Dec)
 
 NAV_PID=""; BAG_PID=""
 
@@ -80,7 +84,7 @@ run_step() {   # $1 step  $2 controller  $3 case  $4 n_runs  $5 field instructio
   local extra=""
   [ "$ctrl" = "mppi" ] && extra="extra_params:=$MPPI_EXTRA"
   echo "starting Nav2 ($ctrl) -> log $LOG_DIR/nav_${step}_${ctrl}_${case}.log"
-  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" $extra \
+  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" use_pid:="$USE_PID" $extra \
       > "$LOG_DIR/nav_${step}_${ctrl}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 (navigate_to_pose) ..."
@@ -116,6 +120,7 @@ started: $(date '+%Y-%m-%d %H:%M')
 git: $(git -C "$ROOT" rev-parse --short HEAD)
 static runs: $N_STATIC, crossing runs per side: $N_CROSS, GO at cue_along = $CUE m
 MPPI extra params: config/nav2/mppi_narrow.yaml
+use_pid: $USE_PID
 EOF
 
 BOX="Put the BOX on its tape mark.  No people in the field.\nRobot on the start tape."
