@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""check_robot.py — is the robot's data arriving, fast enough and fresh enough?
+
+  python3 ~/Perception_Final/tools/check_robot.py          # prints a verdict, exit 0 = OK
+
+Waits up to 10 s for discovery (a phone hotspot can delay it by seconds), then
+listens for 5 s and reports, for /odom and /scan:
+  rate   messages per second       (odom ~20 Hz, scan ~5 Hz)
+  delay  PC time - message stamp   (must be small; 2026-12-02 /odom was 2 s late
+                                     and Nav2 reported success without moving)
+Exit code 1 when something is wrong, so scripts can wait on it.
+"""
+import sys
+import time
+
+import rclpy
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+
+LIMITS = {'/odom': (10.0, 0.5), '/scan': (3.0, 0.5)}   # min rate [Hz], max median delay [s]
+
+
+def main():
+    rclpy.init()
+    node = Node('check_robot')
+    data = {k: [] for k in LIMITS}
+
+    def cb(topic):
+        def f(m):
+            now = time.time()
+            data[topic].append((now, now - (m.header.stamp.sec + m.header.stamp.nanosec * 1e-9)))
+        return f
+
+    node.create_subscription(Odometry, '/odom', cb('/odom'), 20)
+    node.create_subscription(LaserScan, '/scan', cb('/scan'), qos_profile_sensor_data)
+
+    t0 = time.time()
+    while time.time() - t0 < 10.0 and not all(data.values()):   # discovery
+        rclpy.spin_once(node, timeout_sec=0.1)
+    for v in data.values():
+        v.clear()
+    t1 = time.time()
+    while time.time() - t1 < 5.0:                                # measurement
+        rclpy.spin_once(node, timeout_sec=0.05)
+
+    ok = True
+    for topic, (min_rate, max_delay) in LIMITS.items():
+        v = data[topic]
+        if not v:
+            print(f'{topic:6s}  NO DATA')
+            ok = False
+            continue
+        rate = len(v) / 5.0
+        delays = sorted(d for _, d in v)
+        med = delays[len(delays) // 2]
+        good = rate >= min_rate and med <= max_delay
+        ok &= good
+        print(f'{topic:6s}  {rate:5.1f} Hz  delay median {med:+.2f} s  max {delays[-1]:+.2f} s  '
+              f'{"OK" if good else "BAD"}')
+    print('ROBOT OK' if ok else 'ROBOT NOT OK')
+    node.destroy_node()
+    rclpy.shutdown()
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == '__main__':
+    main()

@@ -62,13 +62,9 @@ cleanup() { stop_group "$BAG_PID"; BAG_PID=""; stop_group "$NAV_PID"; NAV_PID=""
 trap 'echo; echo "stopping ..."; cleanup; exit 130' INT TERM
 
 wait_robot() {
-  echo "checking robot data (/odom, /scan) ..."
-  while true; do
-    if timeout 6 ros2 topic echo /odom --once --field header.stamp.sec >/dev/null 2>&1 &&
-       timeout 6 ros2 topic echo /scan --once --field header.stamp.sec >/dev/null 2>&1; then
-      echo "robot OK"; return
-    fi
-    read -r -p "!! no /odom or /scan from the robot (bringup? LiDAR spinning? battery? hotspot?) - Enter to check again: " _
+  echo "checking robot data (/odom, /scan: rate + delay) ..."
+  while ! python3 "$ROOT/tools/check_robot.py"; do
+    read -r -p "!! robot data missing or late (bringup? LiDAR? battery? hotspot?) - Enter to check again: " _
   done
 }
 
