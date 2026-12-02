@@ -23,12 +23,59 @@ def rows_of(f):
     return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(open(f))]
 
 
+STAT_SETS = [('old_infl035/dwb_static', 'DWB static A'), ('dwb_static', 'DWB static B'),
+             ('mppi_static', 'MPPI static'), ('dwb_cross_rl', 'DWB crossing'), ('mppi_cross_rl', 'MPPI crossing')]
+
+
+def pct(v, q):
+    v = sorted(v)
+    return v[min(len(v) - 1, int(q * len(v)))]
+
+
+def stats():
+    """Table of report section 7.4 -> figures/command_stats.csv (commands are not affected
+    by the start-pose jump of mppi_cross_rl run 5, so raw rows are used)."""
+    out = []
+    for d, lab in STAT_SETS:
+        files = glob.glob(os.path.join(RES, d, 'run_*.csv')) + glob.glob(os.path.join(RES, d, 'excluded', 'run_*.csv'))
+        vc, vo, wc, dw, dv, flips, T, distinct = [], [], [], [], [], 0, 0.0, set()
+        for f in files:
+            rows = rows_of(f)
+            for r in rows:
+                if r['v_cmd'] > 0.001 or abs(r['w_cmd']) > 0.001:
+                    vc.append(r['v_cmd'])
+                    wc.append(abs(r['w_cmd']))
+                    distinct.add(round(r['v_cmd'], 4))
+            vo += [r['v_odom'] for r in rows]
+            for a, b in zip(rows, rows[1:]):
+                dt = b['t'] - a['t']
+                if dt <= 0 or dt > 0.2 or a['v_cmd'] <= 0.001 or b['v_cmd'] <= 0.001:
+                    continue
+                dw.append(abs(b['w_cmd'] - a['w_cmd']) / dt)
+                dv.append(abs(b['v_cmd'] - a['v_cmd']) / dt)
+                if a['w_cmd'] * b['w_cmd'] < 0 and abs(a['w_cmd']) > 0.05 and abs(b['w_cmd']) > 0.05:
+                    flips += 1
+                T += dt
+        vpos = sorted(v for v in vc if v > 0.001)
+        out.append(dict(set=lab, runs=len(files), v_max='%.3f' % max(vc), v_median='%.3f' % vpos[len(vpos) // 2],
+                        v_min_pos='%.4f' % vpos[0], distinct_v=len(distinct), v_odom_p99='%.3f' % pct(vo, 0.99),
+                        w_abs_max='%.2f' % max(wc), dw_p95='%.2f' % pct(dw, 0.95), dv_p95='%.2f' % pct(dv, 0.95),
+                        w_flips_per_s='%.2f' % (flips / T)))
+    with open(os.path.join(OUT, 'command_stats.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    for r in out:
+        print(r)
+
+
 def main():
+    stats()
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.2))
     for ctrl, dirs in SETS.items():
         v = []
         for d in dirs:
-            for f in glob.glob(os.path.join(RES, d, 'run_*.csv')):
+            for f in glob.glob(os.path.join(RES, d, 'run_*.csv')) + glob.glob(os.path.join(RES, d, 'excluded', 'run_*.csv')):
                 v += [r['v_cmd'] for r in rows_of(f) if r['v_cmd'] > 0.001]
         a1.hist(v, bins=[i * 0.001 for i in range(0, 161)], color=COL[ctrl], alpha=0.6,
                 label=f'{ctrl} ({len(set(round(x, 4) for x in v))} distinct values)', density=True)
