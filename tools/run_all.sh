@@ -54,6 +54,7 @@ mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 BAG_TOPICS="/tf /tf_static /scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan \
 /amcl_pose /experiment/cue /drive_controller/debug /map"
 USE_PID=${USE_PID:-true}    # same as the 1 Dec runs that worked (USE_PID=false to turn the PID off)
+RVIZ=${RVIZ:-true}          # RVIZ=false: one fewer /tf + /map subscriber over WiFi, ~50 % less PC CPU
 
 NAV_PID=""; BAG_PID=""
 
@@ -89,7 +90,7 @@ run_step() {   # $1 step  $2 controller  $3 case  $4 n_runs  $5 field instructio
   local extra=""
   [ "$ctrl" = "mppi" ] && extra="extra_params:=$MPPI_EXTRA"
   echo "starting Nav2 ($ctrl) -> log $LOG_DIR/nav_${step}_${ctrl}_${case}.log"
-  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" use_pid:="$USE_PID" $extra \
+  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" use_pid:="$USE_PID" rviz:="$RVIZ" $extra \
       > "$LOG_DIR/nav_${step}_${ctrl}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 (navigate_to_pose) ..."
@@ -126,6 +127,7 @@ git: $(git -C "$ROOT" rev-parse --short HEAD)
 static runs: $N_STATIC, crossing runs per side: $N_CROSS, GO at cue_along = $CUE m
 MPPI extra params: config/nav2/mppi_narrow.yaml
 use_pid: $USE_PID
+rviz: $RVIZ
 EOF
 
 BOX="Put the BOX on its tape mark.  No people in the field.\nRobot on the start tape."
