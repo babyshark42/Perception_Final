@@ -135,6 +135,18 @@
 - **สาเหตุ:** AMCL ยังไม่ได้รับ/ประมวลผล initial pose ก่อน runner เริ่มบันทึก (WiFi หน่วง)
 - **สถานะ:** ⏳ runner ควรรอจนตำแหน่งอยู่ใกล้จุดเริ่มก่อนส่ง goal; `t_total` รอบนี้ใช้ได้ แต่ `path_len` ใช้ไม่ได้
 
+## 14. Nav2 บอกว่าถึง goal ทั้งที่หุ่นไม่ขยับ (2 ธ.ค. 11:12, session final_20261202_1110)
+
+- **อาการ:** รอบ 1–2 ของ DWB static: SUCCEEDED ใน 1.8 s และ 0.1 s หุ่นอยู่ที่จุดเริ่ม
+- **หลักฐาน:** log Nav2 `Transform data too old when converting from map to odom`, AMCL
+  `Failed to transform initial pose ... extrapolation into the future`;
+  วัดจากข้อความ: `/scan` ช้า ~0.02 s แต่ `/odom` ช้า **1.4–2.7 s** และมาแค่ ~3 Hz (ปกติ ~20 Hz)
+- **สาเหตุที่น่าจะเป็น:** `/odom` (reliable QoS) ต่อคิวยาวเมื่อ hotspot เสียแพ็กเก็ต (`/scan` เป็น best effort
+  เลยไม่ช้า) หรือ process บนหุ่นซ้อน/CPU เต็ม
+- **แก้:** runner ไม่เริ่มรอบถ้า `/odom` ช้า > 0.5 s และเตือนให้ทิ้งรอบที่หุ่นวิ่ง < 0.5 m;
+  รีสตาร์ท bringup, วางมือถือใกล้, เช็ก ping
+- **สถานะ:** ⏳
+
 ## ข้อสังเกตอื่น
 
 - **หุ่นวิ่งเบี้ยวไหม:** ทิศที่วิ่งจริงเทียบกับทิศที่หุ่นหัน (AMCL) ต่างกัน median −0.5° (dwb_static 10 รอบ)
