@@ -52,7 +52,7 @@
 - **แก้:** sim ใช้ `ROS_LOCALHOST_ONLY=1`; ตอนทดลองจริง (domain 30) ให้เช็ก `ros2 node list` ว่ามีแต่ของเรา
 - **สถานะ:** ✅ สำหรับ sim / ⚠️ ระวังตอนทดลองจริง
 
-## 6. DWB ค้างห่าง goal ~11 cm (dwb_static รอบ 2, 9)
+## 6. DWB stall ห่าง goal ~11 cm (dwb_static รอบ 2, 9)
 
 - **อาการ:** หุ่นหยุดก่อนถึง goal แล้วนิ่ง ~60 s จน Nav2 ทำ recovery 5 ครั้ง (รอบ 2 = 110 s, รอบ 9 = TIMEOUT)
 - **หลักฐาน:** `results/old_infl035/dwb_static/run_02.csv`: `v_cmd = 0.008` ตลอด แต่ `v_odom = 0`
@@ -101,7 +101,7 @@
   (ใส่ `-p controller_label:=dwb|mppi` ได้)
 - **สถานะ:** ✅
 
-## 10. LiDAR หยุดหมุน / หุ่นหลุดทั้งตัวระหว่างทดลอง (1 ธ.ค. บ่าย)
+## 10. LiDAR หยุดหมุน / หุ่น disconnectทั้งตัวระหว่างทดลอง (1 ธ.ค. บ่าย)
 
 - **อาการ:** (ก) ~16:00 LiDAR ไม่หมุน `/scan` ไม่มีข้อมูล → AMCL ไม่สร้าง frame `map`
   (ข) ~17:00 frame `odom` หาย คอมมองไม่เห็น node ของหุ่นเลย

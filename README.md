@@ -21,15 +21,15 @@
 
 | กรณี | รอบ | ถึง goal | เวลารวม [s] | เวลาช่วงเส้นตรง [s] | ใกล้สิ่งกีดขวางสุด [m] | หยุดนิ่ง [s/รอบ] |
 |---|---|---|---|---|---|---|
-| DWB นิ่ง ชุด A (inflation 0.35, tol 0.10) | 10 | 9/10 | 60.9 ± 29.1 (ไม่นับ 2 รอบที่ค้างหน้า goal: 47.3 ± 4.8) | 31.4 ± 28.0 (18.1 ± 0.7) | 0.16 ± 0.04 | 5.2 |
+| DWB นิ่ง ชุด A (inflation 0.35, tol 0.10) | 10 | 9/10 | 60.9 ± 29.1 (ไม่นับ 2 รอบที่stall หน้า goal: 47.3 ± 4.8) | 31.4 ± 28.0 (18.1 ± 0.7) | 0.16 ± 0.04 | 5.2 |
 | DWB นิ่ง ชุด B (param เดียวกับ MPPI, กล่องขาที่สอง) | 5 | 5/5 | 38.9 ± 1.2 | 19.1 ± 1.2 | 0.22 ± 0.07 | 1.6 |
 | MPPI นิ่ง (รอบ 10 มีวัตถุเพิ่ม) | 10 | 10/10 | 39.5 ± 3.9 | 15.9 ± 0.4 | 0.30 ± 0.02 | 2.5 |
 | DWB คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 36.7 ± 1.2 | 17.1 ± 1.3 | 0.34 ± 0.12 | 0.0 |
 | MPPI คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 34.9 ± 1.7 | 16.4 ± 0.6 | 0.39 ± 0.01 | 0.4 |
 
-- **DWB** เป็นแบบ "ผ่านได้ก็ผ่าน": วิ่งเฉียดสิ่งกีดขวางใกล้กว่า ส่ายและชะลอเป็นช่วงๆ เส้นทางแต่ละรอบไม่ซ้ำกัน
-- **MPPI** เป็นแบบ "ระวังก่อน": หลบเป็นเส้นโค้งนุ่มนวลที่ทำซ้ำได้ รักษาระยะห่างได้มากกว่า
-  แต่ในช่องแคบบางรอบหยุดนาน และ**ต้องจูน `ObstaclesCritic`** ไม่งั้นจะไม่ยอมผ่านทาง 77 cm เลย
+- **DWB** เข้าใกล้สิ่งกีดขวางมากกว่า (clearance ต่ำกว่า) มี oscillation และชะลอเป็นช่วงๆ เส้นทางแต่ละรอบไม่ซ้ำกัน
+- **MPPI** หลบเป็นเส้นโค้งต่อเนื่องที่ทำซ้ำได้ รักษา clearance ได้มากกว่า
+  แต่บางรอบ stall หน้าช่องแคบนาน และ**ต้อง tune `ObstaclesCritic`** ไม่เช่นนั้นจะไม่ผ่านทาง 77 cm
 - ⚠️ **ข้อจำกัด:** จำนวนรอบน้อยกว่าที่โจทย์กำหนด, ยังไม่ได้ทำคนเดิน ซ้าย→ขวา,
   DWB ชุด A กับ MPPI กล่องอยู่ขาแรกใกล้กันแต่ param costmap ต่างกัน, DWB ชุด B ใช้ param เดียวกับ MPPI แต่กล่องอยู่ขาที่สอง, ในกรณีตัดหน้า GO ขึ้นเร็วไปจนคนข้ามพ้นก่อนหุ่นมาถึงเกือบทุกรอบ
   (รายละเอียดในรายงานหัวข้อ 8 และ [PROBLEMS.md](docs/PROBLEMS.md) ข้อ 11–12)
@@ -89,7 +89,7 @@
 | tools | `check_robot.py` | เช็กว่า `/odom` `/scan` จากหุ่นมาครบและไม่ช้า | — |
 | tools | `analyze.py`, `concept_figs.py` | กราฟ + ตารางสรุปจาก CSV | — |
 | tools | `map_from_bag.py` | ดึง map จาก bag เมื่อ map_saver ไม่สร้างไฟล์ | — |
-| vision / perception | (โฟลเดอร์ว่าง) | **ไม่ได้ทำ**: กล้องบน TurtleBot ต่ำเกินจะเห็นคนช่วงที่ต้องหลบ และกล้องทำให้ WiFi ตัน — Nav2 ใช้แค่ LiDAR | Week 10/11 |
+| vision / perception | (โฟลเดอร์ว่าง) | **ไม่ได้ทำ**: กล้องบน TurtleBot ต่ำเกินจะเห็นคนช่วงที่ต้องหลบ และกล้องทำให้ WiFi congestion — Nav2 ใช้แค่ LiDAR | Week 10/11 |
 
 **การไหลของคำสั่ง:** `controller_server` → `/cmd_vel_nav` → `velocity_smoother` → `/cmd_vel_auto` →
 `drive_controller` (PID) → `/cmd_vel` → หุ่น (teleop เข้าทาง `/cmd_vel_manual` และชนะ Nav2 เสมอ)
@@ -149,7 +149,7 @@ source env.sh          # ทุก terminal ฝั่งคอม
 ```
 
 ฝั่งหุ่น: `export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger` แล้ว `ros2 launch turtlebot3_bringup robot.launch.py`
-(**ไม่ต้องเปิดกล้อง** — กล้องทำให้ WiFi ตันจนคำสั่งช้า 2–3 s)
+(**ไม่ต้องเปิดกล้อง** — กล้องทำให้ WiFi congestionจนคำสั่งช้า 2–3 s)
 
 ---
 
@@ -222,7 +222,7 @@ cd report && npm install docx && node build_report.js     # สร้าง .doc
 | v / ω สูงสุด 0.15 m/s / 1.0 rad/s | `controller_dwb.yaml`, `controller_mppi.yaml` | เท่ากันเพื่อความยุติธรรม |
 | controller 20 Hz | `nav2_common.yaml` | MPPI `model_dt` = 0.05 |
 | inflation 0.20 m / cost scaling 10 | `nav2_common.yaml` (+ MPPI ObstaclesCritic) | เดิม 0.35 → MPPI ไม่ผ่านกล่อง |
-| xy goal tolerance 0.15 m, yaw 0.5 rad | `nav2_common.yaml` | เดิม 0.10 → DWB ค้างหน้า goal |
+| xy goal tolerance 0.15 m, yaw 0.5 rad | `nav2_common.yaml` | เดิม 0.10 → DWB stall หน้า goal |
 | AMCL update 0.05 m / 0.05 rad | `nav2_common.yaml` | จาก Week 8 |
 | DWB `min_speed_xy` 0.03, `min_speed_theta` 0.2 | `controller_dwb.yaml` | กันความเร็วต่ำกว่า deadband มอเตอร์ |
 | MPPI margin 0.03, repulsion 0.5, critical 10 | `mppi_narrow.yaml` | ให้ผ่านทาง 77 cm |
