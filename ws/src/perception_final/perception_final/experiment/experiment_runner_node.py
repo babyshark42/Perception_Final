@@ -229,6 +229,27 @@ class ExperimentRunner(Node):
         ps.pose.orientation.x, ps.pose.orientation.y, ps.pose.orientation.z, ps.pose.orientation.w = q
         return ps
 
+    def pose_near_start(self, tol_xy=0.25, tol_yaw_deg=15.0):
+        pose = self.robot_pose()
+        if pose is None:
+            return False
+        sx, sy, syaw = self.g('start')
+        return (math.hypot(pose[0] - sx, pose[1] - sy) < tol_xy
+                and abs(math.degrees(wrap(pose[2] - math.radians(syaw)))) < tol_yaw_deg)
+
+    def set_initial_pose_checked(self):
+        """Send the initial pose and wait until AMCL's map pose is really at the start.
+        (mppi_cross_rl run 5: the first samples were still at the previous goal.)"""
+        for attempt in range(3):
+            self.set_initial_pose()
+            t_end = time.time() + 5.0
+            while time.time() < t_end:
+                if self.pose_near_start():
+                    return True
+                time.sleep(0.2)
+            print(f'  initial pose not accepted yet (attempt {attempt + 1}/3), sending again')
+        return False
+
     def set_initial_pose(self):
         msg = PoseWithCovarianceStamped()
         ps = self.make_pose(self.g('start'))
@@ -346,10 +367,22 @@ class ExperimentRunner(Node):
                 continue
             if need_init or ans == 'i':
                 print('initial pose -> start (robot must be on the tape)')
-                self.set_initial_pose()
+                if not self.set_initial_pose_checked():
+                    print('  !! AMCL pose is not at the start - check RViz '
+                          '(2D Pose Estimate), then Enter again')
+                    continue
                 need_init = False
+            elif not self.pose_near_start(tol_xy=0.5, tol_yaw_deg=30.0) and not g('return_to_start'):
+                print('  !! robot pose is not near the start - press i to re-send the initial pose')
+                continue
             print('driving ...')
             status, t_total = self.navigate(g('goal'), record=True)
+            for _ in range(5):                     # Nav2 activates only after the first pose
+                if status != 'REJECTED':
+                    break
+                print('  goal rejected (Nav2 still activating?) - retrying in 3 s')
+                time.sleep(3.0)
+                status, t_total = self.navigate(g('goal'), record=True)
             if status == 'REJECTED':
                 print('  !! Nav2 rejected the goal (not active yet / not localized) - not saved, '
                       'same run number again')

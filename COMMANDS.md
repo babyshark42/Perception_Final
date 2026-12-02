@@ -60,6 +60,25 @@ ros2 topic echo /drive_controller/debug     # [mode, v_ref, w_ref, v_out, w_out,
 ```
 ถ้าค่าที่ลองแล้วดี ให้เอาไปใส่ใน `config/*.yaml` ด้วย ไม่งั้นเปิดรอบหน้าจะกลับเป็นค่าเดิม
 
+## ★ การทดลองทั้งหมดในคำสั่งเดียว (อัด rosbag ทุกขั้น)
+```bash
+~/Perception_Final/tools/run_all.sh                 # เริ่ม session ใหม่ ทำ step 1-6
+N_STATIC=10 N_CROSS=5 CUE=1.3 ~/Perception_Final/tools/run_all.sh   # ค่าเริ่มต้น
+SESSION=final_20261202_0900 ~/Perception_Final/tools/run_all.sh 4   # ทำต่อจาก step 4 ใน session เดิม
+```
+| step | controller | กรณี | รอบ |
+|---|---|---|---|
+| 1 | DWB | สิ่งกีดขวางนิ่ง | N_STATIC (10) |
+| 2 | MPPI | สิ่งกีดขวางนิ่ง | N_STATIC (10) |
+| 3 | DWB | คนตัดหน้า ขวา→ซ้าย | N_CROSS (5) |
+| 4 | DWB | คนตัดหน้า ซ้าย→ขวา | N_CROSS (5) |
+| 5 | MPPI | คนตัดหน้า ขวา→ซ้าย | N_CROSS (5) |
+| 6 | MPPI | คนตัดหน้า ซ้าย→ขวา | N_CROSS (5) |
+
+สคริปต์เปิด/ปิด Nav2 + RViz และ rosbag ให้เองทุก step แต่ละ step จะบอกว่าต้องจัดสนามยังไงแล้วรอ Enter
+ผล: `results/<SESSION>/<controller>_<case>/`, bag: `bags/<SESSION>/<step>_<controller>_<case>/`, log: `results/<SESSION>/logs/`
+ต้องเปิดเองแค่ฝั่งหุ่น (`robot.launch.py`, ไม่ต้องเปิดกล้อง)
+
 ## 4. Nav2: DWB / MPPI
 ```bash
 # map ต้องมีก่อน (ข้อ 2) — ค่าเริ่มต้นใช้ maps/l_field.yaml
