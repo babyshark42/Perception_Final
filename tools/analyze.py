@@ -28,11 +28,11 @@ RES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'results')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'report', 'figures')
 MAP = os.path.join(ROOT, 'maps', 'l_field')
 # (folder under results/, label). DWB static A = first 10 runs (inflation 0.35, goal tol 0.10),
-# DWB static B = 5 runs after the parameter change, MPPI static = all 10 runs (incl. excluded/run_10).
-CONDS = [('old_infl035/dwb_static', 'DWB static A'), ('dwb_static', 'DWB static B'),
+# MPPI static = all 10 runs (incl. excluded/run_10). DWB static set B is in results/not_used/ (not used).
+CONDS = [('old_infl035/dwb_static', 'DWB static'),
          ('mppi_static', 'MPPI static'),
          ('dwb_cross_rl', 'DWB crossing R->L'), ('mppi_cross_rl', 'MPPI crossing R->L')]
-STATIC, CROSS = CONDS[:3], CONDS[3:]
+STATIC, CROSS = CONDS[:2], CONDS[2:]
 COLORS = {'dwb': '#d95f02', 'mppi': '#1b9e77'}
 
 
@@ -121,9 +121,8 @@ def main():
     plt.close(fig)
 
     # speed along the route
-    fig, axes = plt.subplots(2, 3, figsize=(14, 6), sharex=True, sharey=True)
-    axes[1, 2].axis('off')
-    for ax, (cond, label) in zip(list(axes[0]) + list(axes[1, :2]), CONDS):
+    fig, axes = plt.subplots(2, 2, figsize=(11, 6), sharex=True, sharey=True)
+    for ax, (cond, label) in zip(axes.flat, CONDS):
         runs, _ = load_runs(cond)
         ctrl = os.path.basename(cond).split('_')[0]
         for rows in runs:
@@ -138,7 +137,7 @@ def main():
         ax.axvspan(2.4 + 1.30, 2.4 + 2.05, color='gold', alpha=0.25)   # walk zone (approx.)
         ax.set_title(label)
         ax.grid(alpha=0.3)
-    for ax in list(axes[1, :2]) + [axes[0, 2]]:
+    for ax in axes[1]:
         ax.set_xlabel('distance driven [m]')
     for ax in axes[:, 0]:
         ax.set_ylabel('forward speed [m/s]')

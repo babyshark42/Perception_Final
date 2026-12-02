@@ -1,0 +1,1281 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-02-12-34-30-951181-art-HP-123367
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=MPPI map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True -> Nav2 output /cmd_vel_auto
+[INFO] [scan_fix_node-1]: process started with pid [123371]
+[INFO] [map_server-2]: process started with pid [123373]
+[INFO] [amcl-3]: process started with pid [123375]
+[INFO] [lifecycle_manager-4]: process started with pid [123377]
+[INFO] [ekf_node-5]: process started with pid [123379]
+[INFO] [drive_controller-6]: process started with pid [123381]
+[INFO] [controller_server-7]: process started with pid [123383]
+[INFO] [smoother_server-8]: process started with pid [123385]
+[INFO] [planner_server-9]: process started with pid [123387]
+[INFO] [behavior_server-10]: process started with pid [123389]
+[INFO] [bt_navigator-11]: process started with pid [123391]
+[INFO] [waypoint_follower-12]: process started with pid [123393]
+[INFO] [velocity_smoother-13]: process started with pid [123401]
+[INFO] [lifecycle_manager-14]: process started with pid [123406]
+[INFO] [rviz2-15]: process started with pid [123425]
+[lifecycle_manager-4] [INFO] [1796189671.171775530] [lifecycle_manager_localization]: Creating
+[amcl-3] [INFO] [1796189671.172566486] [amcl]: 
+[amcl-3] 	amcl lifecycle node launched. 
+[amcl-3] 	Waiting on external lifecycle transitions to activate
+[amcl-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796189671.173533196] [amcl]: Creating
+[map_server-2] [INFO] [1796189671.185686135] [map_server]: 
+[map_server-2] 	map_server lifecycle node launched. 
+[map_server-2] 	Waiting on external lifecycle transitions to activate
+[map_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-2] [INFO] [1796189671.187983454] [map_server]: Creating
+[lifecycle_manager-4] [INFO] [1796189671.190194927] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-12] [INFO] [1796189671.197453588] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1796189671.198482821] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1796189671.198541764] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[waypoint_follower-12] [INFO] [1796189671.198518375] [waypoint_follower]: Creating
+[planner_server-9] [INFO] [1796189671.227393533] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796189671.230797071] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796189671.238135846] [smoother_server]: Creating smoother server
+[planner_server-9] [INFO] [1796189671.242386364] [planner_server]: Creating
+[map_server-2] [INFO] [1796189671.300646094] [map_server]: Configuring
+[map_server-2] [INFO] [1796189671.300742083] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-2] [INFO] [1796189671.301151325] [map_io]: resolution: 0.025
+[map_server-2] [INFO] [1796189671.301172839] [map_io]: origin[0]: -0.2826
+[map_server-2] [INFO] [1796189671.301185814] [map_io]: origin[1]: -3.3581
+[map_server-2] [INFO] [1796189671.301196215] [map_io]: origin[2]: 0
+[map_server-2] [INFO] [1796189671.301259164] [map_io]: free_thresh: 0.25
+[map_server-2] [INFO] [1796189671.301278101] [map_io]: occupied_thresh: 0.65
+[map_server-2] [INFO] [1796189671.301296279] [map_io]: mode: trinary
+[map_server-2] [INFO] [1796189671.301312353] [map_io]: negate: 0
+[map_server-2] [INFO] [1796189671.301647071] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[controller_server-7] [INFO] [1796189671.302206831] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-10] [INFO] [1796189671.307681485] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796189671.329768326] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796189671.330022133] [bt_navigator]: Creating
+[map_server-2] [INFO] [1796189671.338637767] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[lifecycle_manager-14] [INFO] [1796189671.342427232] [lifecycle_manager_navigation]: Creating
+[planner_server-9] [INFO] [1796189671.353461282] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796189671.354557541] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-14] [INFO] [1796189671.363512483] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-7] [INFO] [1796189671.365099991] [controller_server]: Creating controller server
+[lifecycle_manager-4] [INFO] [1796189671.366281597] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-3] [INFO] [1796189671.367187061] [amcl]: Configuring
+[amcl-3] [INFO] [1796189671.367319594] [amcl]: initTransforms
+[velocity_smoother-13] [INFO] [1796189671.377681458] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796189671.402499548] [amcl]: initPubSub
+[controller_server-7] [INFO] [1796189671.410636472] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796189671.412076284] [local_costmap.local_costmap]: Creating Costmap
+[amcl-3] [INFO] [1796189671.417354548] [amcl]: Subscribed to map topic.
+[lifecycle_manager-4] [INFO] [1796189671.425690831] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-2] [INFO] [1796189671.425921878] [map_server]: Activating
+[map_server-2] [INFO] [1796189671.426149626] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-3] [INFO] [1796189671.428891568] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[lifecycle_manager-4] [INFO] [1796189671.535140909] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-4] [INFO] [1796189671.535200551] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-3] [INFO] [1796189671.537359328] [amcl]: Activating
+[amcl-3] [INFO] [1796189671.537413791] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1796189671.643503479] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-4] [INFO] [1796189671.643557592] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1796189671.643577354] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-14] [INFO] [1796189672.096867620] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796189672.098023947] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796189672.099421797] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796189672.100217385] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796189672.102368666] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796189672.102465951] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796189672.125650277] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796189672.130532470] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796189672.136304574] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796189672.136359570] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796189672.137400730] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796189672.159137145] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796189672.161779472] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796189672.162111510] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796189672.163737124] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-7] [INFO] [1796189672.176144722] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-7] [INFO] [1796189672.180714635] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-7] [INFO] [1796189672.180771050] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-7] [INFO] [1796189672.187371095] [controller_server]: ObstaclesCritic instantiated with 1 power and 10.000000 / 0.500000 weights. Critic will collision check based on circular cost.
+[controller_server-7] [INFO] [1796189672.187433862] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-7] [INFO] [1796189672.187876770] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796189672.187915665] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-7] [INFO] [1796189672.188271894] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-7] [INFO] [1796189672.188307540] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-7] [INFO] [1796189672.188863512] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-7] [INFO] [1796189672.188902341] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-7] [INFO] [1796189672.192053231] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-7] [INFO] [1796189672.192768518] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing not allowed.
+[controller_server-7] [INFO] [1796189672.192814763] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-7] [INFO] [1796189672.193164525] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796189672.193196038] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-7] [INFO] [1796189672.207272262] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796189672.214827380] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189672.214874707] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796189672.232153112] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796189672.232480901] [smoother_server]: Configuring smoother server
+[drive_controller-6] [INFO] [1796189672.244251497] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[smoother_server-8] [INFO] [1796189672.252575127] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796189672.254010381] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1796189672.269289616] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796189672.269642692] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796189672.269685039] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796189672.279920993] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796189672.287400619] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796189672.289876726] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796189672.289925325] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796189672.291730637] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796189672.299956317] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796189672.300011240] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796189672.300707462] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[scan_fix_node-1] [INFO] [1796189672.312503854] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[planner_server-9] [INFO] [1796189672.320669615] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[planner_server-9] [INFO] [1796189672.321134951] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796189672.321173196] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189672.321901761] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1796189672.342893962] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796189672.343387388] [behavior_server]: Configuring
+[ekf_node-5] [INFO] [1796189672.346284361] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[behavior_server-10] [INFO] [1796189672.358079352] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796189672.359284620] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796189672.368528364] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796189672.369840047] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796189672.377958366] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796189672.379165115] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796189672.387806753] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796189672.390242573] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796189672.399780098] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796189672.400861325] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796189672.407670100] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796189672.407984596] [bt_navigator]: Configuring
+[lifecycle_manager-14] [INFO] [1796189672.497035826] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796189672.497327032] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796189672.515203586] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796189672.516182258] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796189672.516497493] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796189672.520925500] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796189672.521164194] [controller_server]: Activating
+[controller_server-7] [INFO] [1796189672.521258355] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796189672.521283820] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796189672.521319593] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189672.552189129] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-15] [INFO] [1796189672.552383056] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-15] [INFO] [1796189672.585295848] [rviz2]: Stereo is NOT SUPPORTED
+[amcl-3] [WARN] [1796189672.729019052] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[rviz2-15] [INFO] [1796189672.905334907] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[rviz2-15] [ERROR] [1796189672.923568517] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-15] active samplers with a different type refer to the same texture image unit
+[controller_server-7] [INFO] [1796189673.021375740] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189673.521393608] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189674.021413032] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189674.521457880] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189675.021412212] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189675.521402577] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189676.021380505] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189676.521369607] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189677.022135001] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189677.521396630] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189678.021375293] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189678.521375075] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189679.021566975] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189679.521380698] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189680.021374416] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189680.521413301] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189681.021464182] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189681.521418140] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189682.021456707] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189682.521412288] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189683.021405316] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189683.521427659] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189684.021403510] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189684.521398900] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189685.021415802] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189685.521424903] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189686.021419382] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189686.521405470] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189687.021411684] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189687.521404116] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189688.021400758] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189688.524274916] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189689.021399573] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189689.456723109] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189688.321 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189689.521414107] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189690.021375462] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189690.521414416] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189691.022152706] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189691.521406556] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189692.021421275] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189692.185969329] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189690.932 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189692.252812963] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189688.321 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189692.521525114] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189693.021384731] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189693.521410080] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189694.021383039] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189694.521382795] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189694.978953919] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189693.741 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189695.021370233] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189695.100249325] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189690.329 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189695.521374133] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189696.021372582] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189696.512077170] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189696.512175446] [amcl]: Setting pose (1796189696.512175): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189696.525268616] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189696.812533201] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189696.812596529] [amcl]: Setting pose (1796189696.812597): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189697.021375192] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189697.113084615] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189697.113152267] [amcl]: Setting pose (1796189697.113152): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189697.521353090] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189697.661858933] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189696.550 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189698.021370284] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189698.108248425] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189692.741 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189698.521371845] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189699.021390152] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189699.521371124] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189700.021413159] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189700.489874159] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189699.359 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189700.521406423] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189700.924448687] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189695.547 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189701.021523469] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189701.521372251] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189702.021402918] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189702.521407883] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189703.021403156] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189703.080809268] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189701.966 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189703.521428344] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189703.740746730] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189700.763 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189703.933746903] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189703.933984351] [amcl]: Setting pose (1796189703.933984): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189704.021406191] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-3] [INFO] [1796189704.234364065] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189704.234640431] [amcl]: Setting pose (1796189704.234639): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189704.521375195] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-3] [INFO] [1796189704.534629651] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189704.534712332] [amcl]: Setting pose (1796189704.534712): 0.000 0.000 0.000
+[controller_server-7] [INFO] [1796189705.021623146] [local_costmap.local_costmap]: start
+[controller_server-7] [WARN] [1796189705.126293865] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-7] [INFO] [1796189705.144947659] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796189705.145391404] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189705.145432851] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189705.256155639] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189705.256256365] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796189705.257568768] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796189705.257645639] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796189705.349618823] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189704.974 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-14] [INFO] [1796189705.372169717] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189705.372218210] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796189705.372599763] [planner_server]: Activating
+[planner_server-9] [INFO] [1796189705.372677336] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796189705.372713249] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796189705.372762245] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189705.646580584] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189704.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189705.872824868] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189706.139973363] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189702.569 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189706.372846585] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189706.683530648] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189704.172 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189706.872868947] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189707.372840662] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189707.872824220] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189708.003758553] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189707.582 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189708.028959606] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189705.123 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189708.372804573] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189708.498981263] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189707.382 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189708.732220796] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189706.005 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189708.872850814] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189709.276704359] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189706.579 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189709.372891800] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189709.872814450] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189710.372862145] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189710.569063470] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189710.191 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189710.652177979] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189708.022 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189710.872915307] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189711.081001109] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189709.989 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189711.323761597] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189707.595 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189711.351583795] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189711.351833400] [amcl]: Setting pose (1796189711.351833): 0.000 0.000 0.000
+[planner_server-9] [INFO] [1796189711.372852848] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189711.652315367] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189711.652498339] [amcl]: Setting pose (1796189711.652498): 0.000 0.000 0.000
+[planner_server-9] [INFO] [1796189711.872853450] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189711.952650531] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189711.952750841] [amcl]: Setting pose (1796189711.952750): 0.000 0.000 0.000
+[rviz2-15] [INFO] [1796189712.123926550] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189708.785 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189712.372854655] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189712.872858345] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189713.239981834] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189712.597 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189713.341401506] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189710.622 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189713.372847448] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189713.852452727] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189711.129 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189713.872862630] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189713.939338752] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189712.597 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189714.372810700] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189714.872861495] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189714.908303266] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189711.996 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189715.372814210] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189715.860641966] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189715.405 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189715.872927080] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189716.125315611] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189713.522 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189716.372852043] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189716.417300226] [amcl]: createLaserObject
+[rviz2-15] [INFO] [1796189716.444704718] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189713.126 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189716.447396539] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[planner_server-9] [INFO] [1796189716.872884389] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796189715.934075 but the earliest data is at time 1796189716.404641, when looking up transform from frame [base_link] to frame [map]
+[amcl-3] [INFO] [1796189717.111466841] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189716.006 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189717.372821360] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796189716.041164 but the earliest data is at time 1796189716.404641, when looking up transform from frame [base_link] to frame [map]
+[rviz2-15] [INFO] [1796189717.563898484] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189715.204 for reason 'discarding message because the queue is full'
+[rviz2-15] [ERROR] [1796189717.819219600] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1796189716.608609 but the latest data is at time 1796189716.452652, when looking up transform from frame [base_scan] to frame [map]
+[planner_server-9] [INFO] [1796189717.873039848] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796189718.244144928] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189717.813 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189718.398811461] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[planner_server-9] [INFO] [1796189718.425832664] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189718.429391382] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796189718.449032841] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189718.013 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-14] [INFO] [1796189718.543684106] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189718.543770516] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796189718.544513570] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796189718.544582792] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796189718.544616614] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796189718.544644290] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796189718.544670116] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796189718.544694834] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796189718.544724183] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[rviz2-15] [INFO] [1796189718.651696285] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189715.422 for reason 'discarding message because the queue is full'
+[lifecycle_manager-14] [INFO] [1796189718.658277070] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189718.658349160] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796189718.658805238] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796189719.085278047] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189719.202371686] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796189719.202459732] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796189719.203030977] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796189719.203130528] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189719.317845100] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796189719.317923726] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796189719.318794561] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796189719.318931781] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189719.437029771] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796189719.437103723] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796189719.437131442] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[amcl-3] [INFO] [1796189719.971572401] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189718.816 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189720.028611137] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189715.934 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [INFO] [1796189720.992799369] [bt_navigator]: Begin navigating from current location (0.00, -0.00) to (2.68, -2.75)
+[controller_server-7] [INFO] [1796189721.015891571] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796189721.016080504] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1796189721.043198661] [controller_server]: Optimizer reset
+[rviz2-15] [INFO] [1796189721.266145211] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189718.622 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189721.412301322] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189716.609 for reason 'discarding message because the queue is full'
+[controller_server-7] [ERROR] [1796189721.543543984] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189718.124728 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189721.543663229] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189721.543756385] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189721.563428196] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796189721.564719200] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-9] [INFO] [1796189721.703973755] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189721.223 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189721.704404772] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189721.223 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796189722.132346447] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189719.224501 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189722.132439814] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189722.132502392] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189722.132590919] [controller_server]: Received a goal, begin computing control effort.
+[amcl-3] [INFO] [1796189722.504442675] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189721.424 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189722.532225972] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189719.225 for reason 'discarding message because the queue is full'
+[controller_server-7] [ERROR] [1796189722.639253316] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189719.224501 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189722.639370219] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189722.639469515] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189722.653390776] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796189722.653777279] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796189722.886225362] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.3137 Hz
+[controller_server-7] [INFO] [1796189722.905081804] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-11] [WARN] [1796189723.252150193] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796189723.412720810] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189719.983497 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189723.412843394] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189723.412947845] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189723.430823826] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796189723.431477381] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-11] [WARN] [1796189723.743513132] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189723.940566175] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189721.825 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189723.940902521] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189721.522 for reason 'discarding message because the queue is full'
+[controller_server-7] [ERROR] [1796189724.038570710] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189720.775504 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189724.038735890] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189724.038857218] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189724.039054259] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796189724.212163529] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189723.831 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189724.212879166] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189723.831 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796189724.546940467] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189721.514016 but the latest data is at time 1796189716.805668, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189724.547055770] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189724.547151204] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796189724.564556957] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796189724.564857995] [behavior_server]: Turning 1.57 for spin behavior.
+[rviz2-15] [INFO] [1796189725.035144642] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189721.514 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189725.162539082] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189724.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796189725.582122840] [drive_controller]: mode -> RATE
+[rviz2-15] [INFO] [1796189726.564563243] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189723.831 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189726.724587564] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189723.922 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189726.853406427] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189726.439 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189726.853667542] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189726.439 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189727.652513279] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189724.654 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189727.955536362] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189726.840 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [WARN] [1796189728.321056298] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796189728.321695147] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796189728.360885834] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796189728.662374375] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796189728.821145900] [drive_controller]: mode -> RATE
+[rviz2-15] [INFO] [1796189729.188560931] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189725.838 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189729.348176464] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189726.722 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189729.476150151] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189729.048 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189729.476159958] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189729.048 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189729.794931269] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189716.937109, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189729.795091877] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189729.896509469] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189716.937109, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189729.896951804] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189729.999062969] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189716.937109, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189729.999248238] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189730.100711876] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189716.937109, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.100886466] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-10] [INFO] [1796189730.165165379] [behavior_server]: spin completed successfully
+[planner_server-9] [ERROR] [1796189730.180729902] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189717.557622, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[drive_controller-6] [INFO] [1796189730.182336508] [drive_controller]: mode -> STOP
+[bt_navigator-11] [ERROR] [1796189730.203035532] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189717.557622, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.203298576] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189730.244313292] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189726.499 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189730.304755668] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189717.557622, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.304975592] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189730.406442975] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189717.557622, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.406596069] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189730.508280110] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189717.916570, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.508494706] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189730.543533321] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189729.450 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189730.609841561] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.610049738] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189730.677975769] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189730.710642752] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [WARN] [1796189730.710695591] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [ERROR] [1796189730.711545891] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.711659090] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189730.814319018] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.814452626] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [INFO] [1796189730.814699477] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [ERROR] [1796189730.916512940] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189718.086040, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189730.916698230] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.018256268] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.018453718] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.120394654] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.120664069] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189731.178505892] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189731.222518662] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.222647902] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.324194341] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.324330707] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.425486499] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.040365, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.425625037] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.527059176] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.527182085] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.628973543] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.629121091] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189731.678029015] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189731.730501779] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.730635789] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.832255986] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.832404284] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189731.933625672] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189731.933744035] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189732.005539537] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189728.848 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189732.035295526] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.035513019] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189732.037860928] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189729.622 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189732.138424618] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189719.439728, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.138556459] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189732.178141067] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189720.775504, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189732.239857627] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189720.775504, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.240069663] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796189732.279889367] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189731.857 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189732.279889848] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189731.857 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189732.341799495] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.037091, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.341916746] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189732.443261427] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.037091, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.443405602] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189732.544702016] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.154267, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.544822364] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189732.646444693] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.646617994] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189732.678313425] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189732.748058389] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.748256194] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189732.836253015] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189729.551 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189732.849722950] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.849885998] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189732.951764395] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189732.951898695] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.054160989] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.054327323] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.155722310] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.155892886] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189733.179077217] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189732.058 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796189733.179789084] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189733.257403705] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.257540257] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.358976485] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.359095572] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.460980204] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.461113894] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.562427860] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.562578143] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.664016925] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.664177769] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189733.677607433] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.214299, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189733.765742080] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.813833, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.765903035] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.867566597] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189721.813833, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.867733901] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189733.968964350] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189733.969096482] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.070418254] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.070577248] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.172425973] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.172780941] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189734.179882192] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189734.277282067] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.277406245] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.379217981] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.379353156] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.480757259] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.480911847] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189734.540933018] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189732.259 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189734.541166772] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189732.022 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189734.582316929] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.582476360] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189734.677151652] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189734.683988895] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.684155516] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.787476484] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.787637765] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796189734.829426725] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189734.265 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189734.829453420] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189734.265 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189734.889070784] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.889228089] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189734.990618957] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189734.990781571] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189735.092061910] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.092207602] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189735.177244701] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189722.629265, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189735.193809342] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.193956522] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189735.295298072] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.295425079] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189735.340131899] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189732.611 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189735.397107797] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.397228948] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189735.498447039] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.498610682] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189735.599919982] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.600068292] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189735.677221447] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189735.701990260] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.702152970] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189735.759427421] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189734.666 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189735.803611440] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.803868358] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189735.905284519] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189735.905578410] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.007561189] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.007871642] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.109908143] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.110065548] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189736.181059587] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189736.213683708] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.213972730] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.316924585] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.317281870] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.421258092] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189723.611684, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.421425614] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.523208216] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.523338298] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.624621075] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.624772051] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189736.677533729] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189736.726597563] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.726946445] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.829520949] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.829689615] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189736.931164880] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189736.931315148] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189737.032596791] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.479428, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.032705774] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189737.134736690] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.137601099] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189737.180403279] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189737.232058373] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189733.864 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189737.241255759] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.241379272] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189737.328900587] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189734.522 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189737.342617657] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.342746119] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189737.444144629] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.444270004] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796189737.515780161] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189737.073 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189737.516411759] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189737.073 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189737.545729883] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.545857761] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189737.648632946] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.648783999] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189737.677246508] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189737.750076959] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189724.859406, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.750222507] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189737.852114853] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.125232, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.852386080] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189737.936362340] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189734.578 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189737.953780799] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.354818, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189737.953907081] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.055469564] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.354818, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.055650885] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.157258569] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.354818, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.157370412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189738.179224504] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.354818, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189738.261073002] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.675978, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.261476049] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.363100346] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.675978, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.363275801] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.464852840] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.675978, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.465094158] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.566726646] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189725.992635, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.566872296] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189738.582225802] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189737.274 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189738.668548902] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.285745, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.668682030] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189738.677401634] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.285745, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189738.770701822] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.770993989] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.872533453] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.872684326] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189738.974016344] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189738.974158715] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.075649236] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.075880056] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.177384325] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.177512436] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189739.177684716] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189739.278859117] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.278999232] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.380247656] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.380414365] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.483247708] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189726.866558, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.483414748] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.584815810] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.011106, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.584963977] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189739.677078360] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.011106, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189739.686207398] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.011106, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.686395364] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.787892923] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.011106, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.788037158] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189739.832457966] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189737.322 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189739.889297188] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.224186, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.889469565] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189739.991123473] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189739.991352901] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.092709418] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.092894842] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189740.177400035] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189740.196369646] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.196553515] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.297913438] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.298043666] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.399508613] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189727.899840, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.399667644] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189740.436675363] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189736.811 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189740.501696115] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.501846080] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.603065070] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.603220632] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189740.677568963] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189740.704635002] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.704964429] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.806341945] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.806507927] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189740.908034860] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189740.908178966] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189740.980827951] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189737.274 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189741.009737717] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.009866990] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.111261418] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.111387723] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189741.177761264] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.365528, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189741.212969717] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.473531, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.213143397] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796189741.264742190] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189740.885 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189741.264751234] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189740.885 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189741.314529734] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.473531, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.314674099] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.418225856] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189728.473531, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.418388386] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.519691433] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.519840273] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.621174887] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.621339251] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189741.678113475] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189741.723163852] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.723336921] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.824742365] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.824902483] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189741.926379557] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189741.926548438] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189741.964208328] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189740.885 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189742.028049097] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.028219209] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.129394816] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.129520221] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189742.177301578] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189742.230916062] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189729.698458, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.231054595] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.332306280] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.332459461] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.433987032] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.434187337] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.535528077] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.535671228] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189742.548799799] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189739.822 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189742.637055338] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.637290249] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189742.677149340] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189742.738681281] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.738818013] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.840390918] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.840540570] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189742.941908742] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189730.198461, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189742.942053083] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189743.029006633] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189739.705 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189743.043727080] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.629088, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.043958593] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189743.145931870] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.761347, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.146098846] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189743.177081324] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.761347, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189743.248430819] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.761347, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.248587899] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189743.350575184] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.912095, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.350903578] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189743.454898347] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189731.912095, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.455281919] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189743.558537650] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.558708383] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189743.641349333] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189741.487 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189743.660050113] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.660244916] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189743.678908723] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189743.761682591] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.761909239] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189743.863381523] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.863494252] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796189743.924097974] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189743.493 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189743.924622844] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189743.493 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796189743.964994558] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189743.965135327] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.066591760] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.128026, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.066755414] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.168072961] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.312300, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.168276341] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189744.178109677] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.312300, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189744.269566137] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.312300, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.269742180] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.371138058] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.420817, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.371275634] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.472532050] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.420817, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.472649783] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.574660077] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.420817, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.574953098] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[amcl-3] [INFO] [1796189744.624091282] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189743.493 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796189744.677349751] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.420817, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189744.677701248] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.420817, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.677856813] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.779246675] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.747442, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.779378411] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.880990103] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.912262, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.881166053] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189744.982756598] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189732.912262, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189744.982875658] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.084502676] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.084678272] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189745.144999394] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189742.522 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189745.177767195] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189745.186058162] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.186283300] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.287752857] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.287895374] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.389251563] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.389374185] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.490806191] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.490978387] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.592345367] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.592490158] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189745.624920367] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189742.643 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189745.678099254] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189745.693872686] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.694032784] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.795498754] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.795639014] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.897001904] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.897126684] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189745.998433783] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.090177, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189745.998579679] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796189746.099919243] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.933121, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189746.100087841] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [ERROR] [1796189746.177294156] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.933121, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[bt_navigator-11] [ERROR] [1796189746.201347743] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189733.933121, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189746.201513267] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[rviz2-15] [INFO] [1796189746.232719673] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189743.493 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796189746.304889787] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189716.805668 but the earliest data is at time 1796189734.988421, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796189746.305033729] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796189746.396959377] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796189746.406315314] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 0.0641 Hz
+[controller_server-7] [INFO] [1796189746.418216188] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796189746.425150280] [controller_server]: Optimizer reset
+[drive_controller-6] [INFO] [1796189746.481014214] [drive_controller]: mode -> RATE
+[planner_server-9] [INFO] [1796189746.506359973] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189746.101 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189746.506750446] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189746.101 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [WARN] [1796189747.141175852] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796189747.141854054] [drive_controller]: mode -> PASS
+[amcl-3] [INFO] [1796189747.206333816] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189746.101 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796189747.360949140] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796189747.468431061] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796189747.493441968] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.493496098] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.548654847] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.548706083] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.593202579] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.593266442] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.648370180] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.648421498] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.692967363] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.693025753] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.746027530] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.746081911] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.792382694] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.792437049] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[controller_server-7] [ERROR] [1796189747.852258386] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189747.852308601] [tf_help]: Data time: 1796189747s 427465190ns, Transform time: 1796189746s 298265954ns
+[drive_controller-6] [INFO] [1796189748.161538606] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796189748.201471785] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796189748.374865964] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189746.326619 but the latest data is at time 1796189746.298266, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189748.374990565] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189748.375076238] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189748.387308367] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796189748.387990604] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-6] [INFO] [1796189748.781078046] [drive_controller]: mode -> STOP
+[controller_server-7] [ERROR] [1796189748.934366473] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189746.583223 but the latest data is at time 1796189746.298266, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189748.935310516] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189748.935405276] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796189748.935517253] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-9] [INFO] [1796189749.166677669] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189748.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189749.166704865] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189748.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796189749.441330895] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796189746.583223 but the latest data is at time 1796189746.298266, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796189749.441420682] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796189749.441499209] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796189749.457477530] [behavior_server]: Running wait
+[amcl-3] [INFO] [1796189749.866649878] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189748.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189749.915109647] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189746.101 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189750.001351843] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189746.583 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189751.204805202] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189746.422 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189751.727951440] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189751.317 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189751.727972472] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189751.317 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189752.427934562] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189751.317 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189754.327239988] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189753.925 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189754.327815852] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189753.925 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-10] [INFO] [1796189754.457666916] [behavior_server]: wait completed successfully
+[rviz2-15] [INFO] [1796189754.463834785] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189752.119 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189754.507947286] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796189754.514288106] [controller_server]: Optimizer reset
+[controller_server-7] [ERROR] [1796189754.540612537] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189754.540675503] [tf_help]: Data time: 1796189754s 487467424ns, Transform time: 1796189752s 116340888ns
+[drive_controller-6] [INFO] [1796189754.581730156] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796189754.585866777] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189754.585914207] [tf_help]: Data time: 1796189754s 487467424ns, Transform time: 1796189752s 116340888ns
+[controller_server-7] [ERROR] [1796189754.646835638] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189754.646894641] [tf_help]: Data time: 1796189754s 487467424ns, Transform time: 1796189752s 116340888ns
+[controller_server-7] [ERROR] [1796189754.685543044] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189754.685594977] [tf_help]: Data time: 1796189754s 487467424ns, Transform time: 1796189752s 116340888ns
+[amcl-3] [INFO] [1796189755.027149469] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189753.925 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796189755.163672741] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796189755.563891044] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796189756.521457944] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796189756.522561841] [drive_controller]: mode -> PASS
+[controller_server-7] [INFO] [1796189756.613777018] [controller_server]: Passing new path to controller.
+[drive_controller-6] [INFO] [1796189756.681334709] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796189756.947709212] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189756.333 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189756.947914676] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189756.333 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189757.613743119] [controller_server]: Passing new path to controller.
+[drive_controller-6] [INFO] [1796189757.722211694] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796189758.000864358] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796189758.663786795] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796189759.548533575] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189759.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189759.548570847] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189759.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [WARN] [1796189759.561062160] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796189759.561991619] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796189759.621120703] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796189759.663843357] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796189760.168843579] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796189760.713756038] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796189761.763925173] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796189762.204918404] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189761.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189762.205468762] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189761.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796189762.364923521] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[amcl-3] [INFO] [1796189762.466492803] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189761.352 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189762.763894721] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796189762.788107521] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189762.788160563] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189762.839757753] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189762.839811354] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[drive_controller-6] [WARN] [1796189762.841617816] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796189762.842508178] [drive_controller]: mode -> PASS
+[controller_server-7] [ERROR] [1796189762.891324716] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189762.891368136] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189762.942471178] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189762.942514282] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[drive_controller-6] [INFO] [1796189762.981332967] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796189762.994527896] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189762.994580296] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.043441106] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.043500011] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.093528180] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.093591197] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.141465412] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.141537917] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.196196453] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.196276933] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.247540542] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.247596785] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.290924994] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.290967128] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[controller_server-7] [ERROR] [1796189763.342359956] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.342408668] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[drive_controller-6] [INFO] [1796189763.361540693] [drive_controller]: mode -> PASS
+[controller_server-7] [ERROR] [1796189763.391255132] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.391311679] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[drive_controller-6] [INFO] [1796189763.401426622] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796189763.461121409] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796189763.461179236] [tf_help]: Data time: 1796189762s 727386417ns, Transform time: 1796189762s 151207241ns
+[bt_navigator-11] [ERROR] [1796189763.757678914] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-11] [INFO] [1796189763.757842384] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796189763.758207469] [bt_navigator]: Goal canceled
+[controller_server-7] [WARN] [1796189763.967451703] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796189763.967509085] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1796189763.967526729] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[drive_controller-6] [INFO] [1796189764.080794771] [drive_controller]: mode -> STOP
+[controller_server-7] [INFO] [1796189764.763285892] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189764.359 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189764.763285544] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189764.359 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189765.092058228] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189763.958 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189765.461881677] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796189765.461887282] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796189765.461971434] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1796189765.462043561] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1796189765.462091890] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796189765.461918639] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796189765.461985782] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796189765.462061411] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796189765.462123072] [global_costmap.global_costmap]: Deactivating
+[bt_navigator-11] [INFO] [1796189765.461931090] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1796189765.462007403] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1796189765.462070371] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1796189765.462123102] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[smoother_server-8] [INFO] [1796189765.461959747] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796189765.462068789] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796189765.462160890] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796189765.462199163] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[map_server-2] [INFO] [1796189765.461971097] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-2] [INFO] [1796189765.462098358] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-2] [INFO] [1796189765.462178832] [map_server]: Deactivating
+[map_server-2] [INFO] [1796189765.462216492] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1796189765.462258215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-4] [INFO] [1796189765.462348696] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-4] [INFO] [1796189765.462402256] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-7] [INFO] [1796189765.462939771] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796189765.463026864] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796189765.463091770] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796189765.463127477] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189765.463152144] [local_costmap.local_costmap]: Deactivating
+[lifecycle_manager-14] [INFO] [1796189765.463230030] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796189765.463351162] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1796189765.463390824] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-13] [INFO] [1796189765.463445021] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796189765.463567378] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1796189765.463641267] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1796189765.463676756] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[amcl-3] [INFO] [1796189765.465334431] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-3] [INFO] [1796189765.465471676] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-3] [INFO] [1796189765.465643573] [amcl]: Deactivating
+[amcl-3] [INFO] [1796189765.465679640] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796189765.469289047] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1796189765.469429799] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1796189765.469515140] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1796189765.469548985] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[smoother_server-8] [INFO] [1796189765.472520937] [smoother_server]: Cleaning up
+[behavior_server-10] [INFO] [1796189765.472661599] [behavior_server]: Cleaning up
+[map_server-2] [INFO] [1796189765.472763117] [map_server]: Cleaning up
+[map_server-2] [INFO] [1796189765.472823551] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-3] [INFO] [1796189765.476595563] [amcl]: Cleaning up
+[velocity_smoother-13] [INFO] [1796189765.479185869] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1796189765.479253295] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796189765.479897894] [waypoint_follower]: Cleaning up
+[bt_navigator-11] [INFO] [1796189765.481400275] [bt_navigator]: Cleaning up
+[waypoint_follower-12] [INFO] [1796189765.493887726] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[behavior_server-10] [INFO] [1796189765.497837940] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[amcl-3] [INFO] [1796189765.503211284] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796189765.505140290] [velocity_smoother]: Destroying
+[map_server-2] [INFO] [1796189765.512170263] [map_server]: Destroying
+[lifecycle_manager-4] [INFO] [1796189765.515040328] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[waypoint_follower-12] [INFO] [1796189765.517491353] [waypoint_follower]: Destroying
+[controller_server-7] [INFO] [1796189765.521884563] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796189765.533355709] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1796189765.533463540] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189765.534073146] [local_costmap.local_costmap]: Cleaning up
+[smoother_server-8] [INFO] [1796189765.539499072] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1796189765.559126271] [smoother_server]: Destroying
+[amcl-3] [INFO] [1796189765.561736619] [amcl]: Destroying
+[INFO] [lifecycle_manager-4]: process has finished cleanly [pid 123377]
+[INFO] [map_server-2]: process has finished cleanly [pid 123373]
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 123401]
+[INFO] [ekf_node-5]: process has finished cleanly [pid 123379]
+[lifecycle_manager-14] [INFO] [1796189765.730155577] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [scan_fix_node-1]: process has finished cleanly [pid 123371]
+[INFO] [drive_controller-6]: process has finished cleanly [pid 123381]
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 123393]
+[INFO] [smoother_server-8]: process has finished cleanly [pid 123385]
+[INFO] [amcl-3]: process has finished cleanly [pid 123375]
+[controller_server-7] [INFO] [1796189765.847332349] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796189765.850545206] [local_costmap.local_costmap]: Destroying
+[behavior_server-10] [INFO] [1796189765.852796210] [behavior_server]: Destroying
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 123406]
+[planner_server-9] [INFO] [1796189765.873912531] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189765.873953937] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796189765.884146833] [planner_server]: Cleaning up
+[planner_server-9] [INFO] [1796189765.893185899] [global_costmap.global_costmap]: Cleaning up
+[controller_server-7] [INFO] [1796189765.899371830] [controller_server]: Destroying
+[planner_server-9] [INFO] [1796189765.976047297] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189765.976126715] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [behavior_server-10]: process has finished cleanly [pid 123389]
+[planner_server-9] [INFO] [1796189766.007782248] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796189766.015122035] [global_costmap.global_costmap]: Destroying
+[INFO] [controller_server-7]: process has finished cleanly [pid 123383]
+[planner_server-9] [INFO] [1796189766.078977731] [planner_server]: Destroying
+[bt_navigator-11] [INFO] [1796189766.193243324] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1796189766.193311729] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [planner_server-9]: process has finished cleanly [pid 123387]
+[bt_navigator-11] [INFO] [1796189766.237415153] [bt_navigator]: Destroying
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 123391]
+[ERROR] [rviz2-15]: process has died [pid 123425, exit code -11, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/art/Perception_Final/ws/install/perception_final/share/perception_final/rviz/navigation.rviz --ros-args -r __node:=rviz2'].

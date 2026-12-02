@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 RES = os.path.expanduser('~/Perception_Final/results')
 OUT = os.path.expanduser('~/Perception_Final/report/figures')
-SETS = {'DWB': ['old_infl035/dwb_static', 'dwb_static', 'dwb_cross_rl'],
+SETS = {'DWB': ['old_infl035/dwb_static', 'dwb_cross_rl'],
         'MPPI': ['mppi_static', 'mppi_cross_rl']}
 COL = {'DWB': '#d95f02', 'MPPI': '#1b9e77'}
 
@@ -23,7 +23,7 @@ def rows_of(f):
     return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(open(f))]
 
 
-STAT_SETS = [('old_infl035/dwb_static', 'DWB static A'), ('dwb_static', 'DWB static B'),
+STAT_SETS = [('old_infl035/dwb_static', 'DWB static'),
              ('mppi_static', 'MPPI static'), ('dwb_cross_rl', 'DWB crossing'), ('mppi_cross_rl', 'MPPI crossing')]
 
 
@@ -86,7 +86,7 @@ def main():
     a1.set_ylabel('density (log)')
     a1.set_title('Commanded speed distribution, all runs')
     a1.legend(fontsize=9)
-    for ctrl, f, lab in (('DWB', 'old_infl035/dwb_static/run_01.csv', 'DWB static A, run 1'),
+    for ctrl, f, lab in (('DWB', 'old_infl035/dwb_static/run_01.csv', 'DWB static, run 1'),
                          ('MPPI', 'mppi_static/run_01.csv', 'MPPI static, run 1')):
         rows = rows_of(os.path.join(RES, f))
         a2.plot([r['t'] for r in rows], [r['w_cmd'] for r in rows], color=COL[ctrl], lw=1, label=lab)

@@ -1,0 +1,1235 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-02-12-38-07-862207-art-HP-123994
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=MPPI map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True -> Nav2 output /cmd_vel_auto
+[INFO] [scan_fix_node-1]: process started with pid [123998]
+[INFO] [map_server-2]: process started with pid [124000]
+[INFO] [amcl-3]: process started with pid [124002]
+[INFO] [lifecycle_manager-4]: process started with pid [124004]
+[INFO] [ekf_node-5]: process started with pid [124006]
+[INFO] [drive_controller-6]: process started with pid [124008]
+[INFO] [controller_server-7]: process started with pid [124010]
+[INFO] [smoother_server-8]: process started with pid [124012]
+[INFO] [planner_server-9]: process started with pid [124014]
+[INFO] [behavior_server-10]: process started with pid [124016]
+[INFO] [bt_navigator-11]: process started with pid [124018]
+[INFO] [waypoint_follower-12]: process started with pid [124020]
+[INFO] [velocity_smoother-13]: process started with pid [124028]
+[INFO] [lifecycle_manager-14]: process started with pid [124037]
+[INFO] [rviz2-15]: process started with pid [124044]
+[lifecycle_manager-4] [INFO] [1796189888.046933690] [lifecycle_manager_localization]: Creating
+[amcl-3] [INFO] [1796189888.051801149] [amcl]: 
+[amcl-3] 	amcl lifecycle node launched. 
+[amcl-3] 	Waiting on external lifecycle transitions to activate
+[amcl-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796189888.052697637] [amcl]: Creating
+[lifecycle_manager-4] [INFO] [1796189888.054246185] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[behavior_server-10] [INFO] [1796189888.139271062] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-14] [INFO] [1796189888.143571171] [lifecycle_manager_navigation]: Creating
+[controller_server-7] [INFO] [1796189888.144813302] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-14] [INFO] [1796189888.153689960] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-8] [INFO] [1796189888.168039712] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796189888.177056017] [smoother_server]: Creating smoother server
+[planner_server-9] [INFO] [1796189888.177207415] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796189888.179512490] [controller_server]: Creating controller server
+[planner_server-9] [INFO] [1796189888.192717492] [planner_server]: Creating
+[waypoint_follower-12] [INFO] [1796189888.205329285] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796189888.206493919] [waypoint_follower]: Creating
+[bt_navigator-11] [INFO] [1796189888.214180747] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796189888.214361464] [bt_navigator]: Creating
+[map_server-2] [INFO] [1796189888.215687852] [map_server]: 
+[map_server-2] 	map_server lifecycle node launched. 
+[map_server-2] 	Waiting on external lifecycle transitions to activate
+[map_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-2] [INFO] [1796189888.215852129] [map_server]: Creating
+[lifecycle_manager-4] [INFO] [1796189888.221140884] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1796189888.221203513] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-2] [INFO] [1796189888.228208546] [map_server]: Configuring
+[map_server-2] [INFO] [1796189888.228315031] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-2] [INFO] [1796189888.228713675] [map_io]: resolution: 0.025
+[map_server-2] [INFO] [1796189888.228738502] [map_io]: origin[0]: -0.2826
+[map_server-2] [INFO] [1796189888.228751016] [map_io]: origin[1]: -3.3581
+[map_server-2] [INFO] [1796189888.228766816] [map_io]: origin[2]: 0
+[map_server-2] [INFO] [1796189888.228778947] [map_io]: free_thresh: 0.25
+[map_server-2] [INFO] [1796189888.228793426] [map_io]: occupied_thresh: 0.65
+[map_server-2] [INFO] [1796189888.228812707] [map_io]: mode: trinary
+[map_server-2] [INFO] [1796189888.228827774] [map_io]: negate: 0
+[map_server-2] [INFO] [1796189888.229184226] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[map_server-2] [INFO] [1796189888.242028582] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[controller_server-7] [INFO] [1796189888.254952148] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796189888.256016202] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-4] [INFO] [1796189888.260070962] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-3] [INFO] [1796189888.260945547] [amcl]: Configuring
+[amcl-3] [INFO] [1796189888.261077453] [amcl]: initTransforms
+[planner_server-9] [INFO] [1796189888.261464069] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796189888.263827118] [global_costmap.global_costmap]: Creating Costmap
+[velocity_smoother-13] [INFO] [1796189888.273977145] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796189888.291511781] [amcl]: initPubSub
+[amcl-3] [INFO] [1796189888.301461125] [amcl]: Subscribed to map topic.
+[lifecycle_manager-4] [INFO] [1796189888.312485764] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-2] [INFO] [1796189888.312735940] [map_server]: Activating
+[map_server-2] [INFO] [1796189888.312998426] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-3] [INFO] [1796189888.314805978] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[lifecycle_manager-14] [INFO] [1796189888.358249148] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796189888.358312293] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796189888.359720726] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796189888.359925281] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796189888.360024228] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796189888.360070352] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796189888.368064657] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796189888.374160222] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796189888.381401759] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796189888.381454702] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796189888.382695363] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796189888.400948269] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796189888.403577702] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796189888.405422621] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796189888.406841183] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-7] [INFO] [1796189888.409255387] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-7] [INFO] [1796189888.411795089] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-7] [INFO] [1796189888.411856036] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-7] [INFO] [1796189888.414127644] [controller_server]: ObstaclesCritic instantiated with 1 power and 10.000000 / 0.500000 weights. Critic will collision check based on circular cost.
+[controller_server-7] [INFO] [1796189888.414188678] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-7] [INFO] [1796189888.415043829] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796189888.415087548] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-7] [INFO] [1796189888.416299429] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-7] [INFO] [1796189888.416355176] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-7] [INFO] [1796189888.418468425] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-7] [INFO] [1796189888.418524054] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-7] [INFO] [1796189888.420124986] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-7] [INFO] [1796189888.421592478] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing not allowed.
+[controller_server-7] [INFO] [1796189888.421639265] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[lifecycle_manager-4] [INFO] [1796189888.421066829] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-4] [INFO] [1796189888.421115631] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[controller_server-7] [INFO] [1796189888.422064129] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-7] [INFO] [1796189888.422100212] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[amcl-3] [INFO] [1796189888.423360034] [amcl]: Activating
+[amcl-3] [INFO] [1796189888.423400880] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1796189888.437536917] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796189888.444301944] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189888.444337147] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796189888.456846600] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796189888.457176779] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796189888.481311262] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796189888.486207172] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1796189888.520464301] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796189888.520988458] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796189888.521040476] [global_costmap.global_costmap]: Configuring
+[lifecycle_manager-4] [INFO] [1796189888.529693483] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-4] [INFO] [1796189888.529745814] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1796189888.529765457] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-9] [INFO] [1796189888.539992322] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796189888.563021024] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796189888.570776060] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796189888.570829676] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796189888.571386176] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796189888.581794334] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796189888.582747326] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796189888.585167200] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796189888.624041645] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796189888.624115146] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189888.624676252] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-9] [INFO] [1796189888.626509351] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[lifecycle_manager-14] [INFO] [1796189888.671648099] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796189888.672923939] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796189888.692844344] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796189888.694310909] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796189888.711507449] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796189888.713331769] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796189888.723934454] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796189888.725041864] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796189888.736345385] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796189888.739744937] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796189888.753257457] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796189888.754600257] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796189888.764274330] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796189888.764606722] [bt_navigator]: Configuring
+[lifecycle_manager-14] [INFO] [1796189888.933088815] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796189888.933578108] [waypoint_follower]: Configuring
+[ekf_node-5] [INFO] [1796189888.934346857] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[scan_fix_node-1] [INFO] [1796189889.004992000] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[waypoint_follower-12] [INFO] [1796189889.013702353] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796189889.027829093] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796189889.034514225] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796189889.057690149] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796189889.066424894] [controller_server]: Activating
+[controller_server-7] [INFO] [1796189889.066538784] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796189889.066571021] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796189889.066617355] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189889.075879152] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-15] [INFO] [1796189889.076089595] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-15] [INFO] [1796189889.123833979] [rviz2]: Stereo is NOT SUPPORTED
+[drive_controller-6] [INFO] [1796189889.153662871] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[amcl-3] [WARN] [1796189889.267973691] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[rviz2-15] [INFO] [1796189889.441329803] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[rviz2-15] [ERROR] [1796189889.459888079] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-15] active samplers with a different type refer to the same texture image unit
+[controller_server-7] [INFO] [1796189889.566693820] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189890.066769124] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189890.566733165] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189891.066749805] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189891.566729039] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189892.066725829] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189892.566699986] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189893.066701911] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189893.566705703] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189894.066670940] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189894.566669639] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189895.066666615] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189895.556620040] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189894.566 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189895.566699581] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189896.066682416] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189896.566737085] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189897.067772969] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189897.566698477] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189898.066761234] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189898.250598902] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189897.178 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189898.566760488] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189899.066723362] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189899.566756599] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189900.066727690] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189900.501470855] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189894.566 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189900.566759559] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189900.780825841] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189899.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189901.066925084] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189901.569681582] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189902.066706761] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189902.566745012] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189903.066936450] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189903.318329687] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189897.982 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189903.567184183] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189904.066714590] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189904.298313018] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189903.207 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189904.566765915] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189905.066714133] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189905.566644024] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189906.035632652] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189903.207 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189906.066722837] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189906.566683455] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189907.013320375] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189906.017 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189907.066689306] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189907.566687520] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189908.066818433] [local_costmap.local_costmap]: start
+[controller_server-7] [WARN] [1796189908.168133999] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-7] [INFO] [1796189908.175953960] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796189908.176324031] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796189908.176354682] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189908.285951891] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189908.286000007] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796189908.286343070] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796189908.286390361] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189908.392869016] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189908.392929497] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796189908.393402743] [planner_server]: Activating
+[planner_server-9] [INFO] [1796189908.393461784] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796189908.393485188] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796189908.393517175] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189908.605486137] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189908.225 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189908.659520058] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189906.619 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189908.893603843] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189909.172309605] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189904.465 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189909.393610155] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189909.632812417] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189908.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189909.893591706] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189910.393594633] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189910.483794582] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189908.168 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189910.893609717] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189911.134392395] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189910.836 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189911.251889216] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189908.827 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189911.396372155] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189911.796098106] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189909.073 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189911.893613735] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189912.248873128] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189911.237 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189912.393571862] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189912.893595127] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189913.268522669] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189910.867 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189913.393622602] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189913.728823725] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189913.446 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189913.843959629] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189911.036 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189913.893597890] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189914.387848972] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189911.631 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189914.393618582] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189914.833566306] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189913.847 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189914.893614440] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189915.393623387] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189915.892631464] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189913.268 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189915.894173333] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189916.368960332] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189916.056 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189916.393612758] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189916.500329306] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189912.844 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189916.893885556] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189916.980964840] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189913.371 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189917.241625229] [rviz2]: Setting estimate pose: Frame:map, Position(-0.012495, -0.00312495, 0), Orientation(0, 0, -1.88225e-06, 1) = Angle: -3.7645e-06
+[amcl-3] [INFO] [1796189917.242564268] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796189917.242870488] [amcl]: Setting pose (1796189917.242869): -0.012 -0.003 -0.000
+[planner_server-9] [INFO] [1796189917.393610408] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189917.478418451] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189916.458 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189917.893606105] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189918.393612559] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189918.676753510] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189916.067 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189918.893592339] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189918.944664627] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189918.666 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189919.284209256] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189916.458 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189919.393571726] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189919.572826628] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189916.368 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189919.893595956] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189920.259430562] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189919.268 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189920.393610260] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189920.893617184] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189921.393611994] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189921.396624049] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189918.967 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189921.586899221] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189921.276 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189921.844143402] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189918.867 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189921.893588763] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189922.196780661] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189919.831 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189922.393625234] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189922.836318262] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189921.678 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189922.893616311] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189923.393614721] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189923.894265094] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189924.084385473] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189921.367 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189924.168332909] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189923.887 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189924.393596138] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189924.789702290] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189921.373 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189924.893592277] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189924.916631726] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189921.075 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189925.393611617] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796189925.893677840] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189925.898508513] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189924.890 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189926.393867201] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796189926.752006656] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189926.497 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189926.773310711] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189924.067 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189926.893571021] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189927.380285829] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189923.041 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189927.393572329] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796189927.476871112] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189924.288 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189927.893591603] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796189928.073088134] [amcl]: createLaserObject
+[rviz2-15] [INFO] [1796189928.374346700] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[planner_server-9] [INFO] [1796189928.393648702] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796189927.579088 but the earliest data is at time 1796189928.299514, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796189928.893591535] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796189927.835943 but the earliest data is at time 1796189928.299514, when looking up transform from frame [base_link] to frame [map]
+[amcl-3] [INFO] [1796189929.083376605] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189928.102 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189929.393591929] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796189928.237443 but the earliest data is at time 1796189928.299514, when looking up transform from frame [base_link] to frame [map]
+[rviz2-15] [ERROR] [1796189929.402367006] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1796189928.504015 but the latest data is at time 1796189928.339508, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [INFO] [1796189929.588495007] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189926.267 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189929.592464149] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189929.307 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189929.893745427] [global_costmap.global_costmap]: start
+[rviz2-15] [INFO] [1796189930.356385474] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189927.099 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189930.424671950] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[planner_server-9] [INFO] [1796189930.446053966] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796189930.450142276] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189930.569777444] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189930.569877048] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796189930.570789803] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796189930.570877923] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796189930.570926322] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796189930.570985802] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796189930.571012802] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796189930.571036381] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796189930.571066564] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796189930.641625766] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189930.311 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-14] [INFO] [1796189930.683592857] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796189930.683690426] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796189930.684302495] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796189931.061928450] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189931.175767624] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796189931.175868925] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796189931.176907621] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796189931.177026922] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189931.292579420] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796189931.292705917] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796189931.293702339] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796189931.293897889] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796189931.415469888] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796189931.415594618] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796189931.415654844] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-15] [INFO] [1796189931.572616954] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189927.701 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189931.708937464] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189930.713 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189932.225169342] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189931.917 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189932.276201959] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189929.767 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189932.916855551] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189929.910 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189933.194971881] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189932.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189934.196865222] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189931.692 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189934.287900204] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189933.322 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189934.792124437] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189934.527 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189935.812509520] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189935.531 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189936.372117373] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189934.125 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189936.930667666] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189935.932 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189937.267645962] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189935.210 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189937.779838259] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189935.267 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189938.003675265] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189937.739 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189938.419202868] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189938.141 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189938.900319175] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189935.732 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189939.728105497] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189938.743 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189939.796007478] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189937.434 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189940.624592718] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189940.349 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189941.037691112] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189940.549 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189942.339001715] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189941.353 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189944.454482708] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189944.163 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189944.454741343] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189944.163 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189944.692378404] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189941.967 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189945.154539712] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189944.163 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189945.684356777] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189942.089 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189946.324558289] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189941.754 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189947.380938749] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189944.967 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189947.633866372] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189947.375 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189947.635495649] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189947.375 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189948.276421644] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189944.736 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189948.335518898] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189947.375 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189948.980023856] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189945.769 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189950.199350617] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189947.667 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189950.250784652] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189949.784 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189950.250824427] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189949.784 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189950.868735733] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189948.021 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189950.950404179] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189949.784 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189951.540036222] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189948.379 for reason 'discarding message because the queue is full'
+[rviz2-15] [ERROR] [1796189951.888790273] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189951.189059 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.889518817] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189950.988560 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.890307733] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189950.589681 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.890791255] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189949.783840 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.891220691] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189949.583189 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.891327224] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189949.181727 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.891407946] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189948.980948 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189951.891483994] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189948.579496 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_scan] to frame [map]
+[planner_server-9] [ERROR] [1796189952.198366385] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189951.609138 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189952.697462199] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189951.815820 but the earliest data is at time 1796189951.988560, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[controller_server-7] [INFO] [1796189952.820194736] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189952.594 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189952.820194619] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189952.594 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189954.357294193] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189953.397 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189955.497334860] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189955.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189955.497818616] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189955.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189956.019728190] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189951.591 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189956.980038319] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189951.609 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189956.980173568] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189954.467 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189956.989801774] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189955.806 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189958.059006783] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189957.813 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189958.059006886] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189957.813 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189958.612838700] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189956.209 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189959.572328399] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189957.078 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189959.596470909] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189958.616 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189959.667658611] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189957.167 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189960.726636180] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189960.423 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189960.727405748] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189960.423 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189961.235831155] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189959.219 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189962.593304779] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189961.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189963.732928641] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189963.431 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189963.733490166] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189963.431 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189964.980264753] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189962.567 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189965.218800963] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189964.232 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189965.237716323] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189962.429 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189965.396704580] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189962.480 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189966.369093422] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189966.035 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189966.369221798] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189966.035 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189967.572372815] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189965.167 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189967.901164975] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189966.836 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189967.988296795] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189964.400 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189968.020362997] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189964.634 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189968.918826420] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189968.639 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189968.920390783] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189968.639 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189970.406469278] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189969.440 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189972.094921790] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189971.845 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189972.095460839] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189971.845 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189972.596228715] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189970.067 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189973.012584192] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189970.042 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189973.016035847] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189972.046 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189973.267898276] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189970.106 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189974.730915689] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189974.450 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189974.730915759] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189974.450 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189975.660740078] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189974.651 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189976.851991056] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189974.450 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189976.884697268] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189974.714 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189977.384096233] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189977.056 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189977.384445937] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189977.056 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189977.492841025] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189974.867 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189978.459115284] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189977.457 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189979.476224073] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189977.056 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189979.476623344] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189976.272 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189979.954391588] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189979.661 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189979.954430960] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189979.661 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189980.180480640] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189977.667 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189982.042772417] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189981.065 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189982.068775723] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189978.233 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189982.132426728] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189978.259 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796189982.540719057] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189982.268 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189982.540806144] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189982.268 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189982.997810823] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189980.368 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796189984.595633730] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189981.368 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796189984.637982730] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189983.671 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189984.659729610] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189982.268 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189985.175394815] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189984.874 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189985.175516147] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189984.874 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189985.588789757] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189982.967 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189986.699783593] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189974.714111, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189987.188721429] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189984.654 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189987.201369748] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189974.714111, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796189987.505494134] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189986.478 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189987.668848428] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189984.272 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189987.700070728] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189974.714111, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[controller_server-7] [INFO] [1796189987.962196142] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189987.681 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189987.962341486] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189987.681 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189988.181031306] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189985.367 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189988.199446977] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189976.038136, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189988.702975542] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189976.038136, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189989.204629911] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189976.038136, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189989.697584309] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189977.028547, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189989.780530995] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189986.107 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189990.201024227] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189978.079984, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796189990.292005256] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189989.285 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189990.293455081] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189987.681 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189990.591473746] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189990.287 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189990.591895918] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189990.287 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796189990.699604528] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189979.482223, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189990.868273295] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189988.467 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189991.199616881] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189980.136118, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189991.697309655] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189980.558285, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189992.204209215] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189980.885812, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189992.372009596] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189990.229 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189992.700441168] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189980.885812, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796189992.858968639] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189991.891 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189992.916079680] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189990.889 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796189993.186394875] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189992.894 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189993.186534277] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189992.894 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796189993.200312673] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189981.824681, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189993.399159935] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189990.867 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189993.702911304] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189982.127111, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189994.201658235] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189982.451740, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189994.703591478] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189982.451740, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796189994.998204271] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189992.635 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189995.201539642] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189983.048496, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796189995.502381190] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796189994.498 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189995.541005227] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796189992.894 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189995.701352296] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189984.306263, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [INFO] [1796189995.814338720] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189995.501 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796189995.814783257] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189995.501 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796189996.084253236] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796189993.368 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796189996.201375120] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189984.306263, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796189996.700911256] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796189974.648562 but the earliest data is at time 1796189985.311518, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [ERROR] [1796189997.733491465] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189996.703786 but the earliest data is at time 1796189997.110112, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-15] [ERROR] [1796189997.733785678] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796189996.904455 but the earliest data is at time 1796189997.110112, when looking up transform from frame [base_scan] to frame [map]
+[controller_server-7] [INFO] [1796189998.410582288] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189998.107 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796189998.410709567] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796189998.107 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796189998.526718219] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1796189998.526857584] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796189998.526785 but the latest data is at time 1796189998.404296, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1796189998.526896959] [amcl]: Setting pose (1796189998.526896): 0.000 0.000 0.000
+[amcl-3] [INFO] [1796189998.827125339] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1796189998.827216899] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796189998.827167 but the latest data is at time 1796189998.576884, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1796189998.827260061] [amcl]: Setting pose (1796189998.827260): 0.000 0.000 0.000
+[amcl-3] [INFO] [1796189999.127582128] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1796189999.127669452] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796189999.127626 but the latest data is at time 1796189998.777414, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1796189999.127689371] [amcl]: Setting pose (1796189999.127689): 0.000 0.000 0.000
+[bt_navigator-11] [INFO] [1796190000.932656613] [bt_navigator]: Begin navigating from current location (-0.00, -0.00) to (2.68, -2.75)
+[controller_server-7] [INFO] [1796190000.955841400] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796190000.956001135] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1796190000.980076014] [controller_server]: Optimizer reset
+[controller_server-7] [WARN] [1796190001.027181619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190001.039754507] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190000.715 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190001.039768611] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190000.715 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190001.052609684] [drive_controller]: mode -> RATE
+[controller_server-7] [WARN] [1796190001.060781257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190001.207348827] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190002.006495223] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190002.256785631] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-6] [WARN] [1796190002.872485840] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190002.873307649] [drive_controller]: mode -> PASS
+[amcl-3] [INFO] [1796190002.905012428] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190001.918 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190003.051965892] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190003.056838070] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190003.257411134] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190003.457271536] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190003.508315147] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190003.559076910] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190003.609918754] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190003.695434236] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190003.324 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190003.695927118] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190003.324 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190003.706680620] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190004.056839245] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190004.056912842] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190004.106791179] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190004.156877115] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190005.106494088] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190006.092638518] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190006.093479380] [drive_controller]: mode -> PASS
+[controller_server-7] [INFO] [1796190006.106491002] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190006.223280353] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190005.932 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190006.223711285] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190005.932 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190006.252504661] [drive_controller]: mode -> RATE
+[controller_server-7] [WARN] [1796190006.959174024] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190007.010573156] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190007.156496328] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190007.273849559] [controller_server]: Optimizer reset
+[controller_server-7] [INFO] [1796190007.289574370] [controller_server]: Optimizer reset
+[controller_server-7] [ERROR] [1796190007.289674469] [controller_server]: Optimizer fail to compute path
+[controller_server-7] [WARN] [1796190007.289760157] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190007.303125385] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796190007.304110263] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796190007.409337257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190008.209410207] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190008.872083873] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190008.873002330] [drive_controller]: mode -> PASS
+[controller_server-7] [INFO] [1796190008.879844675] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190008.541 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190008.880000184] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190008.541 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190008.952083888] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190009.209411099] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190010.259503596] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190011.259467225] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796190011.444684648] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190011.148 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190011.445565541] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190011.148 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [WARN] [1796190011.832140607] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190011.832850777] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190011.971961448] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190012.309404441] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190013.309405334] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796190014.073925473] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190013.756 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190014.074164161] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190013.756 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190014.359409726] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190014.772115311] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190014.772733771] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190014.792965964] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190015.359524647] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190015.964947030] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190016.019812756] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190016.113274159] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190016.168911876] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190016.409528195] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190016.565373011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190016.612695713] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190016.703150883] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190016.362 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190016.703374686] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190016.362 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190016.712620382] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190016.768788531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190017.409415936] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190018.459667174] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190018.732793794] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190018.733832018] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190018.892649389] [drive_controller]: mode -> RATE
+[planner_server-9] [INFO] [1796190019.399731113] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190018.970 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190019.400801043] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190018.970 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190019.509410820] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190020.509436104] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190021.193308535] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190021.195528369] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190021.372559569] [drive_controller]: mode -> RATE
+[amcl-3] [INFO] [1796190021.405629864] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190020.375 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190021.412387351] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190021.473299991] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190021.511104622] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190021.559411033] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190021.594773893] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.594845945] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.644773555] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.644825361] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.696585365] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.696635599] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.745222087] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.745286599] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.800401009] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.800454018] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.842632837] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.842685496] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.895409096] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.895464386] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.943336702] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.943391774] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190021.996462249] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190021.996514805] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.042153342] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.042214297] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.090152343] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.090198224] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.145466690] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.145513001] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[planner_server-9] [INFO] [1796190022.169965478] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190021.778 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190022.170078317] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190021.778 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796190022.196939857] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.196993984] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.243268126] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.243320614] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[drive_controller-6] [INFO] [1796190022.253440027] [drive_controller]: mode -> PASS
+[controller_server-7] [ERROR] [1796190022.295629859] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.295686338] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[drive_controller-6] [INFO] [1796190022.312937279] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796190022.350493669] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.350546754] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.400324921] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.400377363] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.447477880] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.447531557] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.499268563] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.499322443] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.542670872] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.542723902] [tf_help]: Data time: 1796190021s 503396445ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [INFO] [1796190022.559437326] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190022.594809504] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.594860744] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.645048132] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.645097320] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.692667011] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.692719993] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.742952554] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.743006976] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.796362878] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.796413714] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.845602457] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.845648368] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.897822293] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.897873104] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.950081179] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.950133568] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190022.997575559] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190022.997629029] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190023.049480324] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190023.049535906] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190023.098901786] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190023.098959574] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190023.146081899] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190023.146143445] [tf_help]: Data time: 1796190022s 533269761ns, Transform time: 1796190021s 174239329ns
+[controller_server-7] [ERROR] [1796190023.666677360] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190022.084982 but the latest data is at time 1796190021.174239, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190023.666784858] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190023.666861396] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190023.666972320] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796190023.782781251] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190024.241486045] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190024.599896990] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190024.636844278] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190024.637622215] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190024.652768628] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190024.653740239] [drive_controller]: mode -> PASS
+[amcl-3] [INFO] [1796190024.806896097] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190023.784 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190024.852140503] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190024.996476862] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190024.386 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190024.998345650] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190024.386 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190025.682850754] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796190026.640712941] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190026.694415724] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190026.694469660] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190026.733912575] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.733980911] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[controller_server-7] [WARN] [1796190026.734001375] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190026.768429493] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.768479695] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[controller_server-7] [ERROR] [1796190026.817264899] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.817323117] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[controller_server-7] [ERROR] [1796190026.865560945] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.865618103] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[controller_server-7] [ERROR] [1796190026.920227616] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.920318984] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[controller_server-7] [ERROR] [1796190026.965243442] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190026.965294841] [tf_help]: Data time: 1796190026s 653230192ns, Transform time: 1796190025s 987918079ns
+[amcl-3] [INFO] [1796190027.396932021] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190026.392 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190027.521615631] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190027.195 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190027.522149987] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190027.195 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [WARN] [1796190027.652111915] [drive_controller]: EKF feedback 0.31 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190027.652952249] [drive_controller]: mode -> PASS
+[controller_server-7] [INFO] [1796190027.732866652] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190027.766125474] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190027.766199548] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190027.814676794] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190027.814724155] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190027.864189873] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190027.864257784] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[drive_controller-6] [INFO] [1796190027.892409757] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796190027.917948663] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190027.917998582] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190027.971491334] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190027.971537881] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.019027597] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.019085424] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.065713343] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.065756802] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.115900301] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.115951898] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.166930897] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.166986871] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.219145655] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.219190349] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.265061215] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.265118278] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.320799181] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.320844005] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [ERROR] [1796190028.392256152] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.392329265] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.392356308] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190028.452647401] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.452702441] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.452726077] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190028.512713218] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.512773701] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.512797776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190028.564781287] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.564853673] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.564878946] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190028.624699287] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.624758224] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.624784492] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190028.668643280] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190028.668696108] [tf_help]: Data time: 1796190027s 683202191ns, Transform time: 1796190027s 191663933ns
+[controller_server-7] [WARN] [1796190028.668712316] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796190029.177446047] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190027.219104 but the latest data is at time 1796190027.191664, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190029.177544534] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190029.177618605] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190029.177716859] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-6] [INFO] [1796190029.512531200] [drive_controller]: mode -> STOP
+[controller_server-7] [ERROR] [1796190029.684207404] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190027.219104 but the latest data is at time 1796190027.191664, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190029.684308854] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190029.684382280] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190029.703058082] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796190029.703468108] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796190029.905275774] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.9740 Hz
+[controller_server-7] [INFO] [1796190029.923507948] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796190030.018043851] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-6] [INFO] [1796190030.052638583] [drive_controller]: mode -> RATE
+[controller_server-7] [WARN] [1796190030.055560833] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190030.093678593] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190030.125690996] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-9] [INFO] [1796190030.150144291] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190029.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190030.150320970] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190029.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190030.235775116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190030.292980824] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190030.333791861] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-6] [WARN] [1796190030.952788956] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190030.953744798] [drive_controller]: mode -> PASS
+[controller_server-7] [INFO] [1796190030.973819250] [controller_server]: Passing new path to controller.
+[amcl-3] [INFO] [1796190031.057749039] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190030.003 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190031.192463583] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190032.023651839] [controller_server]: Passing new path to controller.
+[planner_server-9] [INFO] [1796190032.718164327] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190032.410 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190032.718621334] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190032.410 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190033.245203010] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796190033.245273198] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796190034.045420746] [controller_server]: Passing new path to controller.
+[drive_controller-6] [WARN] [1796190034.172587613] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190034.173460144] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190034.392102516] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190035.095254491] [controller_server]: Passing new path to controller.
+[amcl-3] [INFO] [1796190035.265823939] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190034.216 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190035.381950591] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190035.020 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190035.381961903] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190035.020 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796190035.453406849] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796190035.495814625] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-6] [INFO] [1796190035.874379549] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190035.911984715] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190036.145258225] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190036.179742642] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.179796696] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.230555379] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.230603999] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.277774158] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.277827405] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.333886568] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.333935201] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.378187967] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.378250640] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.431955197] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.432012754] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[drive_controller-6] [WARN] [1796190036.433028513] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190036.433979508] [drive_controller]: mode -> PASS
+[controller_server-7] [ERROR] [1796190036.478545645] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.478606036] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.526071997] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.526123213] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[drive_controller-6] [INFO] [1796190036.573056893] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796190036.579475842] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.579532461] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.629489488] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.629539598] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.676993620] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.677044384] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.726862201] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.726905113] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.777151407] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.777209586] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.828792999] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.828849892] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.879335839] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.879453730] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.926661071] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.926716369] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190036.978778329] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190036.978829377] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.027206938] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.027279006] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.075792250] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.075843562] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.129406526] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.129457262] [tf_help]: Data time: 1796190036s 83241930ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [INFO] [1796190037.145253084] [controller_server]: Passing new path to controller.
+[drive_controller-6] [INFO] [1796190037.153444345] [drive_controller]: mode -> PASS
+[controller_server-7] [ERROR] [1796190037.179624368] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.180563692] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.228077671] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.228989944] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.279257698] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.279314095] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[drive_controller-6] [INFO] [1796190037.312753259] [drive_controller]: mode -> RATE
+[controller_server-7] [ERROR] [1796190037.327893937] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.327942230] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.381585578] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.381631906] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.426409599] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.426463171] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.478271247] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.478322397] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[controller_server-7] [ERROR] [1796190037.530153174] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190037.530207631] [tf_help]: Data time: 1796190037s 113487100ns, Transform time: 1796190035s 15278521ns
+[amcl-3] [INFO] [1796190037.810813204] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190036.825 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190037.931972935] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190037.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190037.932010327] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190037.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796190038.051660104] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190035.415436 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190038.051782936] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190038.051869213] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190038.063616942] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796190038.064388026] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-6] [INFO] [1796190038.512275394] [drive_controller]: mode -> STOP
+[controller_server-7] [ERROR] [1796190038.580691769] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190035.923585 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190038.580785101] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190038.580840552] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190038.580954019] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [ERROR] [1796190039.086839619] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190036.463626 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190039.086927719] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190039.087008940] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796190039.103413221] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796190039.103619853] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-6] [INFO] [1796190039.112314528] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.152033533] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.211962708] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.252337627] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.312523107] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.352475535] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.412813666] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.452248266] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.512276829] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.552350877] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.612360169] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.652660326] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.712064831] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.751945852] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.812313335] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.852686783] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190039.912386072] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190039.951903208] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190040.012014117] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190040.052531266] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190040.111960200] [drive_controller]: mode -> RATE
+[drive_controller-6] [WARN] [1796190040.132039830] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190040.132660714] [drive_controller]: mode -> PASS
+[rviz2-15] [INFO] [1796190040.183842991] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190036.464 for reason 'discarding message because the queue is full'
+[behavior_server-10] [INFO] [1796190040.403855593] [behavior_server]: spin completed successfully
+[drive_controller-6] [INFO] [1796190040.411928094] [drive_controller]: mode -> STOP
+[rviz2-15] [INFO] [1796190040.430692232] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796190037.627 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796190040.453389908] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796190040.458660804] [controller_server]: Optimizer reset
+[amcl-3] [INFO] [1796190040.475584664] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190039.433 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190040.563409679] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190039.833 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190040.563493359] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190039.833 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796190040.965276315] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190038.764993 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190040.965377349] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190040.965445429] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190040.983082387] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796190040.984125372] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [ERROR] [1796190041.581002493] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190039.819587 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190041.581119556] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190041.581198365] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190041.581317848] [controller_server]: Received a goal, begin computing control effort.
+[rviz2-15] [INFO] [1796190041.590480880] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190038.867 for reason 'discarding message because the queue is full'
+[controller_server-7] [ERROR] [1796190042.088586609] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190039.819587 but the latest data is at time 1796190035.015279, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190042.088708782] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190042.088812686] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796190042.103320084] [behavior_server]: Running wait
+[rviz2-15] [INFO] [1796190042.736809829] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190039.820 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796190042.959971460] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796190040.636 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796190043.050432051] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190042.041 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190043.198144823] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190042.843 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190043.198733684] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190042.843 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796190044.218874285] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190041.767 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796190045.264116107] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190041.899 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796190045.508706525] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796190042.442 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796190045.674161695] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190044.650 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190045.782335742] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190045.452 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190045.782445147] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190045.452 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796190046.934554305] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190044.467 for reason 'discarding message because the queue is full'
+[bt_navigator-11] [ERROR] [1796190047.024660464] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796190035.015279 but the earliest data is at time 1796190035.606743, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796190047.024861450] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-10] [INFO] [1796190047.103508601] [behavior_server]: wait completed successfully
+[bt_navigator-11] [ERROR] [1796190047.126114072] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796190035.015279 but the earliest data is at time 1796190035.749258, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796190047.126316156] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1796190047.227596613] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796190035.015279 but the earliest data is at time 1796190035.923585, when looking up transform from frame [base_link] to frame [map]
+[bt_navigator-11] 
+[bt_navigator-11] [WARN] [1796190047.227784759] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796190047.249568724] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796190047.269647350] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796190047.274776595] [controller_server]: Optimizer reset
+[drive_controller-6] [INFO] [1796190047.352410895] [drive_controller]: mode -> RATE
+[amcl-3] [INFO] [1796190048.260708724] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190047.258 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190048.319833672] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796190048.357875716] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.357920580] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[planner_server-9] [INFO] [1796190048.386024558] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190048.060 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190048.386081599] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190048.060 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [ERROR] [1796190048.408691748] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.408746551] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190048.455614858] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.455685364] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190048.507744163] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.507791909] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190048.558951848] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.559017811] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190048.609144497] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.609198795] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190048.654900864] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796190048.654952435] [tf_help]: Data time: 1796190048s 278262785ns, Transform time: 1796190047s 254652836ns
+[controller_server-7] [ERROR] [1796190049.176512874] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190047.289876 but the latest data is at time 1796190047.254653, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190049.176634778] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190049.176715655] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190049.178080761] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796190049.178634892] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-6] [INFO] [1796190049.512472723] [drive_controller]: mode -> STOP
+[controller_server-7] [ERROR] [1796190049.774527270] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190047.825485 but the latest data is at time 1796190047.254653, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190049.774646829] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190049.774722412] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190049.774819101] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [ERROR] [1796190050.281938170] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1796190047.825485 but the latest data is at time 1796190047.254653, when looking up transform from frame [odom] to frame [map]
+[controller_server-7] [ERROR] [1796190050.282051877] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-7] [WARN] [1796190050.282121564] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796190050.298364782] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796190050.298572784] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[drive_controller-6] [WARN] [1796190050.312700581] [drive_controller]: EKF feedback 0.38 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190050.313663637] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190050.352134740] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.411897164] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.452265939] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.512674196] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.552434825] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.611965704] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.652316556] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.712372784] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.752662765] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.812417112] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.852449716] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190050.912250967] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190050.952250918] [drive_controller]: mode -> STOP
+[planner_server-9] [INFO] [1796190051.004298527] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190050.669 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190051.004368470] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190050.669 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190051.012453003] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190051.051883176] [drive_controller]: mode -> STOP
+[amcl-3] [INFO] [1796190051.081539594] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190050.067 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-6] [INFO] [1796190051.112032268] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190051.152134017] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190051.212665868] [drive_controller]: mode -> RATE
+[rviz2-15] [INFO] [1796190051.218091951] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796190047.057 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796190051.218386891] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190047.825 for reason 'discarding message because the queue is full'
+[drive_controller-6] [INFO] [1796190051.251908669] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190051.312623002] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190051.393538581] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190051.511892488] [drive_controller]: mode -> RATE
+[drive_controller-6] [WARN] [1796190052.372767725] [drive_controller]: EKF feedback 0.32 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190052.373750150] [drive_controller]: mode -> PASS
+[rviz2-15] [INFO] [1796190052.612717927] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190049.967 for reason 'discarding message because the queue is full'
+[drive_controller-6] [INFO] [1796190052.692383891] [drive_controller]: mode -> RATE
+[drive_controller-6] [INFO] [1796190053.532946809] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190053.552476143] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190053.613335509] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190053.277 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190053.613335582] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190053.277 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796190053.699412962] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190052.675 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796190053.843955679] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796190051.271 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796190053.844093893] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796190050.082 for reason 'discarding message because the queue is full'
+[drive_controller-6] [INFO] [1796190054.312446635] [drive_controller]: mode -> STOP
+[drive_controller-6] [INFO] [1796190054.412342550] [drive_controller]: mode -> RATE
+[drive_controller-6] [WARN] [1796190056.092570646] [drive_controller]: EKF feedback 0.31 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190056.093527968] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190056.192582163] [drive_controller]: mode -> RATE
+[controller_server-7] [INFO] [1796190056.434529477] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190056.086 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190056.435292885] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190056.086 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-10] [INFO] [1796190058.509486169] [behavior_server]: backup completed successfully
+[drive_controller-6] [INFO] [1796190058.511836125] [drive_controller]: mode -> STOP
+[planner_server-9] [WARN] [1796190058.538574509] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796190058.538631276] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-9] [WARN] [1796190058.538646613] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796190058.558094872] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796190058.899071695] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796190058.899150119] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-9] [WARN] [1796190058.899177697] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796190058.918060421] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796190058.918792249] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [INFO] [1796190059.027860316] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190058.494 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190059.027860298] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190058.494 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [WARN] [1796190059.401703370] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796190059.401780918] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-9] [WARN] [1796190059.401808111] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796190059.418075636] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796190059.899392495] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796190059.899444701] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-9] [WARN] [1796190059.899460656] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796190059.918202502] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796190059.918298688] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-6] [INFO] [1796190059.932088055] [drive_controller]: mode -> RATE
+[drive_controller-6] [WARN] [1796190060.552770774] [drive_controller]: EKF feedback 0.31 s old -> PASS (no correction)
+[drive_controller-6] [INFO] [1796190060.553509759] [drive_controller]: mode -> PASS
+[drive_controller-6] [INFO] [1796190060.612538103] [drive_controller]: mode -> RATE
+[planner_server-9] [INFO] [1796190061.614748057] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190061.303 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796190061.614752533] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190061.303 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-10] [WARN] [1796190061.718599958] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-10] [WARN] [1796190061.718651847] [behavior_server]: spin failed
+[behavior_server-10] [WARN] [1796190061.718674535] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[drive_controller-6] [INFO] [1796190061.732924032] [drive_controller]: mode -> STOP
+[behavior_server-10] [INFO] [1796190061.748464004] [behavior_server]: Running wait
+[controller_server-7] [INFO] [1796190064.257790433] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190063.912 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190064.257788865] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190063.912 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796190064.957783587] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190063.912 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [ERROR] [1796190066.639370360] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-11] [INFO] [1796190066.639502924] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796190066.639724500] [bt_navigator]: Goal canceled
+[behavior_server-10] [INFO] [1796190066.648629425] [behavior_server]: Canceling wait
+[behavior_server-10] [INFO] [1796190066.648725752] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-7] [INFO] [1796190066.850937735] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190066.520 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796190066.851029107] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796190066.520 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796190067.922030389] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796190066.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796190068.345072565] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796190068.345096636] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796190068.345203627] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1796190068.345272493] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-13] [INFO] [1796190068.345104298] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796190068.345225622] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1796190068.345313189] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1796190068.345351485] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796190068.345117564] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1796190068.345222904] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1796190068.345313665] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1796190068.345353052] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[amcl-3] [INFO] [1796190068.345174253] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-3] [INFO] [1796190068.345276997] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-3] [INFO] [1796190068.345344091] [amcl]: Deactivating
+[amcl-3] [INFO] [1796190068.345373080] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-2] [INFO] [1796190068.345197779] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-2] [INFO] [1796190068.345320817] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-2] [INFO] [1796190068.345396185] [map_server]: Deactivating
+[map_server-2] [INFO] [1796190068.345430885] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796190068.345335572] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1796190068.345410363] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1796190068.345470105] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1796190068.345513033] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[planner_server-9] [INFO] [1796190068.345570080] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796190068.345635563] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796190068.345863185] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796190068.345917494] [global_costmap.global_costmap]: Deactivating
+[behavior_server-10] [INFO] [1796190068.345687846] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796190068.345753838] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1796190068.345813077] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1796190068.345868435] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796190068.345943891] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796190068.346008229] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796190068.346087598] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796190068.346129846] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796190068.346152598] [local_costmap.local_costmap]: Deactivating
+[smoother_server-8] [INFO] [1796190068.346043544] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796190068.346137468] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796190068.346214021] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796190068.346259037] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1796190068.350170383] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-4] [INFO] [1796190068.350362733] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-4] [INFO] [1796190068.350446778] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[waypoint_follower-12] [INFO] [1796190068.355698618] [waypoint_follower]: Cleaning up
+[amcl-3] [INFO] [1796190068.356982925] [amcl]: Cleaning up
+[velocity_smoother-13] [INFO] [1796190068.357708220] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1796190068.357763172] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[map_server-2] [INFO] [1796190068.365712444] [map_server]: Cleaning up
+[map_server-2] [INFO] [1796190068.365774343] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796190068.365800884] [bt_navigator]: Cleaning up
+[behavior_server-10] [INFO] [1796190068.366377546] [behavior_server]: Cleaning up
+[smoother_server-8] [INFO] [1796190068.366666492] [smoother_server]: Cleaning up
+[controller_server-7] [INFO] [1796190068.369709655] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[amcl-3] [INFO] [1796190068.371065693] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796190068.372650268] [velocity_smoother]: Destroying
+[planner_server-9] [INFO] [1796190068.394060947] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796190068.394117268] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[amcl-3] [INFO] [1796190068.399749351] [amcl]: Destroying
+[controller_server-7] [INFO] [1796190068.400051454] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1796190068.400132857] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-7] [INFO] [1796190068.400524698] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-4] [INFO] [1796190068.414068327] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[waypoint_follower-12] [INFO] [1796190068.414071232] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[planner_server-9] [INFO] [1796190068.414429909] [planner_server]: Cleaning up
+[map_server-2] [INFO] [1796190068.419134432] [map_server]: Destroying
+[waypoint_follower-12] [INFO] [1796190068.423826163] [waypoint_follower]: Destroying
+[smoother_server-8] [INFO] [1796190068.426094510] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1796190068.446423391] [smoother_server]: Destroying
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 124028]
+[INFO] [scan_fix_node-1]: process has finished cleanly [pid 123998]
+[INFO] [ekf_node-5]: process has finished cleanly [pid 124006]
+[INFO] [drive_controller-6]: process has finished cleanly [pid 124008]
+[INFO] [lifecycle_manager-4]: process has finished cleanly [pid 124004]
+[lifecycle_manager-14] [INFO] [1796190068.656031692] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [map_server-2]: process has finished cleanly [pid 124000]
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 124020]
+[behavior_server-10] [INFO] [1796190068.694824419] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [amcl-3]: process has finished cleanly [pid 124002]
+[planner_server-9] [INFO] [1796190068.729952933] [global_costmap.global_costmap]: Cleaning up
+[planner_server-9] [INFO] [1796190068.737543601] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796190068.737644267] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[controller_server-7] [INFO] [1796190068.746828334] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-10] [INFO] [1796190068.765604211] [behavior_server]: Destroying
+[INFO] [smoother_server-8]: process has finished cleanly [pid 124012]
+[controller_server-7] [INFO] [1796190068.767199514] [local_costmap.local_costmap]: Destroying
+[planner_server-9] [INFO] [1796190068.776843088] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796190068.779729434] [global_costmap.global_costmap]: Destroying
+[controller_server-7] [INFO] [1796190068.790473581] [controller_server]: Destroying
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 124037]
+[planner_server-9] [INFO] [1796190068.866416378] [planner_server]: Destroying
+[INFO] [behavior_server-10]: process has finished cleanly [pid 124016]
+[INFO] [controller_server-7]: process has finished cleanly [pid 124010]
+[bt_navigator-11] [INFO] [1796190068.988501743] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1796190068.988560707] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [planner_server-9]: process has finished cleanly [pid 124014]
+[bt_navigator-11] [INFO] [1796190068.993207532] [bt_navigator]: Destroying
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 124018]
+[ERROR] [rviz2-15]: process has died [pid 124044, exit code -11, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/art/Perception_Final/ws/install/perception_final/share/perception_final/rviz/navigation.rviz --ros-args -r __node:=rviz2'].

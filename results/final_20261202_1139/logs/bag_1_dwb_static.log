@@ -20,3 +20,6 @@ stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796186401.01
 [INFO] [1796186407.762962521] [rosbag2_recorder]: Subscribed to topic '/odom'
 [INFO] [1796186407.772069076] [rosbag2_recorder]: Subscribed to topic '/imu'
 [INFO] [1796186408.230070249] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796187690.874483680] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796187690.876703765] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796187690.876776078] [rosbag2_recorder]: Recording stopped
