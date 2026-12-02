@@ -42,13 +42,18 @@ MPPI_EXTRA="$CFG/nav2/mppi_narrow.yaml"
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 
 # topics in every bag: robot pose/scan/commands + Nav2 plans + MPPI samples (no images = no WiFi load)
-# Only ONE copy of robot data may cross the WiFi: every extra subscriber to a robot topic
-# (/scan, /odom, /imu) gets its own copy. 2 Dec: with /scan /odom /imu in the bag, /odom
-# arrived 1.2 s late during the run and DWB oscillated. /scan_fixed is the PC-side copy.
-BAG_TOPICS="/scan_fixed /tf /tf_static /cmd_vel /cmd_vel_nav /cmd_vel_auto \
-/amcl_pose /initialpose /plan /local_plan /trajectories /map /experiment/cue \
-/drive_controller/debug /navigate_to_pose/_action/feedback /navigate_to_pose/_action/status"
-USE_PID=${USE_PID:-false}   # PID amplifies oscillation when robot data is late (2 Dec)
+# rosbag = only what describes the run (pose, commands, plans, cue). Robot topics
+# (/scan, /odom, /imu) are NOT recorded again: every extra subscriber pulls another copy
+# over the WiFi (2 Dec: /odom 1.2 s late, robot oscillated). /scan_fixed and /tf are
+# already on the PC.
+#   /tf /tf_static            robot pose (map->odom from AMCL, odom->base from the robot)
+#   /scan_fixed               LiDAR (PC copy) - obstacle / person positions
+#   /cmd_vel_nav /cmd_vel     command from DWB/MPPI and what was sent to the robot
+#   /plan /local_plan         global path / controller's local path
+#   /amcl_pose /experiment/cue /drive_controller/debug  localization, GO time, PID state
+BAG_TOPICS="/tf /tf_static /scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan \
+/amcl_pose /experiment/cue /drive_controller/debug /map"
+USE_PID=${USE_PID:-true}    # same as the 1 Dec runs that worked (USE_PID=false to turn the PID off)
 
 NAV_PID=""; BAG_PID=""
 
