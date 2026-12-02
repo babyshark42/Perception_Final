@@ -25,7 +25,7 @@
 # Ctrl+C stops the script cleanly (bag closed, Nav2 stopped); restart at that step:
 #   SESSION=<same session> tools/run_all.sh <step>   (runner continues the run numbering)
 # ════════════════════════════════════════════════════════════════════════════
-set -u
+# (no "set -u": the ROS setup files use unset variables)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/env.sh"
 
