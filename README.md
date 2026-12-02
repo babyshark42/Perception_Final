@@ -8,9 +8,9 @@
 | เอกสาร | เนื้อหา |
 |---|---|
 | [assignment/](assignment/FRA503_AMR-Assignment%2010.pdf) | โจทย์ |
-| [report/FRA503(AMR)_ Assignment 10_68401.docx](report/) | **รายงานสรุป (Word)** |
+| [report/ (Word + PDF, 11 หน้า)](report/) | **รายงานสรุป** — [PDF](report/FRA503(AMR)_%20Assignment%2010_68401.pdf) |
 | [COMMANDS.md](COMMANDS.md) | คำสั่งทั้งหมด + ที่เก็บไฟล์ |
-| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ 14 ข้อ พร้อมหลักฐานและวิธีแก้ |
+| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ 16 ข้อ พร้อมหลักฐานและวิธีแก้ |
 
 **โจทย์:** 1.1 สร้าง map → 1.2 เทียบ DWA กับ MPPI → 1.3 สิ่งกีดขวางนิ่ง 10 ครั้ง →
 1.4 คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา อย่างละ 10 ครั้ง → 1.5 ทำ 1.3–1.4 ซ้ำด้วย MPPI
@@ -21,7 +21,7 @@
 
 | กรณี | รอบ | ถึง goal | เวลารวม [s] | เวลาช่วงเส้นตรง [s] | ใกล้สิ่งกีดขวางสุด [m] | หยุดนิ่ง [s/รอบ] |
 |---|---|---|---|---|---|---|
-| DWB นิ่ง ชุด A (inflation 0.35, tol 0.10) | 10 | 9/10 | 60.9 ± 29.1 (ไม่นับ 2 รอบที่stall หน้า goal: 47.3 ± 4.8) | 31.4 ± 28.0 (18.1 ± 0.7) | 0.16 ± 0.04 | 5.2 |
+| DWB นิ่ง ชุด A (inflation 0.35, tol 0.10) | 10 | 9/10 | 60.9 ± 29.1 (ไม่นับ 2 รอบที่ stall หน้า goal: 47.3 ± 4.8) | 31.4 ± 28.0 (18.1 ± 0.7) | 0.16 ± 0.04 | 5.2 |
 | DWB นิ่ง ชุด B (param เดียวกับ MPPI, กล่องขาที่สอง) | 5 | 5/5 | 38.9 ± 1.2 | 19.1 ± 1.2 | 0.22 ± 0.07 | 1.6 |
 | MPPI นิ่ง (รอบ 10 มีวัตถุเพิ่ม) | 10 | 10/10 | 39.5 ± 3.9 | 15.9 ± 0.4 | 0.30 ± 0.02 | 2.5 |
 | DWB คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 36.7 ± 1.2 | 17.1 ± 1.3 | 0.34 ± 0.12 | 0.0 |
@@ -34,11 +34,46 @@
   DWB ชุด A กับ MPPI กล่องอยู่ขาแรกใกล้กันแต่ param costmap ต่างกัน, DWB ชุด B ใช้ param เดียวกับ MPPI แต่กล่องอยู่ขาที่สอง, ในกรณีตัดหน้า GO ขึ้นเร็วไปจนคนข้ามพ้นก่อนหุ่นมาถึงเกือบทุกรอบ
   (รายละเอียดในรายงานหัวข้อ 8 และ [PROBLEMS.md](docs/PROBLEMS.md) ข้อ 11–12)
 
-| สิ่งกีดขวางนิ่ง | คนตัดหน้า ขวา→ซ้าย |
-|---|---|
-| ![paths static](report/figures/paths_static.png) | ![paths cross](report/figures/paths_cross.png) |
+หยุดนิ่ง = เวลาที่ความเร็ว < 0.03 m/s (ไม่นับช่วงออกตัวและจอด)
+การเปรียบเทียบหลักของกรณีนิ่งใช้ **DWB ชุด A กับ MPPI** เพราะกล่องอยู่ขาแรกใกล้กัน ส่วนชุด B ใช้ param เดียวกับ MPPI
+
+**เส้นทางทุกรอบ:** สิ่งกีดขวางนิ่ง (DWB A, DWB B, MPPI)
+
+![paths static](report/figures/paths_static.png)
+
+**คนตัดหน้า ขวา→ซ้าย**
+
+![paths cross](report/figures/paths_cross.png)
+
+**ความเร็วตามระยะทาง**
 
 ![speed](report/figures/speed.png)
+
+### ความเร็วและความนุ่มนวลของคำสั่ง เทียบกับทฤษฎี (รายงานหัวข้อ 7.4)
+
+ตั้งไว้ v ≤ 0.15 m/s, ω ≤ 1.0 rad/s ค่าจาก `/cmd_vel` ทุกรอบ (หลัง velocity smoother และ PID)
+
+| ชุด | v สูงสุด | v median | v ต่ำสุด > 0 | จำนวนค่า v | \|ω\| สูงสุด | อัตราเปลี่ยน ω p95 [rad/s²] | อัตราเปลี่ยน v p95 [m/s²] | ω กลับทิศ [ครั้ง/s] |
+|---|---|---|---|---|---|---|---|---|
+| DWB นิ่ง A | 0.150 | 0.134 | 0.0026 | 57 | 1.30 | 3.82 | 0.63 | 0.35 |
+| DWB นิ่ง B | 0.150 | 0.142 | 0.0079 | 41 | 1.30 | 3.53 | 0.48 | 0.26 |
+| MPPI นิ่ง | 0.158 | 0.150 | 0.0011 | 939 | 0.92 | 1.82 | 0.16 | 0.04 |
+| DWB ตัดหน้า | 0.156 | 0.149 | 0.0016 | 196 | 1.14 | 2.61 | 0.47 | 0.14 |
+| MPPI ตัดหน้า | 0.156 | 0.150 | 0.0021 | 312 | 0.88 | 1.41 | 0.06 | 0.01 |
+
+![commands](report/figures/commands.png)
+
+| ทฤษฎี | ผล | |
+|---|---|---|
+| DWB เลือก (v, ω) จากตาราง 20 × 40 ขั้น | ใน rosbag (`/cmd_vel_nav`) ทุกค่า v เป็นจำนวนเต็มเท่าของ 0.0079 m/s (0.15/19), ≤ 19 ค่า, ω ≤ 41 ค่า | ✅ |
+| MPPI ได้คำสั่งต่อเนื่อง (ค่าเฉลี่ยถ่วงน้ำหนัก) | v ต่างกัน 939 ค่า เทียบกับ DWB 41–57 | ✅ |
+| MPPI นุ่มนวลกว่า | อัตราเปลี่ยน ω 1.4–1.8 เทียบกับ 2.6–3.8 rad/s², อัตราเปลี่ยน v ต่ำกว่า 3–8 เท่า | ✅ |
+| DWB มี oscillation มากกว่า | ω กลับทิศ 0.14–0.35 เทียบกับ 0.01–0.04 ครั้ง/s | ✅ |
+| MPPI รักษา clearance มากกว่า | 0.30 m เทียบกับ 0.16 / 0.22 m | ✅ |
+| ข้อจำกัดความเร็วของ MPPI เป็นแบบ soft (ConstraintCritic) | v สูงสุด 0.158 เกิน 0.15 เล็กน้อย | ✅ |
+
+หมายเหตุ: ω 1.30 ของ DWB เป็นค่าหลัง PID (+ไม่เกิน 0.3), v จาก odometry (p99 0.21–0.23) สูงกว่าค่าสั่งเพราะ encoder noise,
+ความเร็วต่ำสุด 0.0079 m/s ของ DWB คือสาเหตุที่หุ่น stall หน้า goal, ยังไม่มีคำสั่งดิบของ MPPI ใน rosbag
 
 ---
 
@@ -87,7 +122,7 @@
 | experiment | `where_am_i` | พิมพ์ตำแหน่งหุ่นบน map ไว้ใส่ `experiment.yaml` | — |
 | tools | `run_all.sh` | การทดลองทั้งหมดในคำสั่งเดียว + rosbag ทุกขั้น | — |
 | tools | `check_robot.py` | เช็กว่า `/odom` `/scan` จากหุ่นมาครบและไม่ช้า | — |
-| tools | `analyze.py`, `concept_figs.py` | กราฟ + ตารางสรุปจาก CSV | — |
+| tools | `analyze.py`, `command_figs.py`, `concept_figs.py` | กราฟ + ตารางสรุปจาก CSV (เส้นทาง, ความเร็ว, เวลา, คำสั่ง, แผนภาพ) | — |
 | tools | `map_from_bag.py` | ดึง map จาก bag เมื่อ map_saver ไม่สร้างไฟล์ | — |
 | vision / perception | (โฟลเดอร์ว่าง) | **ไม่ได้ทำ**: กล้องบน TurtleBot ต่ำเกินจะเห็นคนช่วงที่ต้องหลบ และกล้องทำให้ WiFi congestion — Nav2 ใช้แค่ LiDAR | Week 10/11 |
 
@@ -107,10 +142,10 @@ Perception_Final/
 ├── docs/PROBLEMS.md          บันทึกปัญหา
 ├── maps/                     l_field.pgm/.yaml (+ preview)
 ├── maps_pics/                แบบสนาม + รูปสนามจริง
-├── report/                   รายงาน .docx, figures/, build_report.js (สร้างรายงาน)
+├── report/                   รายงาน .docx + .pdf, figures/, build_report.js (สร้างรายงาน)
 ├── results/                  ผลการทดลอง (ดูหัวข้อ "ข้อมูล")
 ├── bags/                     rosbag (ไม่ขึ้น git)
-├── tools/                    run_all.sh, check_robot.py, analyze.py, concept_figs.py,
+├── tools/                    run_all.sh, check_robot.py, analyze.py, command_figs.py, concept_figs.py,
 │                             map_from_bag.py, record_bag.sh
 └── ws/src/perception_final/
     ├── perception_final/
@@ -209,8 +244,10 @@ runner ไม่เริ่มรอบถ้า `/odom` ช้า > 0.5 s, เ
 ### 5. วิเคราะห์ + รายงาน
 ```bash
 python3 -s tools/analyze.py          # report/figures/*.png + summary.csv  (-s: ข้าม numpy 2 ใน ~/.local)
+python3 -s tools/command_figs.py     # commands.png (histogram ความเร็ว + คำสั่ง ω)
 python3 -s tools/concept_figs.py     # system.png, dwa_vs_mppi.png
 cd report && npm install docx && node build_report.js     # สร้าง .docx ใหม่
+soffice --headless --convert-to pdf "FRA503(AMR)_ Assignment 10_68401.docx"   # PDF
 ```
 
 ---
