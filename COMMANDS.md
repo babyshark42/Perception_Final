@@ -79,6 +79,13 @@ SESSION=final_20261202_0900 ~/Perception_Final/tools/run_all.sh 4   # ทำต�
 ผล: `results/<SESSION>/<controller>_<case>/`, bag: `bags/<SESSION>/<step>_<controller>_<case>/`, log: `results/<SESSION>/logs/`
 ต้องเปิดเองแค่ฝั่งหุ่น (`robot.launch.py`, ไม่ต้องเปิดกล้อง)
 
+## ★ ทดสอบคนเดินตัดหน้าอย่างเดียว (40 รอบ + rosbag)
+```bash
+~/Perception_Final/tools/run_cross.sh                    # DWB R→L, DWB L→R, MPPI R→L, MPPI L→R  อย่างละ 10
+SESSION=cross_20261202_1500 ~/Perception_Final/tools/run_cross.sh 5   # ทำต่อจาก step 5
+```
+ไม่มีสิ่งกีดขวางนิ่ง, GO ที่ 1.3 m, ผล `results/cross_<เวลา>/`, bag `bags/cross_<เวลา>/`
+
 ## 4. Nav2: DWB / MPPI
 ```bash
 # map ต้องมีก่อน (ข้อ 2) — ค่าเริ่มต้นใช้ maps/l_field.yaml
