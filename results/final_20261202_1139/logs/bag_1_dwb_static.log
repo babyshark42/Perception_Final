@@ -1,0 +1,22 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796186401.016541706] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796186401.020358606] [rosbag2_storage]: Opened database '/home/art/Perception_Final/bags/final_20261202_1139/1_dwb_static/1_dwb_static_0.db3' for READ_WRITE.
+[INFO] [1796186401.022167201] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796186401.022411226] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796186401.027241441] [rosbag2_recorder]: Subscribed to topic '/initialpose'
+[INFO] [1796186401.367428943] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_auto'
+[INFO] [1796186401.367724969] [rosbag2_recorder]: Recording...
+[INFO] [1796186401.473999129] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796186401.475958390] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796186401.477717358] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796186401.479978723] [rosbag2_recorder]: Subscribed to topic '/drive_controller/debug'
+[INFO] [1796186401.481740416] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796186401.484089248] [rosbag2_recorder]: Subscribed to topic '/scan_fixed'
+[INFO] [1796186401.486691534] [rosbag2_recorder]: Subscribed to topic '/tf'
+[WARN] [1796186401.693339103] [ROSBAG2_TRANSPORT]: Hidden topics are not recorded. Enable them with --include-hidden-topics
+[INFO] [1796186401.696446440] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796186401.698150088] [rosbag2_recorder]: Subscribed to topic '/local_plan'
+[INFO] [1796186404.810343984] [rosbag2_recorder]: Subscribed to topic '/experiment/cue'
+[INFO] [1796186406.483193939] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796186407.762962521] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796186407.772069076] [rosbag2_recorder]: Subscribed to topic '/imu'
+[INFO] [1796186408.230070249] [rosbag2_recorder]: Subscribed to topic '/tf_static'

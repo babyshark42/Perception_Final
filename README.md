@@ -1,96 +1,265 @@
-# FRA503 (AMR) Final: Reactive Obstacle Avoidance — DWA vs MPPI บน TurtleBot3 จริง
+# FRA503 (AMR) Final — Reactive Obstacle Avoidance: DWA vs MPPI บน TurtleBot3 จริง
 
-โจทย์: [assignment/FRA503_AMR-Assignment 10.pdf](assignment/FRA503_AMR-Assignment%2010.pdf)
+เปรียบเทียบ local controller ของ Nav2 สองแบบ คือ **DWB** (Dynamic Window Approach) กับ **MPPI**
+(Model Predictive Path Integral) บนหุ่น TurtleBot3 Burger จริง ในสนามกำแพงรูปตัว L กว้าง 77 cm
+ทดสอบทั้งสิ่งกีดขวางนิ่ง และคนเดินตัดหน้า โดยรวมสิ่งที่เรียนมา (แก้มุม LiDAR, EKF, PID, SLAM, Nav2,
+การทดลองอัตโนมัติ) แยกเป็น module และแต่ละ module มีไฟล์ parameter ของตัวเอง
 
-**คำสั่งทั้งหมด + ที่เก็บไฟล์: [COMMANDS.md](COMMANDS.md)**  
-**ปัญหาที่เจอและวิธีแก้: [docs/PROBLEMS.md](docs/PROBLEMS.md)**
+| เอกสาร | เนื้อหา |
+|---|---|
+| [assignment/](assignment/FRA503_AMR-Assignment%2010.pdf) | โจทย์ |
+| [report/FRA503(AMR)_ Assignment 10_68401.docx](report/) | **รายงานสรุป (Word)** |
+| [COMMANDS.md](COMMANDS.md) | คำสั่งทั้งหมด + ที่เก็บไฟล์ |
+| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ 14 ข้อ พร้อมหลักฐานและวิธีแก้ |
 
-- สนามกำแพงรูปตัว L ทดสอบเฉพาะการวิ่งเส้นตรง
-- 1.1 สร้าง map → 1.2 เทียบ DWA กับ MPPI → 1.3 สิ่งกีดขวางนิ่ง 10 ครั้ง
-  → 1.4 คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา อย่างละ 10 ครั้ง → 1.5 ทำ 1.3–1.4 ซ้ำด้วย MPPI
+**โจทย์:** 1.1 สร้าง map → 1.2 เทียบ DWA กับ MPPI → 1.3 สิ่งกีดขวางนิ่ง 10 ครั้ง →
+1.4 คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา อย่างละ 10 ครั้ง → 1.5 ทำ 1.3–1.4 ซ้ำด้วย MPPI
 
-งานนี้รวมทุกอย่างที่เรียนมา แยกเป็น module ตามหัวข้อ แต่ละ module มีไฟล์ parameter ของตัวเองใน `config/`
+---
 
-| Module | ทำอะไร | มาจาก | สถานะ |
+## ผลสรุป
+
+| กรณี | รอบ | ถึง goal | เวลารวม [s] | เวลาช่วงเส้นตรง [s] | ใกล้สิ่งกีดขวางสุด [m] | หยุดนิ่ง [s/รอบ] |
+|---|---|---|---|---|---|---|
+| DWB สิ่งกีดขวางนิ่ง | 5 | 5/5 | 38.9 ± 1.2 | 19.1 ± 1.2 | 0.22 ± 0.07 | 1.6 |
+| MPPI สิ่งกีดขวางนิ่ง | 9 | 9/9 | 39.2 ± 3.9 | 16.0 ± 0.4 | 0.30 ± 0.02 | 2.7 |
+| DWB คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 36.7 ± 1.2 | 17.1 ± 1.3 | 0.34 ± 0.12 | 0.0 |
+| MPPI คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 34.9 ± 1.7 | 16.4 ± 0.6 | 0.39 ± 0.01 | 0.4 |
+
+- **DWB** เป็นแบบ "ผ่านได้ก็ผ่าน": วิ่งเฉียดสิ่งกีดขวางใกล้กว่า ส่ายและชะลอเป็นช่วงๆ เส้นทางแต่ละรอบไม่ซ้ำกัน
+- **MPPI** เป็นแบบ "ระวังก่อน": หลบเป็นเส้นโค้งนุ่มนวลที่ทำซ้ำได้ รักษาระยะห่างได้มากกว่า
+  แต่ในช่องแคบบางรอบหยุดนาน และ**ต้องจูน `ObstaclesCritic`** ไม่งั้นจะไม่ยอมผ่านทาง 77 cm เลย
+- ⚠️ **ข้อจำกัด:** จำนวนรอบน้อยกว่าที่โจทย์กำหนด, ยังไม่ได้ทำคนเดิน ซ้าย→ขวา,
+  **กล่องของ DWB (ขาที่สอง) กับ MPPI (ขาแรก) วางคนละที่**, ในกรณีตัดหน้า GO ขึ้นเร็วไปจนคนข้ามพ้นก่อนหุ่นมาถึงเกือบทุกรอบ
+  (รายละเอียดในรายงานหัวข้อ 8 และ [PROBLEMS.md](docs/PROBLEMS.md) ข้อ 11–12)
+
+| สิ่งกีดขวางนิ่ง | คนตัดหน้า ขวา→ซ้าย |
+|---|---|
+| ![paths static](report/figures/paths_static.png) | ![paths cross](report/figures/paths_cross.png) |
+
+![speed](report/figures/speed.png)
+
+---
+
+## สนามและ map
+
+| แบบสนาม | map ที่สร้างได้ (`maps/l_field`) |
+|---|---|
+| ![field](maps_pics/Grey%20Modern%20Minimalist%20Business%20case%20Study%20Presentation%20(1).jpg) | ![map](maps/l_field_preview.png) |
+
+- ทางกว้าง 77 cm, ขาแรก 315 cm, ขาที่สอง 360 cm, ช่องคนเดิน 77 cm เปิดทั้งสองฝั่ง
+- map: slam_toolbox ความละเอียด 2.5 cm, ทางกว้าง 75–80 cm ในแผนที่, ขาแรกตรง ±2.5 cm
+- พิกัด (map frame, หุ่นบนเทปจุดเริ่ม = (0,0) หันไป +x): goal = **(2.679, −2.755, −90°)**,
+  ช่วงเส้นตรงที่วัดผล (2.65, −0.45) → goal, ช่องคนเดิน y ≈ −1.75 … −2.5
+
+---
+
+## ระบบ
+
+![system](report/figures/system.png)
+
+| Module | Node / ไฟล์ | ทำอะไร | มาจาก |
 |---|---|---|---|
-| `localization/` | `scan_fix_node` แก้ LiDAR เอียง 1.8°, `ekf_node` รวม odom + IMU | Week 8, Week 9 | ✅ |
-| `control/` | `drive_controller` PID ให้หุ่นทำตามคำสั่งตรงๆ (ไม่เลี้ยวเอง) | Week 9 | ✅ |
-| mapping | slam_toolbox + `mapping.launch.py` | — | ✅ |
-| `vision/` | YOLO + ByteTrack หาคน | Week 10 | ⏳ |
-| `perception/` | ติดตามสิ่งกีดขวางด้วย LiDAR + ติดป้าย "คน" จากกล้อง | Week 10/11 | ⏳ |
-| navigation | Nav2 + `controller:=dwb\|mppi` (`navigation.launch.py`, `config/nav2/`) | Week 7/8 | ✅ (ทดสอบใน sim แล้ว) |
-| `experiment/` | รันทดลองอัตโนมัติ + บันทึกผล | Week 8 | ⏳ |
+| localization | `scan_fix_node` | หมุน `/scan` +1.8° แก้ LiDAR ติดเอียง → `/scan_fixed` | Week 8 |
+| localization | `ekf_node` | EKF รวม wheel odom + gyro → `/ekf/odom` | Week 9 |
+| control | `drive_controller` | PID วงในให้อัตราหมุนจริงตรงกับคำสั่ง (จำกัดแรงแก้ ±0.3 rad/s, ข้อมูลค้าง → ไม่แก้) | Week 9 |
+| mapping | `mapping.launch.py` + slam_toolbox | สร้าง map จาก `/scan_fixed` | — |
+| navigation | `navigation.launch.py` + `config/nav2/` | AMCL + NavFn + **DWB หรือ MPPI** (`controller:=dwb\|mppi`) | Week 7/8 |
+| experiment | `experiment_runner` | ส่ง goal เดิมทุกรอบ ตั้ง initial pose, จับเวลา, GO cue, บันทึก CSV 20 Hz | Week 8 |
+| experiment | `where_am_i` | พิมพ์ตำแหน่งหุ่นบน map ไว้ใส่ `experiment.yaml` | — |
+| tools | `run_all.sh` | การทดลองทั้งหมดในคำสั่งเดียว + rosbag ทุกขั้น | — |
+| tools | `check_robot.py` | เช็กว่า `/odom` `/scan` จากหุ่นมาครบและไม่ช้า | — |
+| tools | `analyze.py`, `concept_figs.py` | กราฟ + ตารางสรุปจาก CSV | — |
+| tools | `map_from_bag.py` | ดึง map จาก bag เมื่อ map_saver ไม่สร้างไฟล์ | — |
+| vision / perception | (โฟลเดอร์ว่าง) | **ไม่ได้ทำ**: กล้องบน TurtleBot ต่ำเกินจะเห็นคนช่วงที่ต้องหลบ และกล้องทำให้ WiFi ตัน — Nav2 ใช้แค่ LiDAR | Week 10/11 |
 
-## โครงสร้าง
+**การไหลของคำสั่ง:** `controller_server` → `/cmd_vel_nav` → `velocity_smoother` → `/cmd_vel_auto` →
+`drive_controller` (PID) → `/cmd_vel` → หุ่น (teleop เข้าทาง `/cmd_vel_manual` และชนะ Nav2 เสมอ)
+
+---
+
+## โครงสร้างไฟล์
 
 ```
 Perception_Final/
-├── env.sh                 source ทุก terminal ฝั่งคอม
-├── build.sh               build workspace (ใช้ python ของ venv)
-├── assignment/            โจทย์
-├── maps/                  map ที่สร้างได้ (.pgm + .yaml)
-├── results/               ผลการทดลอง (CSV, กราฟ)
-├── tools/record_bag.sh    อัด rosbag (รวมภาพกล้อง) → bags/ (ไม่ขึ้น git)
+├── env.sh                    source ทุก terminal ฝั่งคอม (ROS + venv + ws, ROS_DOMAIN_ID=30)
+├── build.sh                  build workspace ด้วย python ของ venv
+├── COMMANDS.md               คำสั่งทั้งหมด
+├── assignment/               โจทย์
+├── docs/PROBLEMS.md          บันทึกปัญหา
+├── maps/                     l_field.pgm/.yaml (+ preview)
+├── maps_pics/                แบบสนาม + รูปสนามจริง
+├── report/                   รายงาน .docx, figures/, build_report.js (สร้างรายงาน)
+├── results/                  ผลการทดลอง (ดูหัวข้อ "ข้อมูล")
+├── bags/                     rosbag (ไม่ขึ้น git)
+├── tools/                    run_all.sh, check_robot.py, analyze.py, concept_figs.py,
+│                             map_from_bag.py, record_bag.sh
 └── ws/src/perception_final/
     ├── perception_final/
-    │   ├── common/utils.py          wrap มุม, PID, ปิด node อย่างปลอดภัย
-    │   ├── localization/            scan_fix_node.py, ekf_node.py
-    │   └── control/                 drive_controller_node.py
-    ├── config/                      ← แก้ parameter ที่นี่
-    │   ├── localization.yaml        มุม LiDAR, noise ของ EKF
-    │   ├── control.yaml             gain ของ PID
-    │   └── slam_toolbox.yaml        การสร้าง map
-    ├── launch/mapping.launch.py
-    └── rviz/mapping.rviz
+    │   ├── common/utils.py                 wrap มุม, PID, ปิด node อย่างปลอดภัย
+    │   ├── localization/                   scan_fix_node.py, ekf_node.py
+    │   ├── control/                        drive_controller_node.py
+    │   └── experiment/                     experiment_runner_node.py, where_am_i.py
+    ├── config/                             ← แก้ parameter ที่นี่ (ไม่ต้อง build ใหม่)
+    │   ├── localization.yaml               มุม LiDAR, noise ของ EKF
+    │   ├── control.yaml                    gain + ตัวป้องกันของ PID
+    │   ├── slam_toolbox.yaml               การสร้าง map
+    │   ├── experiment.yaml                 start / goal / ช่วงเส้นตรง / GO cue / timeout
+    │   └── nav2/
+    │       ├── nav2_common.yaml            ทุกอย่างของ Nav2 ยกเว้น controller (ใช้ร่วมกัน)
+    │       ├── controller_dwb.yaml         DWB + คำอธิบาย critic
+    │       ├── controller_mppi.yaml        MPPI + คำอธิบาย critic
+    │       ├── mppi_narrow.yaml            ปรับ ObstaclesCritic ให้ผ่านทาง 77 cm (ใช้ในผลทั้งหมดของ MPPI)
+    │       └── global_reactive.yaml        global planner ไม่เห็นสิ่งกีดขวาง (reactive ล้วน)
+    ├── launch/                             mapping.launch.py, navigation.launch.py
+    └── rviz/                               mapping.rviz, navigation.rviz
 ```
 
-แก้ไฟล์ `.py` / `.yaml` / launch แล้วไม่ต้อง build ใหม่ (ใช้ `--symlink-install`) ปิดแล้วเปิด node ใหม่ก็พอ
-ต้อง `./build.sh` ใหม่เฉพาะตอนเพิ่ม node หรือเพิ่มไฟล์ใหม่
+แก้ `.py` / `.yaml` / launch แล้วไม่ต้อง build ใหม่ (`--symlink-install`) ต้อง `./build.sh` เฉพาะตอนเพิ่ม node หรือไฟล์ใหม่
+
+---
 
 ## ติดตั้ง
 
-ใช้ venv ของ Week 10 (มี torch/ultralytics และ numpy < 2) ไม่ต้องติดตั้งซ้ำ
+ต้องมี ROS 2 Humble + `nav2_bringup`, `nav2_mppi_controller`, `slam_toolbox`, TurtleBot3 packages
+และใช้ venv ของ Week 10 (`~/Perception_Week10/.venv`, numpy < 2)
 
 ```bash
 cd ~/Perception_Final
 ./build.sh
+source env.sh          # ทุก terminal ฝั่งคอม
 ```
 
-**ทุก terminal ฝั่งคอม:** `source ~/Perception_Final/env.sh` (ตั้ง `ROS_DOMAIN_ID=30`, `TURTLEBOT3_MODEL=burger` ให้แล้ว)
+ฝั่งหุ่น: `export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger` แล้ว `ros2 launch turtlebot3_bringup robot.launch.py`
+(**ไม่ต้องเปิดกล้อง** — กล้องทำให้ WiFi ตันจนคำสั่งช้า 2–3 s)
 
-## 1.1 สร้าง map
+---
 
+## วิธีรัน
+
+### 0. เช็กหุ่นก่อนทุกครั้ง
 ```bash
-# หุ่น T1
-ros2 launch turtlebot3_bringup robot.launch.py
-# หุ่น T2: กล้อง (ถ้าจะอัดภาพไปด้วย)
-ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:="/dev/video0" \
-  -p image_size:="[320,240]" -p time_per_frame:="[1,10]" -p image_raw.jpeg_quality:=60
-
-# คอม T1: scan_fix + slam_toolbox + RViz (PID ปิดไว้ ดูหมายเหตุด้านล่าง)
-ros2 launch perception_final mapping.launch.py
-# คอม T2: ขับตรงเข้าหุ่น
-ros2 run turtlebot3_teleop teleop_keyboard
-# คอม T3: อัด bag ไว้ (ภาพ + scan + odom + tf)
-tools/record_bag.sh mapping
-# เสร็จแล้วบันทึก map
-ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/l_field
+python3 ~/Perception_Final/tools/check_robot.py
+# /odom ~20 Hz, /scan ~5 Hz, delay < 0.5 s  → ROBOT OK
 ```
 
-**หมายเหตุ (เก็บ map ครั้งแรก 1 ธ.ค.):** หุ่นหมุนเองไปมาถึง ±150° เพราะ WiFi หน่วง 2–3 s
-(วัดจาก bag: คำสั่ง `/cmd_vel` → gyro ตอบสนองช้า 2.0–2.9 s) ทำให้ PID โหมด HOLD แก้ทิศเกินไปเรื่อยๆ จนแกว่งหมุน
-แก้: ปิด PID ตอนเก็บ map เป็นค่าเริ่มต้น, เพิ่ม `max_correction` (จำกัดแรงแก้) และ `feedback_timeout`
-(ข้อมูล EKF ค้าง → ไม่แก้) ใน `config/control.yaml`
+### 1. สร้าง map (ข้อ 1.1)
+```bash
+ros2 launch perception_final mapping.launch.py          # scan_fix + slam_toolbox + RViz
+ros2 run turtlebot3_teleop teleop_keyboard              # ขับช้าๆ ไป-กลับ 1 รอบ
+~/Perception_Final/tools/record_bag.sh mapping --no-image
+ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/l_field
+# map_saver ไม่สร้างไฟล์: python3 tools/map_from_bag.py bags/<bag> maps/l_field
+```
 
-เทคนิค: ขับช้าๆ ให้เห็นทุกมุม วนกลับมาที่จุดเริ่มเพื่อให้เกิด loop closure และระวังอย่าให้คนเดินเข้าไปใน scan
+### 2. Nav2 (ลองด้วยมือ)
+```bash
+ros2 launch perception_final navigation.launch.py controller:=dwb
+ros2 launch perception_final navigation.launch.py controller:=mppi \
+  extra_params:=~/Perception_Final/ws/src/perception_final/config/nav2/mppi_narrow.yaml
+```
+ใน RViz: **2D Pose Estimate** ที่จุดเริ่ม → **Nav2 Goal**
+ตัวเลือก: `map:=`, `global_obstacles:=false` (reactive ล้วน), `use_pid:=false`, `extra_params:=<yaml>`, `rviz:=false`
+
+### 3. การทดลองทั้งหมด (ข้อ 1.3–1.5) — แนะนำ
+```bash
+~/Perception_Final/tools/run_all.sh                        # step 1-6 + rosbag ทุก step
+N_STATIC=10 N_CROSS=5 CUE=1.3 ~/Perception_Final/tools/run_all.sh
+SESSION=final_20261202_0900 ~/Perception_Final/tools/run_all.sh 4   # ทำต่อจาก step 4
+```
+| step | controller | กรณี |
+|---|---|---|
+| 1 / 2 | DWB / MPPI | สิ่งกีดขวางนิ่ง (กล่องต้องวางที่เดียวกันทั้งสอง step) |
+| 3 / 4 | DWB | คนตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา |
+| 5 / 6 | MPPI | คนตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา |
+
+แต่ละ step สคริปต์บอกว่าต้องจัดสนามยังไง เช็กหุ่น เปิด Nav2 + RViz + rosbag แล้วรัน runner
+(กด Enter ทีละรอบ) จบแล้วปิดให้เอง ซ้าย/ขวา = มองจากหุ่นที่วิ่งในขาที่สองไปทางจุดหมาย
+
+**คนเดินตัดหน้า:** ยืนรอนอกช่องคนเดิน พอขึ้น **GO** ให้เดินข้ามเป็นเส้นตรง ความเร็วคงที่ ไม่หยุด ไม่หลบหุ่น
+
+### 4. runner ทีละกรณี
+```bash
+ros2 run perception_final experiment_runner --ros-args \
+  --params-file ~/Perception_Final/ws/src/perception_final/config/experiment.yaml \
+  -p case:=static -p n_runs:=10 -p return_to_start:=false -p controller_label:=dwb
+```
+`case` = static | cross_rl | cross_lr | free, ตัวเลือกอื่น: `cue_along`, `results_dir`, `timeout`
+runner ไม่เริ่มรอบถ้า `/odom` ช้า > 0.5 s, เช็กว่า AMCL รับ initial pose แล้ว, ไม่บันทึกรอบที่ goal ถูก reject,
+พิมพ์ `x` ตอนถาม note เพื่อทิ้งรอบนั้น
+
+### 5. วิเคราะห์ + รายงาน
+```bash
+python3 -s tools/analyze.py          # report/figures/*.png + summary.csv  (-s: ข้าม numpy 2 ใน ~/.local)
+python3 -s tools/concept_figs.py     # system.png, dwa_vs_mppi.png
+cd report && npm install docx && node build_report.js     # สร้าง .docx ใหม่
+```
+
+---
+
+## Parameter หลัก (เหมือนกันทั้งสอง controller)
+
+| ค่า | ไฟล์ | หมายเหตุ |
+|---|---|---|
+| v / ω สูงสุด 0.15 m/s / 1.0 rad/s | `controller_dwb.yaml`, `controller_mppi.yaml` | เท่ากันเพื่อความยุติธรรม |
+| controller 20 Hz | `nav2_common.yaml` | MPPI `model_dt` = 0.05 |
+| inflation 0.20 m / cost scaling 10 | `nav2_common.yaml` (+ MPPI ObstaclesCritic) | เดิม 0.35 → MPPI ไม่ผ่านกล่อง |
+| xy goal tolerance 0.15 m, yaw 0.5 rad | `nav2_common.yaml` | เดิม 0.10 → DWB ค้างหน้า goal |
+| AMCL update 0.05 m / 0.05 rad | `nav2_common.yaml` | จาก Week 8 |
+| DWB `min_speed_xy` 0.03, `min_speed_theta` 0.2 | `controller_dwb.yaml` | กันความเร็วต่ำกว่า deadband มอเตอร์ |
+| MPPI margin 0.03, repulsion 0.5, critical 10 | `mppi_narrow.yaml` | ให้ผ่านทาง 77 cm |
+| LiDAR yaw +1.8° | `localization.yaml` | วัดใน Week 8 |
+| PID heading [2.0, 0.5, 0], rate [0.5, 1.0, 0], max_correction 0.3 | `control.yaml` | |
+| GO cue 1.0 m (ผลที่มี) → แนะนำ 1.3 m | `experiment.yaml` / `CUE=` | |
+
+---
+
+## ข้อมูล
+
+| ที่เก็บ | ใช้ในรายงาน | เนื้อหา |
+|---|---|---|
+| `results/dwb_static/` | ✅ | DWB นิ่ง 5 รอบ (1 ธ.ค., param ปัจจุบัน) |
+| `results/mppi_static/` | ✅ | MPPI นิ่ง 9 รอบ (`excluded/` = รอบ 10 ที่มีของเพิ่ม) |
+| `results/dwb_cross_rl/`, `mppi_cross_rl/` | ✅ | คนตัดหน้า ขวา→ซ้าย 5 รอบต่อ controller |
+| `results/old_infl035/dwb_static/` | หลักฐานข้อ 1.2 | DWB นิ่ง 10 รอบที่ inflation 0.35 (ก่อนเปลี่ยน param) |
+| `results/mppi_static_bag/` | — | ว่าง (มีแค่ bag) |
+| `results/final_20261202_*` | — | session จาก `run_all.sh` วันที่ 2 ธ.ค. ที่หยุดกลางทางเพราะ WiFi (มีผล 0–2 รอบ, `_1110` = รอบเสียจาก /odom ช้า) |
+| `bags/` | — | rosbag ทุกชุด (ไม่ขึ้น git) เช่น `20261201_170940_dwb_cross_rl`, `..._mppi_static_bag` |
+
+**ไฟล์ในแต่ละโฟลเดอร์ผล:** `summary.csv` (1 แถวต่อรอบ), `run_XX.csv` (20 Hz), `NOTES.md` (ถ้ามี)
+
+| คอลัมน์ `summary.csv` | ความหมาย |
+|---|---|
+| `status`, `t_total` | ผลจาก Nav2, เวลาตั้งแต่ Nav2 รับ goal ถึงจบ |
+| `t_straight` | เวลาในช่วงเส้นตรงขาที่สอง |
+| `path_len`, `max_abs_lat` | ระยะทางที่วิ่ง, เบี่ยงจากแนวตรงมากสุดในขาที่สอง |
+| `min_front`, `min_all` | ระยะ LiDAR ใกล้สุด ด้านหน้า ±30° / รอบตัว |
+| `n_stops`, `recoveries`, `final_err` | หยุด > 0.5 s ในขาที่สอง, recovery ของ Nav2, ห่าง goal ตอนจบ |
+
+`run_XX.csv`: `t, x, y, yaw, along, lateral, v_cmd, w_cmd, v_odom, w_odom, min_front, min_all, recoveries, cue`
+
+---
 
 ## Topics หลัก
 
 | Topic | จาก | ใช้ทำอะไร |
 |---|---|---|
-| `/scan_fixed` | scan_fix_node | ทุกอย่างที่ใช้ LiDAR (slam, AMCL, costmap) |
+| `/scan_fixed` | scan_fix_node | LiDAR ที่แก้มุมแล้ว → slam, AMCL, costmap |
 | `/ekf/odom` | ekf_node | yaw / yaw rate ให้ PID |
-| `/cmd_vel_manual` | teleop | เข้า drive_controller |
-| `/cmd_vel_auto` | Nav2 (velocity_smoother) | เข้า drive_controller |
+| `/cmd_vel_nav` → `/cmd_vel_auto` | controller → velocity_smoother | คำสั่งจาก Nav2 |
+| `/cmd_vel_manual` | teleop | ชนะ Nav2 เสมอ |
 | `/cmd_vel` | drive_controller | ไปที่หุ่น |
-| `/drive_controller/debug` | drive_controller | mode, v/w ที่สั่ง/ส่งออก, yaw, error |
+| `/drive_controller/debug` | drive_controller | mode, v/w, yaw, error |
+| `/trajectories` / `/marker` | MPPI / DWB | เส้นที่สุ่ม (ดูใน RViz) |
+| `/experiment/cue` | experiment_runner | จังหวะ GO ให้คนเดิน |
+
+---
+
+## ข้อควรรู้
+
+- **WiFi เป็นตัวแปรใหญ่ที่สุด** (ใช้ hotspot มือถือ): ปิดกล้อง, วางมือถือใกล้สนาม, เช็ก `check_robot.py` ก่อนเริ่ม
+  การค้นหาหุ่นผ่าน hotspot อาจใช้เวลา 3–15 s
+- IP หุ่นเปลี่ยนตาม WiFi — ใช้ `ros2 topic list` / `check_robot.py` แทนการจำ IP
+- ในเครือข่ายเดียวกันอาจมี ROS ของคนอื่น (เจอ domain 77) — เวลาทดสอบใน sim ใช้ `ROS_LOCALHOST_ONLY=1`
+- ห้ามใช้วัตถุใส (ขวด) เป็นสิ่งกีดขวาง — LiDAR มองไม่เห็น
+- TurtleBot3 ทำตามคำสั่งสุดท้ายค้างไว้: node ที่ขับหุ่นส่งศูนย์ก่อนปิดเสมอ

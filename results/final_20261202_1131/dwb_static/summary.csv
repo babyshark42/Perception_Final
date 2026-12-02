@@ -1,0 +1,3 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,dwb,static,2026-12-02 11:35:07,SUCCEEDED,43.91,16.55,4.843,0.216,0.147,,0.268,0.138,0,0,0.153,
+2,dwb,static,2026-12-02 11:37:18,ABORTED,101.04,38.15,4.781,0.241,0.166,,0.197,0.121,2,23,1.087,วิ่งไม่สำเร็จ
