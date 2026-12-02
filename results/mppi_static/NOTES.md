@@ -10,3 +10,5 @@ Box in leg 1 at x ≈ 1.2–1.4 m.
 - Leg 2: robot drives ~13–16 cm right of the corridor centre (x ≈ 2.51 vs 2.65) —
   likely the global path hugging the inner side after inflation was reduced to 0.20.
 - Runs 2, 3: 2–3 recoveries (costmap clearing) while passing the box, still succeeded.
+
+**Update (report, option B):** run 10 is INCLUDED in the report statistics (10 runs, 10/10), noted as having an extra object.
