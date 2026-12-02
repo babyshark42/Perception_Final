@@ -1,0 +1,238 @@
+const fs = require('fs');
+const path = require('path');
+const {
+  Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
+  AlignmentType, HeadingLevel, WidthType, ShadingType, BorderStyle, LevelFormat,
+  PageNumber, Footer,
+} = require('docx');
+
+const P = '/home/art/Perception_Final';
+const OUT = `${P}/report/FRA503(AMR)_ Assignment 10_68401.docx`;
+const FONT = 'TH Sarabun New';
+const W = 9026; // content width DXA (A4, 1" margins)
+
+const t = (text, o = {}) => new TextRun({ text, font: FONT, ...o });
+const para = (runs, o = {}) => new Paragraph({
+  children: (typeof runs === 'string' ? [t(runs)] : runs),
+  spacing: { after: 100, line: 300 }, ...o,
+});
+const h1 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [t(s)] });
+const h2 = (s) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [t(s)] });
+const bullet = (runs, level = 0) => new Paragraph({
+  numbering: { reference: 'bul', level },
+  children: (typeof runs === 'string' ? [t(runs)] : runs),
+  spacing: { after: 60, line: 290 },
+});
+const num = (runs) => new Paragraph({
+  numbering: { reference: 'num', level: 0 },
+  children: (typeof runs === 'string' ? [t(runs)] : runs),
+  spacing: { after: 60, line: 290 },
+});
+const b = (s) => t(s, { bold: true });
+
+function img(file, wpx, hpx, maxW = 600) {
+  const w = Math.min(maxW, wpx);
+  const h = Math.round(hpx * w / wpx);
+  const type = file.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
+  return new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { before: 80, after: 40 },
+    children: [new ImageRun({ type, data: fs.readFileSync(file), transformation: { width: w, height: h } })],
+  });
+}
+const caption = (s) => new Paragraph({
+  alignment: AlignmentType.CENTER, spacing: { after: 160 },
+  children: [t(s, { italics: true, size: 28 })],
+});
+
+const border = { style: BorderStyle.SINGLE, size: 4, color: '999999' };
+const borders = { top: border, bottom: border, left: border, right: border };
+function table(rows, widths, headerRows = 1, opt = {}) {
+  const size = opt.size || 28, left = opt.left !== undefined ? opt.left : true;
+  const total = widths.reduce((a, c) => a + c, 0);
+  return new Table({
+    width: { size: total, type: WidthType.DXA },
+    columnWidths: widths,
+    rows: rows.map((r, i) => new TableRow({
+      tableHeader: i < headerRows,
+      children: r.map((c, j) => new TableCell({
+        borders,
+        width: { size: widths[j], type: WidthType.DXA },
+        shading: i < headerRows ? { fill: 'DCE6F1', type: ShadingType.CLEAR } : undefined,
+        margins: { top: 40, bottom: 40, left: 90, right: 90 },
+        children: [new Paragraph({
+          alignment: (j === 0 || (left && i >= headerRows)) ? AlignmentType.LEFT : AlignmentType.CENTER,
+          children: [t(String(c), { bold: i < headerRows, size })],
+        })],
+      })),
+    })),
+  });
+}
+const gap = () => new Paragraph({ children: [t('')], spacing: { after: 60 } });
+
+// ── content ────────────────────────────────────────────────────────────────
+const C = [];
+C.push(new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER,
+  children: [t('FRA503 (AMR) Assignment 10')] }));
+C.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
+  children: [t('การหลบสิ่งกีดขวางแบบ Reactive ด้วย DWA (DWB) และ MPPI บน TurtleBot3 จริง', { size: 36, bold: true })] }));
+C.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 },
+  children: [t('รหัสนักศึกษา 68401   ·   ROS 2 Humble, Nav2 1.1.20   ·   โค้ดและข้อมูล: github.com/babyshark42/Perception_Final (private)', { size: 28 })] }));
+
+// 1
+C.push(h1('1. วัตถุประสงค์และสภาพแวดล้อม'));
+C.push(para('ทดสอบการหลบสิ่งกีดขวางของหุ่น TurtleBot3 Burger จริงด้วย Nav2 โดยเปรียบเทียบ local controller 2 แบบ คือ DWB (Dynamic Window Approach ของ Nav2) และ MPPI (Model Predictive Path Integral) ในสนามกำแพงรูปตัว L และวัดผลเฉพาะช่วงการวิ่งเส้นตรง'));
+C.push(bullet([b('สนาม: '), t('ทางเดินกว้าง 77 cm ขาแรก 315 cm ขาที่สอง 360 cm มีช่องคนเดินกว้าง 77 cm เปิดทั้งสองฝั่งก่อนถึงจุดหมาย (รูปที่ 1)')]));
+C.push(bullet([b('หุ่น: '), t('TurtleBot3 Burger + LDS LiDAR (ไม่ใช้กล้องระหว่างทดลอง เพื่อลดภาระ WiFi) สื่อสารกับคอมผ่าน hotspot มือถือ')]));
+C.push(bullet([b('เส้นทาง: '), t('จุดเริ่ม (0, 0, 0°) ที่ปลายขาแรก → เลี้ยวโค้ง → ช่วงเส้นตรงขาที่สอง → จุดหมาย (2.679, −2.755, −90°) ในพิกัดแผนที่')]));
+C.push(img(`${P}/maps_pics/Grey Modern Minimalist Business case Study Presentation (1).jpg`, 1920, 1080, 430));
+C.push(img(`${P}/maps_pics/S__37486598.jpg`, 1477, 1108, 330));
+C.push(caption('รูปที่ 1  แบบสนาม (บน) และสนามจริง (ล่าง)'));
+
+// 2
+C.push(h1('2. โครงสร้างระบบ'));
+C.push(para('ระบบเขียนเป็น ROS 2 package เดียว (perception_final) แยกเป็น module ตามหัวข้อที่เรียน แต่ละ module มีไฟล์ parameter ของตัวเองใน config/'));
+C.push(table([
+  ['Module', 'Node / ส่วนประกอบ', 'หน้าที่'],
+  ['Localization', 'scan_fix_node', 'ชดเชย LiDAR ติดเอียง +1.8° (วัดใน Week 8) /scan → /scan_fixed'],
+  ['Localization', 'ekf_node', 'EKF รวม wheel odometry + gyro (Week 9) → /ekf/odom'],
+  ['Control', 'drive_controller', 'PID วงใน ทำให้อัตราหมุนจริงตรงกับคำสั่งของ Nav2 (Week 9) จำกัดแรงแก้ ±0.3 rad/s'],
+  ['Navigation', 'AMCL + NavFn + DWB/MPPI', 'Nav2: ระบุตำแหน่งบนแผนที่ วางเส้นทาง และหลบสิ่งกีดขวาง'],
+  ['Experiment', 'experiment_runner, run_all.sh', 'ส่ง goal เดิมทุกรอบ จับเวลา บันทึก CSV 20 Hz + rosbag'],
+], [1700, 2600, 4726]));
+C.push(gap());
+
+// 3 map
+C.push(h1('3. ข้อ 1.1 การสร้างแผนที่'));
+C.push(para('ใช้ slam_toolbox (online async) กับ /scan_fixed ความละเอียด 2.5 cm ขับ teleop ช้าๆ (0.05–0.08 m/s, เลี้ยว ≤ 0.3 rad/s) จากจุดเริ่มไปจุดหมายและกลับ 1 รอบเพื่อให้เกิด loop closure ปิดกล้องระหว่างเก็บ'));
+C.push(table([
+  ['รายการ', 'สนามจริง', 'แผนที่'],
+  ['ความกว้างทางเดิน', '77 cm', '75–80 cm'],
+  ['ความยาวขาแรก / ขาที่สอง', '315 / 360 cm', '≈ 322 / 362 cm (รวมความหนาแผ่นกั้น)'],
+  ['ความตรงของกำแพง', '—', 'ขาแรก ±2.5 cm, ขาที่สองเอียง ≈ 1° (แผ่นกั้นจริงวางไม่ฉากพอดี)'],
+], [3000, 2400, 3626]));
+C.push(img(`${P}/maps/l_field_preview.png`, 888, 612, 420));
+C.push(caption('รูปที่ 2  แผนที่ l_field (ตาราง 0.5 m, จุดเขียว = จุดเริ่ม) ตรงช่องคนเดิน LiDAR มองทะลุออกไปเห็นของในห้อง'));
+C.push(para([b('ปัญหาที่พบ: '), t('ครั้งแรกเปิดกล้องและอัดภาพไปด้วย WiFi ตันจนคำสั่งถึงหุ่นช้า 2–3 s PID ล็อกทิศแก้เกินจนหุ่นหมุนเอง ±150° และแผนที่เบี้ยว แก้โดยปิดกล้อง ปิด PID ตอนเก็บแผนที่ และเพิ่มการจำกัดแรงแก้ของ PID หลังแก้ ความหน่วงเหลือ 0.18 s')]));
+
+// 4 theory
+C.push(h1('4. ข้อ 1.2 เปรียบเทียบ DWA (DWB) กับ MPPI'));
+C.push(para('ทั้งสองเป็น local controller ที่รับเส้นทางจาก global planner แล้วเลือกคำสั่ง (v, ω) ทุกรอบควบคุม (ตั้งไว้ 20 Hz เท่ากัน) ใช้ costmap เดียวกัน และไม่ได้ทำนายการเคลื่อนที่ของสิ่งกีดขวาง ทั้งคู่จึงเป็น reactive avoidance'));
+C.push(table([
+  ['', 'DWA / DWB', 'MPPI'],
+  ['การสุ่ม', 'สุ่มคู่ (v, ω) 20×40 = 800 คู่ ภายใน dynamic window (ความเร็วที่เร่งถึงได้ในรอบนี้)', 'สุ่มลำดับคำสั่ง 2000 ชุด แต่ละชุด 56 ขั้น × 0.05 s'],
+  ['การจำลอง', 'คำสั่งคงที่ตลอด 1.7 s → เส้นโค้งวงกลม', 'คำสั่งเปลี่ยนได้ทุกขั้น → เส้นทางหลายรูปแบบ 2.8 s'],
+  ['การเลือก', 'เลือกเส้นที่คะแนนดีที่สุด 1 เส้น เส้นที่ชนถูกตัดทิ้ง', 'เฉลี่ยทุกเส้นถ่วงด้วย exp(−cost/T) และเริ่มรอบถัดไปจากคำตอบเดิม'],
+  ['การมองสิ่งกีดขวาง', 'BaseObstacle มีน้ำหนักน้อย (0.02) เทียบกับการตาม path (24–32) → ยอมวิ่งเฉียด', 'ObstaclesCritic ลงโทษเส้นที่เข้าใกล้กว่า margin หนัก → รักษาระยะห่าง'],
+  ['ภาระคำนวณ', 'ต่ำ', 'สูง (ยังทันบนคอม)'],
+  ['เหมาะกับ', 'หุ่นที่ CPU น้อย พื้นที่โล่ง สิ่งกีดขวางนิ่ง ทางแคบที่ยอมเฉียดได้', 'ต้องการการเคลื่อนที่นุ่มนวล ระยะปลอดภัย หรือการหลบที่ซับซ้อน มี CPU พอ แต่ต้องจูนให้เข้ากับขนาดพื้นที่'],
+], [1700, 3663, 3663]));
+C.push(gap());
+C.push(para([b('หลักฐานจากการทดลอง: '), t('ที่ inflation 0.35 m กล่องในทางกว้าง 77 cm เหลือช่องให้ศูนย์กลางหุ่นผ่านประมาณ 12 cm ต่อข้าง DWB ผ่านได้ทุกรอบโดยเฉียดกล่อง 12–19 cm แต่ MPPI หยุดนิ่งหน้ากล่อง เพราะทุกเส้นที่ลอดช่องถูก ObstaclesCritic ลงโทษ ค่าเฉลี่ยถ่วงน้ำหนักจึงออกมาเป็น "อยู่กับที่" (ผลใน simulation ตรงกับหุ่นจริง) จึงลด inflation เหลือ 0.20 m ทั้งระบบ และลด collision_margin_distance ของ MPPI จาก 0.10 เป็น 0.03 m')]));
+
+// 5 method
+C.push(h1('5. วิธีการทดลอง'));
+C.push(para('ใช้ experiment_runner ส่ง goal เดียวกันทุกรอบ ตั้ง initial pose ที่จุดเริ่ม (หุ่นวางบนเทป) จับเวลาตั้งแต่ Nav2 รับ goal จนได้ผล และบันทึกตำแหน่ง (AMCL) คำสั่ง ความเร็ว และระยะ LiDAR ที่ 20 Hz พารามิเตอร์ที่เหมือนกันทั้งสอง controller:'));
+C.push(table([
+  ['พารามิเตอร์', 'ค่า', 'หมายเหตุ'],
+  ['ความเร็วสูงสุด v / ω', '0.15 m/s / 1.0 rad/s', 'เท่ากันทั้งสอง controller'],
+  ['controller frequency', '20 Hz', 'MPPI model_dt = 0.05 s'],
+  ['inflation radius / cost scaling', '0.20 m / 10', 'local + global costmap'],
+  ['xy goal tolerance', '0.15 m', 'เดิม 0.10 m: DWB ค้างหน้า goal'],
+  ['global costmap obstacle layer', 'เปิด', 'planner วางเส้นอ้อมด้วย (ข้อ 9)'],
+  ['DWB', 'min_speed_xy 0.03, min_speed_theta 0.2', 'กันความเร็วต่ำกว่า deadband มอเตอร์'],
+  ['MPPI ObstaclesCritic', 'margin 0.03, repulsion 0.5, critical 10', 'ให้ผ่านทาง 77 cm ได้'],
+], [3000, 3000, 3026]));
+C.push(gap());
+C.push(para('ตัวชี้วัด: เวลารวม (t_total), เวลาในช่วงเส้นตรงขาที่สอง (t_straight), ระยะทางที่วิ่ง, ระยะ LiDAR ด้านหน้า (±30°) ที่ใกล้สุดขณะเคลื่อนที่ (min_front), จำนวนครั้งที่หยุด (> 0.5 s) และจำนวน recovery ของ Nav2 ในกรณีคนตัดหน้า โปรแกรมขึ้นคำว่า GO พร้อมเสียงเมื่อหุ่นวิ่งเข้าช่วงเส้นตรงได้ 1.0 m คนจึงเริ่มเดินข้ามช่องคนเดินในแนวตั้งฉาก ความเร็วคงที่ ไม่หยุด'));
+
+// 6 results
+C.push(h1('6. ผลการทดลอง (ข้อ 1.3, 1.4, 1.5)'));
+C.push(table([
+  ['กรณี', 'รอบ', 'สำเร็จ', 't_total [s]', 't_straight [s]', 'ระยะทาง [m]', 'min_front [m]', 'หยุดนิ่ง [s]', 'recov.'],
+  ['DWB สิ่งกีดขวางนิ่ง', '5', '5/5', '38.9 ± 1.2', '19.1 ± 1.2', '4.80 ± 0.04', '0.22 ± 0.07', '1.6', '0.4'],
+  ['MPPI สิ่งกีดขวางนิ่ง', '9', '9/9', '39.2 ± 3.9', '16.0 ± 0.4', '4.91 ± 0.06', '0.30 ± 0.02', '2.7', '0.7'],
+  ['DWB ตัดหน้า ขวา→ซ้าย', '5', '5/5', '36.7 ± 1.2', '17.1 ± 1.3', '4.79 ± 0.09', '0.34 ± 0.12', '0.0', '0.4'],
+  ['MPPI ตัดหน้า ขวา→ซ้าย', '5', '5/5', '34.9 ± 1.7', '16.4 ± 0.6', '4.80 ± 0.03', '0.39 ± 0.01', '0.4', '0.6'],
+], [2050, 500, 650, 1050, 1050, 1050, 1050, 800, 826], 1, { size: 24, left: false }));
+C.push(caption('ตารางผล (ค่าเฉลี่ย ± SD ต่อรอบ) หยุดนิ่ง = เวลาที่ความเร็ว < 0.03 m/s ตลอดเส้นทาง (ไม่นับช่วงออกตัวและจอด) ไฟล์ข้อมูล: results/*/summary.csv, run_XX.csv'));
+C.push(img(`${P}/report/figures/paths_static.png`, 1650, 690));
+C.push(caption('รูปที่ 3  เส้นทางทุกรอบ กรณีสิ่งกีดขวางนิ่ง'));
+C.push(img(`${P}/report/figures/paths_cross.png`, 1650, 690));
+C.push(caption('รูปที่ 4  เส้นทางทุกรอบ กรณีคนเดินตัดหน้าจากขวาไปซ้าย'));
+C.push(img(`${P}/report/figures/speed.png`, 1650, 900));
+C.push(caption('รูปที่ 5  ความเร็วเดินหน้า (เฉลี่ยเคลื่อนที่ 0.5 s) เทียบกับระยะทางที่วิ่ง'));
+C.push(img(`${P}/report/figures/times.png`, 1650, 600));
+C.push(caption('รูปที่ 6  เวลารวมและเวลาในช่วงเส้นตรงของแต่ละรอบ'));
+
+// 7 discussion
+C.push(h1('7. อภิปรายพฤติกรรม'));
+C.push(h2('7.1 สิ่งกีดขวางนิ่ง'));
+C.push(bullet([b('เส้นทางการหลบ: '), t('MPPI หลบเป็นตัว S ที่นุ่มนวลและเกือบซ้อนทับกันทุกรอบ (รูปที่ 3) DWB ส่ายซ้ายขวาหลายครั้งรอบสิ่งกีดขวาง เส้นทางแต่ละรอบต่างกันมากกว่า')]));
+C.push(bullet([b('ความเร็ว: '), t('ทั้งสองตัวชะลอจนเกือบหยุดตอนอยู่หน้ากล่อง: DWB หยุดนิ่งเฉลี่ย 1.6 s/รอบ (0–2.5 s) MPPI 2.7 s/รอบ (0–8.3 s) แต่หลังผ่านกล่อง MPPI กลับมาวิ่งความเร็วคงที่ทันที ส่วน DWB ส่ายและชะลอเป็นช่วงๆ ตลอดช่วงที่ใกล้สิ่งกีดขวาง (รูปที่ 5)')]));
+C.push(bullet([b('ระยะปลอดภัย: '), t('MPPI รักษาระยะได้มากกว่าและสม่ำเสมอกว่า (0.30 ± 0.02 m) DWB เฉียดใกล้กว่า (0.22 ± 0.07 m, ต่ำสุด 0.12 m)')]));
+C.push(bullet([b('เวลา: '), t('เวลารวมใกล้กัน (38.9 vs 39.2 s) แต่ MPPI แปรปรวนมากกว่า (SD 3.9 s) เพราะบางรอบหยุดนานหน้ากล่องหรือทำ recovery (รอบ 3 ใช้ 45.9 s) ในช่วงเส้นตรง MPPI เร็วกว่าและสม่ำเสมอกว่า (16.0 ± 0.4 vs 19.1 ± 1.2 s) แต่ช่วงเส้นตรงของ DWB มีกล่องอยู่ ส่วนของ MPPI ไม่มี')]));
+C.push(bullet([b('ข้อควรระวัง: '), t('ตำแหน่งกล่องของสองชุดไม่เหมือนกัน (DWB: ขาที่สองใกล้ช่องคนเดิน, MPPI: ขาแรกที่ x ≈ 1.2 m) การเทียบตัวเลขจึงเป็นแนวโน้ม ไม่ใช่การเทียบที่ควบคุมตัวแปรครบ')]));
+C.push(h2('7.2 คนเดินตัดหน้า (ขวา→ซ้าย)'));
+C.push(bullet([t('ทั้งสอง controller ถึงจุดหมายครบ MPPI ใช้เวลาน้อยกว่าเล็กน้อย (34.9 vs 36.7 s) DWB รอบ 2 ชะลอเหลือต่ำกว่า 0.05 m/s นาน 1.7 s และเข้าใกล้คนถึง 0.15 m ส่วน MPPI ชะลอเพียงเล็กน้อยในช่วงช่องคนเดิน')]));
+C.push(bullet([t('จาก GO ถึงตอนหุ่นถึงกลางช่องคนเดินใช้ 4.5–6.4 s แต่คนข้ามช่องใช้ประมาณ 2 s คนจึงข้ามพ้นก่อนหุ่นมาถึงในเกือบทุกรอบ (min_front ในช่วงนั้น 0.38–0.54 m) ความต่างของ controller ในกรณีนี้จึงเห็นได้น้อย')]));
+C.push(bullet([t('ในทางกว้าง 77 cm ไม่มีที่ให้อ้อมคน พฤติกรรมที่คาดได้ของทั้งสองตัวคือชะลอหรือหยุดรอ ซึ่งต่างจากการหลบสิ่งกีดขวางนิ่งที่ยังมีช่องข้าง')]));
+C.push(h2('7.3 ข้อสังเกตอื่น'));
+C.push(bullet([t('ในขาที่สอง MPPI วิ่งเยื้องไปด้านในโค้ง 13–16 cm ทุกรอบ น่าจะเพราะหลังลด inflation เหลือ 0.20 m กลางทางไม่มี cost global path จึงชิดด้านใน และ MPPI ตามเส้นนั้นได้แนบกว่า')]));
+C.push(bullet([t('หุ่นไม่วิ่งเบี้ยว: ทิศที่วิ่งจริงต่างจากทิศที่ AMCL ประมาณ median −0.5° แสดงว่าการชดเชย LiDAR 1.8° และ PID ใช้ได้')]));
+
+// 8 limitations
+C.push(h1('8. ข้อจำกัดของผล'));
+C.push(bullet('จำนวนรอบน้อยกว่าที่โจทย์กำหนด (10): DWB นิ่ง 5, MPPI นิ่ง 9 (ตัดรอบที่มีของเพิ่ม), คนตัดหน้า 5 รอบต่อ controller'));
+C.push(bullet('ยังไม่ได้ทดสอบคนเดินจากซ้ายไปขวา'));
+C.push(bullet('ตำแหน่งกล่องใน DWB กับ MPPI ต่างกัน และจังหวะ GO เร็วเกินไปสำหรับกรณีคนตัดหน้า (ควรใช้ cue_along ≈ 1.3 m)'));
+C.push(bullet('WiFi ผ่าน hotspot มือถือ: บางช่วงข้อมูล /odom มาช้า 1.4–2.7 s หรือหลุด รอบที่เกิดปัญหาถูกตัดออก และ runner ปรับให้ไม่เริ่มรอบเมื่อข้อมูลช้า'));
+C.push(bullet('พารามิเตอร์ (inflation, goal tolerance) เปลี่ยนระหว่างวัน ผลชุดแรกที่ inflation 0.35 เก็บแยกไว้ (results/old_infl035) ไม่นำมาเทียบ'));
+
+// 9 problems
+C.push(h1('9. ปัญหาที่พบและการแก้ไข'));
+C.push(table([
+  ['ปัญหา', 'สาเหตุ', 'การแก้ไข'],
+  ['หุ่นหมุนเองตอนเก็บแผนที่', 'WiFi ตัน (กล้อง) คำสั่งช้า 2–3 s, PID แก้เกิน', 'ปิดกล้อง, ปิด PID ตอนเก็บแผนที่, จำกัดแรงแก้ PID'],
+  ['DWB ค้างห่าง goal ~11 cm', 'DWB สั่ง 0.008 m/s ต่ำกว่า deadband มอเตอร์', 'goal tolerance 0.15, min_speed_xy 0.03'],
+  ['ขวดใสเป็นสิ่งกีดขวางไม่ได้', 'เลเซอร์ทะลุวัตถุใส หุ่นดันขวด', 'ใช้วัตถุทึบแสง'],
+  ['MPPI ไม่ผ่านกล่องในทาง 77 cm', 'ObstaclesCritic margin 0.10 m ใหญ่กว่าช่องที่เหลือ', 'inflation 0.20, MPPI margin 0.03'],
+  ['LiDAR หยุดหมุน / หุ่นหลุด', 'แบตอ่อน, bringup ค้าง', 'รีสตาร์ท bringup, เปลี่ยนแบต'],
+  ['Nav2 บอกถึง goal ทั้งที่ไม่ขยับ', '/odom มาช้า 2 s ผ่าน hotspot', 'ตัดรอบทิ้ง, runner เช็กความช้าก่อนเริ่ม'],
+], [2700, 3200, 3126]));
+C.push(gap());
+C.push(para('รายละเอียดและหลักฐานของแต่ละปัญหา (ไฟล์ bag/CSV ที่เกี่ยวข้อง) อยู่ใน docs/PROBLEMS.md'));
+
+// 10 conclusion
+C.push(h1('10. สรุป'));
+C.push(para('ทั้ง DWB และ MPPI พาหุ่นจากจุดเริ่มถึงจุดหมายได้ทุกรอบเมื่อปรับพารามิเตอร์ให้เข้ากับทางแคบ 77 cm แล้ว ด้านพฤติกรรม DWB เป็นแบบ "ผ่านได้ก็ผ่าน" ยอมวิ่งเฉียดสิ่งกีดขวางมากกว่า ส่ายและชะลอเป็นช่วงๆ เส้นทางแต่ละรอบไม่สม่ำเสมอ ส่วน MPPI เป็นแบบ "ระวังก่อน" ให้เส้นทางหลบที่นุ่มนวล ทำซ้ำได้ และรักษาระยะห่างได้มากกว่า แต่บางรอบหยุดคิดนานหน้าช่องแคบ ทำให้เวลารวมแปรปรวนกว่า และต้องจูน ObstaclesCritic ให้เหมาะกับขนาดพื้นที่ ไม่เช่นนั้นจะไม่ยอมเคลื่อนที่ในช่องแคบเลย ในกรณีคนเดินตัดหน้า ทั้งสองตัวทำงานแบบ reactive คือชะลอหรือหยุดรอ เพราะไม่ได้ทำนายการเคลื่อนที่ของคน และจากผลที่มี MPPI ใช้เวลาน้อยกว่าเล็กน้อย'));
+
+const doc = new Document({
+  styles: {
+    default: { document: { run: { font: FONT, size: 32 } } },
+    paragraphStyles: [
+      { id: 'Title', name: 'Title', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { font: FONT, size: 48, bold: true }, paragraph: { spacing: { before: 0, after: 80 }, keepNext: true } },
+      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { font: FONT, size: 38, bold: true, color: '1F3864' }, paragraph: { spacing: { before: 280, after: 100 }, keepNext: true, outlineLevel: 0 } },
+      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { font: FONT, size: 34, bold: true }, paragraph: { spacing: { before: 180, after: 80 }, keepNext: true, outlineLevel: 1 } },
+    ],
+  },
+  numbering: { config: [
+    { reference: 'bul', levels: [
+      { level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 270 } } } },
+      { level: 1, format: LevelFormat.BULLET, text: '–', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 1080, hanging: 270 } } } },
+    ] },
+    { reference: 'num', levels: [
+      { level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 270 } } } },
+    ] },
+  ] },
+  sections: [{
+    properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
+      children: [t('FRA503(AMR) Assignment 10 · 68401 · หน้า ', { size: 24 }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 24 })] })] }) },
+    children: C,
+  }],
+});
+
+Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(OUT, buf); console.log('wrote', OUT); });
