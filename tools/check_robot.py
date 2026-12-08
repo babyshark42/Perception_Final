@@ -19,6 +19,10 @@ from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CompressedImage, LaserScan
+try:
+    from turtlebot3_msgs.msg import SensorState
+except ImportError:
+    SensorState = None
 
 LIMITS = {'/odom': (10.0, 0.5), '/scan': (3.0, 0.5)}   # min rate [Hz], max median delay [s]
 CAMERA = ('/image_raw/compressed', 5.0, 0.5)
@@ -40,6 +44,11 @@ def main():
 
     node.create_subscription(Odometry, '/odom', cb('/odom'), 20)
     node.create_subscription(LaserScan, '/scan', cb('/scan'), qos_profile_sensor_data)
+    state = {}
+    if SensorState is not None:
+        node.create_subscription(SensorState, '/sensor_state',
+                                 lambda m: state.update(torque=m.torque, battery=m.battery),
+                                 qos_profile_sensor_data)
     if CAMERA[0] in limits:
         node.create_subscription(CompressedImage, CAMERA[0], cb(CAMERA[0]), qos_profile_sensor_data)
 
@@ -72,6 +81,15 @@ def main():
         print(f'!! every topic is {off:+.0f} s ({off / 86400:+.2f} days) off: this is the ROBOT CLOCK, '
               f'not WiFi. The Pi has no RTC; without internet/NTP it keeps an old time.\n'
               f'   fix (PC terminal):  ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"   then restart bringup')
+    if state:
+        good = state['torque']
+        ok &= good
+        print(f"motors                  torque {'ON' if good else 'OFF'}  battery {state['battery']:.2f} V  "
+              f"{'OK' if good else 'BAD'}")
+        if not good:
+            # 8 Dec: OpenCR had no 12 V when bringup started -> torque off, robot never moved
+            print('!! motor torque is OFF (OpenCR had no 12 V at bringup?). On the robot:\n'
+                  '   ros2 service call /motor_power std_srvs/srv/SetBool "{data: true}"')
     print('ROBOT OK' if ok else 'ROBOT NOT OK')
     node.destroy_node()
     rclpy.shutdown()
