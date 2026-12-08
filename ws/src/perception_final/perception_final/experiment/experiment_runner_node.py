@@ -309,7 +309,13 @@ class ExperimentRunner(Node):
         t_total = time.time() - t_start
         self.recording = False
         self.goal_handle = None
-        return STATUS.get(res_fut.result().status, str(res_fut.result().status)), t_total
+        status = STATUS.get(res_fut.result().status, str(res_fut.result().status))
+        if status == 'SUCCEEDED' and t_total < 5.0:
+            # 8 Dec: Nav2 "Reached the goal!" after 1 s without moving (stale map->odom TF)
+            print(f'  !! Nav2 says SUCCEEDED after {t_total:.1f} s - the robot cannot have driven '
+                  f'there. Counted as FAKE_SUCCESS (stale TF?). Check the robot, then repeat.')
+            status = 'FAKE_SUCCESS'
+        return status, t_total
 
     def _on_feedback(self, fb):
         self.recoveries = fb.feedback.number_of_recoveries

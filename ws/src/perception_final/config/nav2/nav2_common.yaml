@@ -230,6 +230,10 @@ local_costmap:
       publish_frequency: 5.0
       global_frame: odom
       robot_base_frame: base_link
+      # 8 Dec: default 0.3 s. map->odom arrived 0.52 s older than the plan -> controller_server
+      # could not transform the goal (Humble ignores that failure, uses (0,0)) -> "Reached the goal!"
+      # 1 s after start, robot never moved. Same 1.0 s as AMCL.
+      transform_tolerance: 1.0
       rolling_window: true
       width: 3
       height: 3
@@ -263,6 +267,10 @@ global_costmap:
       publish_frequency: 1.0
       global_frame: map
       robot_base_frame: base_link
+      # 8 Dec: default 0.3 s. map->odom arrived 0.52 s older than the plan -> controller_server
+      # could not transform the goal (Humble ignores that failure, uses (0,0)) -> "Reached the goal!"
+      # 1 s after start, robot never moved. Same 1.0 s as AMCL.
+      transform_tolerance: 1.0
       robot_radius: 0.105
       resolution: 0.05
       track_unknown_space: true
