@@ -1,0 +1,6 @@
+step,run,t_start,duration,end_x,end_y,fusion_bottle_msgs,fusion_person_msgs,bottle_src_camera,bottle_src_lidar
+6_fusion_cross_lr,1,48.4,70.2,0.0,-0.0,0,4,0,0
+6_fusion_cross_lr,2,139.0,67.5,0.01,-0.0,0,0,0,0
+6_fusion_cross_lr,3,213.0,67.2,0.0,-0.0,0,55,0,0
+6_fusion_cross_lr,4,301.6,63.6,0.0,-0.0,0,0,0,0
+6_fusion_cross_lr,5,372.2,42.3,2.58,-2.75,0,0,0,0

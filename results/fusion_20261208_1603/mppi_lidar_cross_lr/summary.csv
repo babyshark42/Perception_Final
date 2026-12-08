@@ -1,0 +1,6 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_lidar,cross_lr,2026-12-08 16:05:16,SUCCEEDED,37.53,19.2,4.898,0.225,0.161,,0.219,0.174,1,0,0.151,
+2,mppi_lidar,cross_lr,2026-12-08 16:07:28,SUCCEEDED,102.37,22.6,5.186,0.226,0.17,,0.203,0.138,2,5,0.072,ถึงจุดแล้วไ คำสั่งไม่หยุดน่าจะเกิดจาก odom delay
+3,mppi_lidar,cross_lr,2026-12-08 16:09:02,SUCCEEDED,36.02,17.9,4.793,0.197,0.142,,0.213,0.177,1,0,0.158,
+4,mppi_lidar,cross_lr,2026-12-08 16:10:16,SUCCEEDED,38.36,19.4,4.913,0.21,0.156,,0.226,0.173,1,0,0.148,
+5,mppi_lidar,cross_lr,2026-12-08 16:11:24,SUCCEEDED,38.56,20.0,4.925,0.195,0.138,,0.257,0.169,1,0,0.151,

@@ -1,0 +1,838 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-08-12-11-56-105979-art-HP-32663
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=MPPI map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True relay=True fusion=False -> Nav2 output /cmd_vel_auto
+[INFO] [robot_relay-1]: process started with pid [32667]
+[INFO] [scan_fix_node-2]: process started with pid [32669]
+[INFO] [map_server-3]: process started with pid [32671]
+[INFO] [amcl-4]: process started with pid [32673]
+[INFO] [lifecycle_manager-5]: process started with pid [32675]
+[INFO] [ekf_node-6]: process started with pid [32677]
+[INFO] [drive_controller-7]: process started with pid [32679]
+[INFO] [controller_server-8]: process started with pid [32681]
+[INFO] [smoother_server-9]: process started with pid [32683]
+[INFO] [planner_server-10]: process started with pid [32685]
+[INFO] [behavior_server-11]: process started with pid [32689]
+[INFO] [bt_navigator-12]: process started with pid [32697]
+[INFO] [waypoint_follower-13]: process started with pid [32701]
+[INFO] [velocity_smoother-14]: process started with pid [32705]
+[INFO] [lifecycle_manager-15]: process started with pid [32715]
+[lifecycle_manager-5] [INFO] [1796706716.241375989] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-5] [INFO] [1796706716.245567062] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-4] [INFO] [1796706716.293009723] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796706716.293932144] [amcl]: Creating
+[controller_server-8] [INFO] [1796706716.328222141] [controller_server]: 
+[controller_server-8] 	controller_server lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-11] [INFO] [1796706716.337034911] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796706716.364530660] [controller_server]: Creating controller server
+[lifecycle_manager-15] [INFO] [1796706716.372835067] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-15] [INFO] [1796706716.377065485] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-3] [INFO] [1796706716.382164176] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1796706716.382344114] [map_server]: Creating
+[lifecycle_manager-5] [INFO] [1796706716.384386144] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796706716.384449086] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-3] [INFO] [1796706716.402033894] [map_server]: Configuring
+[map_server-3] [INFO] [1796706716.402133662] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-3] [INFO] [1796706716.404465496] [map_io]: resolution: 0.025
+[map_server-3] [INFO] [1796706716.404508436] [map_io]: origin[0]: -0.2826
+[map_server-3] [INFO] [1796706716.404522272] [map_io]: origin[1]: -3.3581
+[map_server-3] [INFO] [1796706716.404535309] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1796706716.404547064] [map_io]: free_thresh: 0.25
+[map_server-3] [INFO] [1796706716.404561850] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1796706716.404575079] [map_io]: mode: trinary
+[map_server-3] [INFO] [1796706716.404589783] [map_io]: negate: 0
+[map_server-3] [INFO] [1796706716.405854891] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[smoother_server-9] [INFO] [1796706716.406066132] [smoother_server]: 
+[smoother_server-9] 	smoother_server lifecycle node launched. 
+[smoother_server-9] 	Waiting on external lifecycle transitions to activate
+[smoother_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796706716.416566301] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796706716.425241667] [planner_server]: Creating
+[smoother_server-9] [INFO] [1796706716.422891980] [smoother_server]: Creating smoother server
+[map_server-3] [INFO] [1796706716.443124115] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[velocity_smoother-14] [INFO] [1796706716.446006552] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796706716.459954753] [local_costmap.local_costmap]: 
+[controller_server-8] 	local_costmap lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796706716.461331232] [local_costmap.local_costmap]: Creating Costmap
+[bt_navigator-12] [INFO] [1796706716.480966179] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796706716.481151201] [bt_navigator]: Creating
+[lifecycle_manager-5] [INFO] [1796706716.483866688] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-4] [INFO] [1796706716.484217707] [amcl]: Configuring
+[amcl-4] [INFO] [1796706716.484352386] [amcl]: initTransforms
+[waypoint_follower-13] [INFO] [1796706716.494025148] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796706716.495751430] [waypoint_follower]: Creating
+[amcl-4] [INFO] [1796706716.504497410] [amcl]: initPubSub
+[planner_server-10] [INFO] [1796706716.508449902] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796706716.509439109] [global_costmap.global_costmap]: Creating Costmap
+[amcl-4] [INFO] [1796706716.520122677] [amcl]: Subscribed to map topic.
+[lifecycle_manager-5] [INFO] [1796706716.534575051] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-3] [INFO] [1796706716.534960835] [map_server]: Activating
+[map_server-3] [INFO] [1796706716.535261543] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1796706716.541993367] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[lifecycle_manager-15] [INFO] [1796706716.578771685] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-15] [INFO] [1796706716.578834243] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-8] [INFO] [1796706716.579133929] [controller_server]: Configuring controller interface
+[controller_server-8] [INFO] [1796706716.579331531] [controller_server]: getting goal checker plugins..
+[controller_server-8] [INFO] [1796706716.579421967] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-8] [INFO] [1796706716.579466262] [local_costmap.local_costmap]: Configuring
+[controller_server-8] [INFO] [1796706716.590222986] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-8] [INFO] [1796706716.598818757] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-8] [INFO] [1796706716.618340271] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-8] [INFO] [1796706716.618485826] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-8] [INFO] [1796706716.625435727] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-5] [INFO] [1796706716.647418877] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796706716.647474280] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-4] [INFO] [1796706716.647735497] [amcl]: Activating
+[amcl-4] [INFO] [1796706716.647782656] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-8] [INFO] [1796706716.684158109] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-8] [INFO] [1796706716.689585964] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-8] [INFO] [1796706716.691580555] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-8] [INFO] [1796706716.695255250] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-8] [INFO] [1796706716.712237527] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-8] [INFO] [1796706716.714734119] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-8] [INFO] [1796706716.714790909] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-8] [INFO] [1796706716.716022557] [controller_server]: ObstaclesCritic instantiated with 1 power and 10.000000 / 0.500000 weights. Critic will collision check based on circular cost.
+[controller_server-8] [INFO] [1796706716.716082680] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-8] [INFO] [1796706716.716572910] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796706716.716602660] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-8] [INFO] [1796706716.717116043] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-8] [INFO] [1796706716.717151170] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-8] [INFO] [1796706716.718078082] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-8] [INFO] [1796706716.718126298] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-8] [INFO] [1796706716.718734056] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-8] [INFO] [1796706716.719815761] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing not allowed.
+[controller_server-8] [INFO] [1796706716.719860578] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-8] [INFO] [1796706716.720404465] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796706716.720439376] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-8] [INFO] [1796706716.732361260] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796706716.737977036] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796706716.738015211] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-15] [INFO] [1796706716.753258832] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796706716.753591228] [smoother_server]: Configuring smoother server
+[lifecycle_manager-5] [INFO] [1796706716.759474913] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-5] [INFO] [1796706716.759529800] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796706716.759550356] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[smoother_server-9] [INFO] [1796706716.780009429] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-9] [INFO] [1796706716.786831541] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-15] [INFO] [1796706716.825658483] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1796706716.826334569] [planner_server]: Configuring
+[planner_server-10] [INFO] [1796706716.826386558] [global_costmap.global_costmap]: Configuring
+[planner_server-10] [INFO] [1796706716.837606526] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-10] [INFO] [1796706716.843708232] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1796706716.847655466] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1796706716.847715816] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796706716.852120607] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-10] [INFO] [1796706716.859901065] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796706716.859955772] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1796706716.860647069] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-10] [INFO] [1796706716.879507983] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-10] [INFO] [1796706716.881502384] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796706716.881965590] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[planner_server-10] [INFO] [1796706716.882108539] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-15] [INFO] [1796706716.903188557] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796706716.903667111] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796706716.935568283] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-11] [INFO] [1796706716.936901847] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796706716.962718797] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-11] [INFO] [1796706716.964664544] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796706716.970547320] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-11] [INFO] [1796706716.972608008] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796706716.987619297] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-11] [INFO] [1796706716.990794090] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796706717.026244308] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-11] [INFO] [1796706717.030158739] [behavior_server]: Configuring wait
+[lifecycle_manager-15] [INFO] [1796706717.044749193] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796706717.045688261] [bt_navigator]: Configuring
+[scan_fix_node-2] [INFO] [1796706717.125576879] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[lifecycle_manager-15] [INFO] [1796706717.335409419] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796706717.336397108] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796706717.368013333] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-15] [INFO] [1796706717.370382664] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796706717.370672465] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-15] [INFO] [1796706717.378403753] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-8] [INFO] [1796706717.378623275] [controller_server]: Activating
+[controller_server-8] [INFO] [1796706717.378702839] [local_costmap.local_costmap]: Activating
+[controller_server-8] [INFO] [1796706717.378718742] [local_costmap.local_costmap]: Checking transform
+[controller_server-8] [INFO] [1796706717.378744816] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[robot_relay-1] [INFO] [1796706717.382445133] [robot_relay]: relay /odom->/odom_pc, /tf->/tf_pc, /tf_static->/tf_static_pc
+[ekf_node-6] [INFO] [1796706717.411950764] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[drive_controller-7] [INFO] [1796706717.414441564] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[controller_server-8] [INFO] [1796706717.878813592] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706718.378832905] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706718.878828758] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706719.378884378] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706719.878832683] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706720.378831924] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706720.878802003] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706721.378822471] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706721.878831311] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706722.379281322] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706722.878807339] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706723.381665348] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706723.878869229] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706724.378872467] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706724.878875151] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706725.378840442] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706725.878841154] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706726.378829105] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706726.878822046] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706727.378830490] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706727.878831498] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706728.378813161] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706728.878825169] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706729.378831506] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706729.878824941] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706730.378805220] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706730.878817095] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706731.378831338] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706731.878824346] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706732.378850527] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706732.878857128] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706733.378814882] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706733.878827889] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706734.378837316] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706734.878830285] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706735.378880534] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706735.878815205] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706736.378820503] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706736.878820651] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706737.378874878] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706737.878834204] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706738.378813247] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706738.878844253] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706739.378805915] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706739.878840277] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706740.378833429] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706740.878810154] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706741.378833752] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706741.878827776] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706742.378837613] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706742.879059742] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706743.378840552] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706743.878842016] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706744.378821818] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706744.878817570] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706745.378838720] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706745.878832152] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706746.378890304] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706746.878830911] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706747.378836250] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706747.878849741] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706748.378803985] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706748.878821483] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706749.378834596] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706749.878841618] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706750.378836408] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706750.878829493] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706751.378829176] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706751.878917837] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706752.378838687] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706752.878830436] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706753.378821993] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706753.878835066] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706754.378847035] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706754.878889689] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706755.378847255] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706755.878813943] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706756.378835810] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706756.878822935] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706757.378838945] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706757.878889374] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706758.378854559] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706758.878845161] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706759.378884858] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706759.878840697] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706760.378814204] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706760.878809474] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706761.378838510] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706761.878892460] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706762.378833565] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706762.878881048] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706763.378829196] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706763.878829580] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706764.378843260] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706764.878828344] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706765.378825596] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706765.878850327] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706766.378976321] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706766.878843818] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706767.378876433] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706767.878810583] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706768.378802993] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706768.878822060] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706769.378875281] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706769.878846802] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706770.378819420] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706770.878877480] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706771.379015644] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796706771.878801581] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706772.378813224] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706772.878803781] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706773.378805932] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706773.878798642] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706774.378801290] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706774.878857925] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706775.378796412] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706775.878808686] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796706776.378798514] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796706776.820100528] [amcl]: createLaserObject
+[amcl-4] [WARN] [1796706776.836655523] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[controller_server-8] [INFO] [1796706776.878875362] [local_costmap.local_costmap]: start
+[controller_server-8] [WARN] [1796706776.980049263] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-8] [INFO] [1796706776.985806685] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796706776.986102001] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796706776.986139317] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796706777.092840223] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796706777.092886041] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796706777.093187824] [smoother_server]: Activating
+[smoother_server-9] [INFO] [1796706777.093222602] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796706777.198348612] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796706777.198392951] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1796706777.198711132] [planner_server]: Activating
+[planner_server-10] [INFO] [1796706777.198806179] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1796706777.198822891] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1796706777.198847175] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796706777.501155614] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706777.501277451] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706777.501207 but the latest data is at time 1796706777.282743, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706777.501306185] [amcl]: Setting pose (1796706777.501306): 0.000 0.000 0.000
+[planner_server-10] [INFO] [1796706777.698973587] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 1796706777.432914, but only time 1796706778.411338 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[amcl-4] [INFO] [1796706777.801202836] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706777.801279898] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 1796706777.801238, but only time 1796706778.411338 is in the buffer, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706777.801294188] [amcl]: Setting pose (1796706777.801294): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796706778.101581942] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706778.101666802] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the past.  Requested time 1796706778.101620 but the earliest data is at time 1796706778.411338, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706778.101684002] [amcl]: Setting pose (1796706778.101684): 0.000 0.000 0.000
+[planner_server-10] [INFO] [1796706778.198946965] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796706777.932820 but the earliest data is at time 1796706778.411338, when looking up transform from frame [base_link] to frame [map]
+[planner_server-10] [INFO] [1796706778.698990305] [global_costmap.global_costmap]: start
+[planner_server-10] [INFO] [1796706779.250189940] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796706779.252523631] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796706779.360143595] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796706779.360195913] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796706779.360509256] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1796706779.360541019] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796706779.360559658] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796706779.360575443] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796706779.360590920] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1796706779.360607420] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796706779.360625797] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796706779.470215891] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796706779.470255754] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796706779.470772860] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796706780.101056633] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796706780.105564704] [bt_navigator]: Begin navigating from current location (-0.00, -0.00) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796706780.126756478] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796706780.126809663] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-8] [INFO] [1796706780.133355519] [controller_server]: Optimizer reset
+[lifecycle_manager-15] [INFO] [1796706780.208850228] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-15] [INFO] [1796706780.208892291] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796706780.209348951] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796706780.209400295] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796706780.316747160] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-15] [INFO] [1796706780.316793802] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796706780.317195501] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796706780.317294631] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[drive_controller-7] [INFO] [1796706780.383896917] [drive_controller]: mode -> RATE
+[lifecycle_manager-15] [INFO] [1796706780.427082597] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-15] [INFO] [1796706780.427128513] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-15] [INFO] [1796706780.427146594] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-8] [INFO] [1796706781.177057623] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706782.227046012] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706783.227042270] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706784.277018384] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706785.277047496] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706786.327031589] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796706787.350653178] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706786.842 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706787.351182824] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706786.842 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [WARN] [1796706787.363198430] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796706787.363752752] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796706787.377054848] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796706787.583097381] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706788.377056071] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706789.427038695] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706790.427018169] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706791.477036805] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706792.477020764] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706793.527017461] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706794.577052840] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706795.127111795] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706795.127199228] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796706795.145949672] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796706795.146781230] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796706795.203939475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796706795.596999876] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706796.596950279] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706797.646910880] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706798.697016111] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706799.696913546] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706800.746910168] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706801.746930343] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706802.796929705] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706803.846909983] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706804.846910823] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706805.896938807] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706806.896933787] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796706807.219709056] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706806.713 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706807.219707653] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706806.713 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706807.946934545] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706808.996912129] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706809.996937072] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706810.196974607] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706810.197074435] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796706810.215845509] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796706810.216168666] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796706810.322950714] [drive_controller]: mode -> STOP
+[planner_server-10] [WARN] [1796706810.707690158] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.0370 Hz
+[controller_server-8] [INFO] [1796706810.726244392] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796706810.783020674] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706811.776390802] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706812.826390457] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796706813.085627136] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796706813.826427343] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706814.876416064] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706815.876389364] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706816.926412539] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706817.976424150] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706818.976391006] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706820.026394721] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706821.026391172] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706822.076428181] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706823.126422159] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706824.126395816] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706825.176392435] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706825.726458208] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706825.726555686] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796706825.745875873] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796706825.746567839] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796706825.804767172] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796706826.196692507] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706827.246717770] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706828.246722742] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706829.296718538] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706830.346722230] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706831.346688511] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706832.396719998] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706833.396715228] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706834.446683080] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706835.446715679] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706836.496691036] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706837.546727419] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706838.546689013] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706839.596694378] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706840.596713454] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706840.796775489] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706840.796880349] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796706840.816829721] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796706840.817036938] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796706840.923506615] [drive_controller]: mode -> STOP
+[planner_server-10] [INFO] [1796706841.134529072] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706840.621 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706841.134529059] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706840.621 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [INFO] [1796706841.822984328] [drive_controller]: mode -> RATE
+[amcl-4] [INFO] [1796706841.834619372] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796706840.621 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-11] [WARN] [1796706850.817170030] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796706850.817203083] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796706850.817217067] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796706850.823026036] [drive_controller]: mode -> STOP
+[behavior_server-11] [INFO] [1796706850.836129525] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796706855.836328144] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796706855.886267973] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796706855.891522777] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796706855.923012342] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706856.936414347] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706857.986417604] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706858.986420323] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706860.036416611] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706861.036410198] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706862.086411791] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706863.136417951] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706863.603715014] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706863.096 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796706863.603708611] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706863.096 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706864.136442176] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796706864.303655419] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796706863.096 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706865.186442252] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706866.186411196] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706867.236439715] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706868.286413434] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706869.286449484] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706870.336417950] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706870.886468884] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706870.886565665] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796706870.905840356] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796706870.906575180] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796706871.004613551] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796706871.023716066] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796706871.356730990] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706872.406685435] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706873.406749359] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706874.456718989] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706875.456721350] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706876.506725669] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706877.556718984] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706878.556726260] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706879.606725049] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706880.606720350] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706881.656717296] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706882.706742051] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706883.706727525] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706884.756728475] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706885.756749062] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706886.006735243] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706886.006832414] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796706886.026326325] [behavior_server]: Running backup
+[behavior_server-11] [INFO] [1796706886.026508019] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-11] [WARN] [1796706886.026685113] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796706886.026706082] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796706886.026721132] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796706886.044434514] [drive_controller]: mode -> STOP
+[controller_server-8] [INFO] [1796706886.056464187] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796706886.057034097] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796706886.084772933] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706886.144549886] [drive_controller]: mode -> STOP
+[controller_server-8] [INFO] [1796706886.144693013] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706885.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796706886.145209490] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706885.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [WARN] [1796706886.210499755] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.6033 Hz
+[controller_server-8] [INFO] [1796706886.226295079] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796706886.283088669] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706887.276458793] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706888.326481356] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706889.326478514] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706890.376455142] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706891.376455241] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706892.426495110] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706893.476460487] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706894.476461125] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706895.526461775] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706896.526461821] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796706897.556805521] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[planner_server-10] [INFO] [1796706897.557016056] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-10] [WARN] [1796706897.711062299] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.0939 Hz
+[controller_server-8] [INFO] [1796706897.776458168] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796706898.187670145] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706897.612 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706898.188535830] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706897.612 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [WARN] [1796706898.383153749] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796706898.383698563] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796706898.683109899] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706898.776459254] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796706899.625231162] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796706898.415 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706899.826465263] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706899.843914200] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-8] [ERROR] [1796706899.843953717] [tf_help]: Data time: 1796706899s 776079429ns, Transform time: 1796706898s 612346222ns
+[controller_server-8] [INFO] [1796706899.843974144] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796706899.885882466] [bt_navigator]: Goal succeeded
+[amcl-4] [INFO] [1796706899.970458956] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706899.970565398] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706899.970506 but the latest data is at time 1796706898.612346, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706899.970596970] [amcl]: Setting pose (1796706899.970597): 0.000 0.000 0.000
+[drive_controller-7] [INFO] [1796706899.983090788] [drive_controller]: mode -> STOP
+[amcl-4] [INFO] [1796706900.270897706] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706900.270975594] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706900.270936 but the latest data is at time 1796706898.612346, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706900.270990805] [amcl]: Setting pose (1796706900.270991): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796706900.571389979] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706900.571525122] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706900.571454 but the latest data is at time 1796706900.283893, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706900.571560467] [amcl]: Setting pose (1796706900.571560): 0.000 0.000 0.000
+[bt_navigator-12] [INFO] [1796706902.373536989] [bt_navigator]: Begin navigating from current location (0.00, -0.01) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796706902.394125777] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796706902.398558544] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796706902.443793747] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706903.444662123] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706904.494344786] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706905.494330702] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706906.544322133] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706907.544302673] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706908.594335981] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706909.644303317] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706910.644307580] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706911.694324932] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706912.694297271] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706913.744330914] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706914.794305120] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706915.794325852] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706916.844306516] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706917.394341986] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706917.394428452] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796706917.413891876] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796706917.414444982] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796706917.501100795] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796706917.521376400] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796706917.864595011] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706918.914596021] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706919.914601569] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706920.964593957] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706921.964594838] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706923.014601050] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706924.064596009] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706925.064596162] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706926.114626219] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706927.114601222] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706928.164595038] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706929.214605021] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706930.214629510] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706931.264602047] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706932.264721756] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706932.514678284] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796706932.514762904] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796706932.534031399] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796706932.534121079] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796706932.682943224] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706932.742952560] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706932.782980514] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706932.842951232] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706932.882916769] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706932.943468819] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706932.983114744] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.043400541] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706933.083679430] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.142975482] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706933.182946758] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.242997359] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706933.282933174] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.342930524] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706933.382918109] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.442906801] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796706933.482973002] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796706933.542983895] [drive_controller]: mode -> RATE
+[behavior_server-11] [WARN] [1796706942.534279335] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796706942.534346057] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796706942.534388309] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796706942.543329524] [drive_controller]: mode -> STOP
+[behavior_server-11] [INFO] [1796706942.554182730] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796706947.554379375] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796706947.604558367] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796706947.609271905] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796706947.682997443] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706948.654725000] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706949.704728958] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706950.704724280] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706951.754749950] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706952.754681498] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706953.804725313] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706954.854688219] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706955.854687817] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706956.904725117] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706957.904727099] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796706958.122819374] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706957.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796706958.122819888] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706957.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706958.954770139] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706958.972575844] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-8] [ERROR] [1796706958.972629229] [tf_help]: Data time: 1796706958s 914158344ns, Transform time: 1796706958s 612674408ns
+[controller_server-8] [INFO] [1796706958.972660234] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796706959.013790411] [bt_navigator]: Goal succeeded
+[amcl-4] [INFO] [1796706959.024247285] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796706957.814 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [INFO] [1796706959.082984726] [drive_controller]: mode -> STOP
+[amcl-4] [INFO] [1796706979.050977995] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706979.051057063] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706979.051020 but the latest data is at time 1796706978.785349, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706979.051072702] [amcl]: Setting pose (1796706979.051073): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796706979.351484097] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706979.351555864] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706979.351520 but the latest data is at time 1796706979.085467, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706979.351570847] [amcl]: Setting pose (1796706979.351571): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796706979.651943507] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796706979.652074335] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796706979.652005 but the latest data is at time 1796706979.385475, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796706979.652107953] [amcl]: Setting pose (1796706979.652108): 0.000 0.000 0.000
+[bt_navigator-12] [INFO] [1796706981.454470682] [bt_navigator]: Begin navigating from current location (0.00, -0.01) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796706981.475203617] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796706981.480396742] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796706981.543486979] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796706982.288235208] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706981.689 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796706982.288259393] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796706981.689 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706982.525400073] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796706983.241172231] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796706981.889 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796706983.575374347] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796706983.594332688] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-8] [ERROR] [1796706983.594377740] [tf_help]: Data time: 1796706983s 515003638ns, Transform time: 1796706982s 688669879ns
+[controller_server-8] [INFO] [1796706983.594393669] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796706983.634733742] [bt_navigator]: Goal succeeded
+[drive_controller-7] [INFO] [1796706983.742942015] [drive_controller]: mode -> STOP
+[controller_server-8] [INFO] [1796707001.883280042] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707001.354 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796707001.883934672] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707001.354 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796707011.422815290] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707011.422970500] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707011.422895 but the latest data is at time 1796707011.185545, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707011.423007435] [amcl]: Setting pose (1796707011.423007): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707011.723914931] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707011.724025045] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707011.723970 but the latest data is at time 1796707011.435983, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707011.724053081] [amcl]: Setting pose (1796707011.724053): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707012.024972978] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707012.025052825] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707012.025013 but the latest data is at time 1796707011.635893, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707012.025069745] [amcl]: Setting pose (1796707012.025070): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707012.139396079] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707011.588 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796707012.139553025] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707011.588 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796707013.000861714] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707011.788 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-12] [INFO] [1796707013.827984332] [bt_navigator]: Begin navigating from current location (0.00, -0.01) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796707013.848741006] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796707013.855324218] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796707013.882188851] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-8] [ERROR] [1796707013.882239690] [tf_help]: Data time: 1796707013s 828852822ns, Transform time: 1796707012s 587632381ns
+[controller_server-8] [INFO] [1796707013.882260022] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796707013.918293039] [bt_navigator]: Goal succeeded
+[controller_server-8] [INFO] [1796707032.768965179] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707032.257 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796707032.769464873] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707032.257 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796707033.468790477] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707032.257 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707037.993941945] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707037.473 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796707037.993945808] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707037.473 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796707055.650485849] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707055.136 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707055.650499760] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796707055.136 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796707056.350514913] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707055.136 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796707063.108583597] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707063.108668210] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707063.108623 but the latest data is at time 1796707062.835639, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707063.108685526] [amcl]: Setting pose (1796707063.108685): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707063.409285381] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707063.409380630] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707063.409333 but the latest data is at time 1796707063.135630, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707063.409407663] [amcl]: Setting pose (1796707063.409408): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707063.709943486] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796707063.710073782] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796707063.710004 but the latest data is at time 1796707063.485670, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796707063.710106182] [amcl]: Setting pose (1796707063.710106): 0.000 0.000 0.000
+[bt_navigator-12] [INFO] [1796707065.512862621] [bt_navigator]: Begin navigating from current location (0.00, -0.00) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796707065.533508885] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796707065.537549679] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796707065.582965097] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796707066.583658600] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707067.633689904] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707068.633654641] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707069.683662476] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707070.683653030] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707071.733656490] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707072.783684093] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707073.783655055] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707074.833655235] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707075.833652420] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707076.883674797] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707077.933683120] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707078.933658775] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707079.983686790] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796707080.533734152] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796707080.533823428] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796707080.553270263] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796707080.554622606] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796707081.004797713] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707082.054801254] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707083.054806211] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707084.104808128] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707085.104795499] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [ERROR] [1796707085.344101442] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-12] [INFO] [1796707085.344202665] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [INFO] [1796707085.344373238] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796707085.354798170] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-8] [INFO] [1796707085.354839607] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[drive_controller-7] [INFO] [1796707085.482870363] [drive_controller]: mode -> STOP
+[bt_navigator-12] [INFO] [1796707087.046447106] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-12] [INFO] [1796707087.046523365] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[planner_server-10] [INFO] [1796707087.046457034] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-10] [INFO] [1796707087.046523454] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-10] [INFO] [1796707087.046591771] [planner_server]: Deactivating
+[planner_server-10] [INFO] [1796707087.046645882] [global_costmap.global_costmap]: Deactivating
+[behavior_server-11] [INFO] [1796707087.046466094] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-11] [INFO] [1796707087.046523342] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-11] [INFO] [1796707087.046591642] [behavior_server]: Deactivating
+[behavior_server-11] [INFO] [1796707087.046649367] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796707087.046477876] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-13] [INFO] [1796707087.046591336] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-13] [INFO] [1796707087.046674030] [waypoint_follower]: Deactivating
+[lifecycle_manager-15] [INFO] [1796707087.046468332] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-15] [INFO] [1796707087.046585460] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-15] [INFO] [1796707087.046630313] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[bt_navigator-12] [INFO] [1796707087.046591605] [bt_navigator]: Deactivating
+[bt_navigator-12] [INFO] [1796707087.046642300] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796707087.046703770] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796707087.046701144] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-14] [INFO] [1796707087.046807222] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-14] [INFO] [1796707087.046889173] [velocity_smoother]: Deactivating
+[velocity_smoother-14] [INFO] [1796707087.046934149] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796707087.046957617] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796707087.047041522] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-5] [INFO] [1796707087.047088194] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-4] [INFO] [1796707087.047657127] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-4] [INFO] [1796707087.047740817] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-4] [INFO] [1796707087.047818033] [amcl]: Deactivating
+[amcl-4] [INFO] [1796707087.047854788] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-3] [INFO] [1796707087.047787960] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-3] [INFO] [1796707087.047893118] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-3] [INFO] [1796707087.047946587] [map_server]: Deactivating
+[map_server-3] [INFO] [1796707087.047970884] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[smoother_server-9] [INFO] [1796707087.049680880] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-9] [INFO] [1796707087.049788840] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-9] [INFO] [1796707087.049854466] [smoother_server]: Deactivating
+[smoother_server-9] [INFO] [1796707087.049883424] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-8] [INFO] [1796707087.050036223] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-8] [INFO] [1796707087.050100302] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-8] [INFO] [1796707087.050158391] [controller_server]: Deactivating
+[controller_server-8] [INFO] [1796707087.050200731] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796707087.050229169] [local_costmap.local_costmap]: Deactivating
+[waypoint_follower-13] [INFO] [1796707087.056975082] [waypoint_follower]: Cleaning up
+[behavior_server-11] [INFO] [1796707087.056972595] [behavior_server]: Cleaning up
+[bt_navigator-12] [INFO] [1796707087.057015164] [bt_navigator]: Cleaning up
+[velocity_smoother-14] [INFO] [1796707087.057238817] [velocity_smoother]: Cleaning up
+[velocity_smoother-14] [INFO] [1796707087.057290995] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[map_server-3] [INFO] [1796707087.058209043] [map_server]: Cleaning up
+[map_server-3] [INFO] [1796707087.058265670] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1796707087.058574849] [amcl]: Cleaning up
+[smoother_server-9] [INFO] [1796707087.060180740] [smoother_server]: Cleaning up
+[velocity_smoother-14] [INFO] [1796707087.071390539] [velocity_smoother]: Destroying
+[controller_server-8] [INFO] [1796707087.079446386] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[map_server-3] [INFO] [1796707087.082445874] [map_server]: Destroying
+[lifecycle_manager-5] [INFO] [1796707087.100151321] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[waypoint_follower-13] [INFO] [1796707087.100906827] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[amcl-4] [INFO] [1796707087.108069178] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[controller_server-8] [INFO] [1796707087.109786864] [controller_server]: Cleaning up
+[controller_server-8] [INFO] [1796707087.109909894] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796707087.110445088] [local_costmap.local_costmap]: Cleaning up
+[smoother_server-9] [INFO] [1796707087.114391870] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796707087.120163063] [waypoint_follower]: Destroying
+[behavior_server-11] [INFO] [1796707087.147728200] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796707087.199364749] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796707087.199482419] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796707087.209843794] [planner_server]: Cleaning up
+[smoother_server-9] [INFO] [1796707087.212750536] [smoother_server]: Destroying
+[amcl-4] [INFO] [1796707087.223462426] [amcl]: Destroying
+[INFO] [lifecycle_manager-5]: process has finished cleanly [pid 32675]
+[INFO] [velocity_smoother-14]: process has finished cleanly [pid 32705]
+[INFO] [map_server-3]: process has finished cleanly [pid 32671]
+[INFO] [scan_fix_node-2]: process has finished cleanly [pid 32669]
+[INFO] [robot_relay-1]: process has finished cleanly [pid 32667]
+[INFO] [ekf_node-6]: process has finished cleanly [pid 32677]
+[lifecycle_manager-15] [INFO] [1796707087.332034635] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [drive_controller-7]: process has finished cleanly [pid 32679]
+[INFO] [waypoint_follower-13]: process has finished cleanly [pid 32701]
+[INFO] [smoother_server-9]: process has finished cleanly [pid 32683]
+[INFO] [amcl-4]: process has finished cleanly [pid 32673]
+[INFO] [lifecycle_manager-15]: process has finished cleanly [pid 32715]
+[planner_server-10] [INFO] [1796707087.666340528] [global_costmap.global_costmap]: Cleaning up
+[planner_server-10] [INFO] [1796707087.675028422] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796707087.675099462] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[behavior_server-11] [INFO] [1796707087.777093067] [behavior_server]: Destroying
+[controller_server-8] [INFO] [1796707087.786934848] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-8] [INFO] [1796707087.792140363] [local_costmap.local_costmap]: Destroying
+[planner_server-10] [INFO] [1796707087.863009196] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [behavior_server-11]: process has finished cleanly [pid 32689]
+[controller_server-8] [INFO] [1796707088.049068677] [controller_server]: Destroying
+[planner_server-10] [INFO] [1796707088.053834345] [global_costmap.global_costmap]: Destroying
+[planner_server-10] [INFO] [1796707088.144993638] [planner_server]: Destroying
+[INFO] [controller_server-8]: process has finished cleanly [pid 32681]
+[INFO] [planner_server-10]: process has finished cleanly [pid 32685]
+[bt_navigator-12] [INFO] [1796707088.286190163] [bt_navigator]: Completed Cleaning up
+[bt_navigator-12] [INFO] [1796707088.286248836] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796707088.293388773] [bt_navigator]: Destroying
+[INFO] [bt_navigator-12]: process has finished cleanly [pid 32697]

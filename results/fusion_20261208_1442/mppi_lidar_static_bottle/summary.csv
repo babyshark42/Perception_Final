@@ -1,0 +1,6 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_lidar,static_bottle,2026-12-08 14:45:14,SUCCEEDED,35.92,17.25,4.805,0.236,0.117,16.101,0.322,0.164,0,0,0.147,
+2,mppi_lidar,static_bottle,2026-12-08 14:45:36,ABORTED,17.07,0.0,0.363,,,,0.262,0.121,0,16,3.711,
+3,mppi_lidar,static_bottle,2026-12-08 14:48:11,SUCCEEDED,35.99,17.35,4.807,0.218,0.157,,0.433,0.168,0,0,0.158,1
+4,mppi_lidar,static_bottle,2026-12-08 14:49:47,SUCCEEDED,35.02,17.0,4.791,0.203,0.085,-2.295,0.156,0.142,0,0,0.148,
+5,mppi_lidar,static_bottle,2026-12-08 14:50:57,SUCCEEDED,34.78,16.85,4.828,0.18,0.092,,0.15,0.131,0,0,0.153,3

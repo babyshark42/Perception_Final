@@ -1,0 +1,6 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_fusion,static_bottle,2026-12-08 14:56:35,SUCCEEDED,39.2,19.2,5.043,0.202,0.103,-2.235,0.286,0.169,0,0,0.069,first round ok
+2,mppi_fusion,static_bottle,2026-12-08 14:58:24,SUCCEEDED,50.88,16.9,4.891,0.201,0.082,-3.423,0.261,0.174,0,1,0.15,round2
+3,mppi_fusion,static_bottle,2026-12-08 15:00:35,SUCCEEDED,90.9,32.05,5.734,0.234,0.131,-34.184,0.299,0.142,5,10,0.101,wall error
+4,mppi_fusion,static_bottle,2026-12-08 15:02:11,SUCCEEDED,49.24,15.65,4.909,0.192,0.095,,0.301,0.172,0,1,0.149,
+5,mppi_fusion,static_bottle,2026-12-08 15:03:46,SUCCEEDED,63.09,16.8,5.105,0.201,0.1,-1.562,0.306,0.165,0,2,0.144,

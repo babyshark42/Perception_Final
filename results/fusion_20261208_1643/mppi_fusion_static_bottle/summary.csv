@@ -1,0 +1,2 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_fusion,static_bottle,2026-12-08 16:47:42,SUCCEEDED,83.33,17.1,5.529,0.264,0.169,,0.237,0.123,0,3,0.147,1 round

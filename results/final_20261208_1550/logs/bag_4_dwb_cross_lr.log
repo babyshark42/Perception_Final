@@ -1,0 +1,21 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796719839.784118878] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796719839.787938985] [rosbag2_storage]: Opened database '/home/art/Perception_Final/bags/final_20261208_1550/4_dwb_cross_lr/4_dwb_cross_lr_0.db3' for READ_WRITE.
+[INFO] [1796719839.789621290] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796719839.789799478] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796719839.796250401] [rosbag2_recorder]: Subscribed to topic '/tf_static_pc'
+[INFO] [1796719839.799039285] [rosbag2_recorder]: Subscribed to topic '/tf_pc'
+[INFO] [1796719839.803097008] [rosbag2_recorder]: Subscribed to topic '/odom_pc'
+[INFO] [1796719839.803283675] [rosbag2_recorder]: Recording...
+[INFO] [1796719840.930676542] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796719840.933147449] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796719841.038912968] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796719841.041635191] [rosbag2_recorder]: Subscribed to topic '/local_plan'
+[INFO] [1796719841.045317594] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796719841.989041193] [rosbag2_recorder]: Subscribed to topic '/scan_fixed'
+[INFO] [1796719842.111246776] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796719842.119156585] [rosbag2_recorder]: Subscribed to topic '/drive_controller/debug'
+[INFO] [1796719843.466343720] [rosbag2_recorder]: Subscribed to topic '/experiment/cue'
+[INFO] [1796719843.466481716] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796720235.381539181] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796720235.385571491] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796720235.385853893] [rosbag2_recorder]: Recording stopped

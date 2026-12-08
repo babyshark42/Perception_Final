@@ -1,0 +1,1500 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-08-12-30-45-300051-art-HP-38163
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=MPPI map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True relay=True fusion=False -> Nav2 output /cmd_vel_auto
+[INFO] [robot_relay-1]: process started with pid [38167]
+[INFO] [scan_fix_node-2]: process started with pid [38169]
+[INFO] [map_server-3]: process started with pid [38171]
+[INFO] [amcl-4]: process started with pid [38173]
+[INFO] [lifecycle_manager-5]: process started with pid [38175]
+[INFO] [ekf_node-6]: process started with pid [38177]
+[INFO] [drive_controller-7]: process started with pid [38179]
+[INFO] [controller_server-8]: process started with pid [38181]
+[INFO] [smoother_server-9]: process started with pid [38183]
+[INFO] [planner_server-10]: process started with pid [38185]
+[INFO] [behavior_server-11]: process started with pid [38192]
+[INFO] [bt_navigator-12]: process started with pid [38199]
+[INFO] [waypoint_follower-13]: process started with pid [38210]
+[INFO] [velocity_smoother-14]: process started with pid [38216]
+[INFO] [lifecycle_manager-15]: process started with pid [38225]
+[INFO] [rviz2-16]: process started with pid [38227]
+[lifecycle_manager-5] [INFO] [1796707845.450906609] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-5] [INFO] [1796707845.453854812] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-3] [INFO] [1796707845.489927024] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1796707845.490123841] [map_server]: Creating
+[planner_server-10] [INFO] [1796707845.510260790] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796707845.517656240] [planner_server]: Creating
+[lifecycle_manager-5] [INFO] [1796707845.524826008] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796707845.524891841] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-3] [INFO] [1796707845.525261509] [map_server]: Configuring
+[map_server-3] [INFO] [1796707845.525339085] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-3] [INFO] [1796707845.525735616] [map_io]: resolution: 0.025
+[map_server-3] [INFO] [1796707845.525758003] [map_io]: origin[0]: -0.2826
+[map_server-3] [INFO] [1796707845.525770772] [map_io]: origin[1]: -3.3581
+[map_server-3] [INFO] [1796707845.525780998] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1796707845.525791081] [map_io]: free_thresh: 0.25
+[map_server-3] [INFO] [1796707845.525801189] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1796707845.525811903] [map_io]: mode: trinary
+[map_server-3] [INFO] [1796707845.525824276] [map_io]: negate: 0
+[map_server-3] [INFO] [1796707845.526296222] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[amcl-4] [INFO] [1796707845.530353977] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796707845.535712684] [amcl]: Creating
+[map_server-3] [INFO] [1796707845.549166580] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[velocity_smoother-14] [INFO] [1796707845.558562930] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796707845.564246598] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796707845.566152744] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1796707845.610957718] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-4] [INFO] [1796707845.612421471] [amcl]: Configuring
+[amcl-4] [INFO] [1796707845.612545788] [amcl]: initTransforms
+[controller_server-8] [INFO] [1796707845.616805325] [controller_server]: 
+[controller_server-8] 	controller_server lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796707845.626210148] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796707845.626381449] [bt_navigator]: Creating
+[lifecycle_manager-15] [INFO] [1796707845.647575362] [lifecycle_manager_navigation]: Creating
+[smoother_server-9] [INFO] [1796707845.652394485] [smoother_server]: 
+[smoother_server-9] 	smoother_server lifecycle node launched. 
+[smoother_server-9] 	Waiting on external lifecycle transitions to activate
+[smoother_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796707845.656345980] [controller_server]: Creating controller server
+[smoother_server-9] [INFO] [1796707845.668113361] [smoother_server]: Creating smoother server
+[lifecycle_manager-15] [INFO] [1796707845.682157194] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-4] [INFO] [1796707845.696466432] [amcl]: initPubSub
+[waypoint_follower-13] [INFO] [1796707845.706060073] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796707845.707119305] [waypoint_follower]: Creating
+[amcl-4] [INFO] [1796707845.709140637] [amcl]: Subscribed to map topic.
+[lifecycle_manager-5] [INFO] [1796707845.739195661] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-3] [INFO] [1796707845.739888366] [map_server]: Activating
+[map_server-3] [INFO] [1796707845.740176963] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1796707845.741628628] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[behavior_server-11] [INFO] [1796707845.767573285] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796707845.777087186] [local_costmap.local_costmap]: 
+[controller_server-8] 	local_costmap lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796707845.778085004] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1796707845.844484710] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796707845.844538891] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-4] [INFO] [1796707845.846854013] [amcl]: Activating
+[amcl-4] [INFO] [1796707845.846921524] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796707845.952477063] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-5] [INFO] [1796707845.952536980] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796707845.952558027] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-15] [INFO] [1796707846.261001031] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-15] [INFO] [1796707846.261076108] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-8] [INFO] [1796707846.265811099] [controller_server]: Configuring controller interface
+[controller_server-8] [INFO] [1796707846.266035730] [controller_server]: getting goal checker plugins..
+[controller_server-8] [INFO] [1796707846.266118173] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-8] [INFO] [1796707846.266159992] [local_costmap.local_costmap]: Configuring
+[controller_server-8] [INFO] [1796707846.315082231] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-8] [INFO] [1796707846.349155016] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-8] [INFO] [1796707846.382414425] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-8] [INFO] [1796707846.382468000] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-8] [INFO] [1796707846.390169255] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-8] [INFO] [1796707846.434104579] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-8] [INFO] [1796707846.435162526] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-8] [INFO] [1796707846.436978504] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-8] [INFO] [1796707846.438696119] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-8] [INFO] [1796707846.444497297] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-8] [INFO] [1796707846.447702528] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-8] [INFO] [1796707846.447764800] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-8] [INFO] [1796707846.449011994] [controller_server]: ObstaclesCritic instantiated with 1 power and 10.000000 / 0.500000 weights. Critic will collision check based on circular cost.
+[controller_server-8] [INFO] [1796707846.449063227] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-8] [INFO] [1796707846.449409022] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796707846.449445539] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-8] [INFO] [1796707846.449758879] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-8] [INFO] [1796707846.449786659] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-8] [INFO] [1796707846.450228007] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-8] [INFO] [1796707846.450252918] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-8] [INFO] [1796707846.450529407] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-8] [INFO] [1796707846.450975169] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing not allowed.
+[controller_server-8] [INFO] [1796707846.451018258] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-8] [INFO] [1796707846.451282339] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796707846.451316296] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-8] [INFO] [1796707846.480768027] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796707846.506146854] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796707846.506188534] [controller_server]: Controller Server has FollowPath  controllers available.
+[robot_relay-1] [INFO] [1796707846.593465455] [robot_relay]: relay /odom->/odom_pc, /tf->/tf_pc, /tf_static->/tf_static_pc
+[lifecycle_manager-15] [INFO] [1796707846.660022347] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[drive_controller-7] [INFO] [1796707846.661551304] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[smoother_server-9] [INFO] [1796707846.662065633] [smoother_server]: Configuring smoother server
+[smoother_server-9] [INFO] [1796707846.686480824] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-9] [INFO] [1796707846.686932263] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-15] [INFO] [1796707846.705156033] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1796707846.705478403] [planner_server]: Configuring
+[planner_server-10] [INFO] [1796707846.705524205] [global_costmap.global_costmap]: Configuring
+[planner_server-10] [INFO] [1796707846.720140664] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-10] [INFO] [1796707846.726442956] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1796707846.730358478] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1796707846.730411024] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796707846.731038039] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-10] [INFO] [1796707846.737778831] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796707846.737826192] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1796707846.740113871] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-10] [INFO] [1796707846.760040239] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[planner_server-10] [INFO] [1796707846.760542360] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-10] [INFO] [1796707846.760592558] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796707846.763388562] [planner_server]: Planner Server has GridBased  planners available.
+[scan_fix_node-2] [INFO] [1796707846.770004163] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[lifecycle_manager-15] [INFO] [1796707846.784216627] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796707846.784474661] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796707846.798838769] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-11] [INFO] [1796707846.800097752] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796707846.810709176] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-11] [INFO] [1796707846.811912791] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796707846.820242642] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-11] [INFO] [1796707846.821458857] [behavior_server]: Configuring drive_on_heading
+[ekf_node-6] [INFO] [1796707846.832236267] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[behavior_server-11] [INFO] [1796707846.833713613] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-11] [INFO] [1796707846.836036007] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796707846.846560474] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-11] [INFO] [1796707846.848327804] [behavior_server]: Configuring wait
+[lifecycle_manager-15] [INFO] [1796707846.857030110] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796707846.857279788] [bt_navigator]: Configuring
+[rviz2-16] [INFO] [1796707846.915270604] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-16] [INFO] [1796707846.915493455] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[lifecycle_manager-15] [INFO] [1796707846.952164233] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796707846.952477003] [waypoint_follower]: Configuring
+[rviz2-16] [INFO] [1796707846.965480143] [rviz2]: Stereo is NOT SUPPORTED
+[waypoint_follower-13] [INFO] [1796707846.971801694] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-15] [INFO] [1796707846.973147031] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796707846.973462117] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-15] [INFO] [1796707846.979347269] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-8] [INFO] [1796707846.979609817] [controller_server]: Activating
+[controller_server-8] [INFO] [1796707846.979703982] [local_costmap.local_costmap]: Activating
+[controller_server-8] [INFO] [1796707846.979734817] [local_costmap.local_costmap]: Checking transform
+[controller_server-8] [INFO] [1796707846.979775584] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [WARN] [1796707847.140938594] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[rviz2-16] [INFO] [1796707847.325097000] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[rviz2-16] [ERROR] [1796707847.342453871] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-16] active samplers with a different type refer to the same texture image unit
+[controller_server-8] [INFO] [1796707847.479840699] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707847.979868359] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707848.479914408] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707848.979841796] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707849.479857132] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707849.979852925] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707850.479830136] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707850.979833048] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707851.479844418] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707851.979853542] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707852.479828359] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707852.979826562] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707853.479830914] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707853.979860136] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707854.479864289] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707854.979869973] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707855.479855376] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707855.979863555] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707856.479844043] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707856.979840388] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707857.479895955] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707857.979864904] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707858.479864453] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707858.979850689] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707859.479865561] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707859.979866465] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707860.479859768] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707860.979897387] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707861.479859395] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707861.979863890] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707862.479845129] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707862.979904185] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707863.479868853] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707863.979872647] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707864.479863759] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707864.979844556] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707865.479863255] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707865.979846981] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707866.479857887] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707866.979869334] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707867.479862547] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707867.979902538] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707868.479848425] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707868.979863686] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707869.479870131] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707869.979885526] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707870.479841158] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707870.979852027] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707871.479886049] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707871.979872887] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707872.479861909] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707872.979878434] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707873.479864225] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707873.979861202] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707874.479903700] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707874.979914927] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707875.479872806] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707875.979861666] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707876.479855472] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707876.979843845] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707877.479864161] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707877.979886631] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707878.479861884] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707878.979865626] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707879.479900318] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707879.979902178] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707880.479857928] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707880.979874058] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707881.479867040] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707881.979857543] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707882.479864480] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707882.979863790] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707883.479846493] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707883.979852992] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707884.479862934] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707884.979846797] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707885.479834059] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707885.979845275] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707886.479948940] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707886.979861288] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707887.479862311] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707887.979816192] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707888.479855049] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707888.979855636] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707889.479873462] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707889.979871115] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707890.479861683] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707890.979859828] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707891.479864361] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707891.979843723] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707892.479940433] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707892.979908261] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707893.479914596] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707893.979862202] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707894.479852669] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707894.979858037] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707895.479872176] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707895.979857981] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707896.479854096] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707896.979840254] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707897.479831898] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707897.980349269] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707898.479871269] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707898.979838925] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707899.480009980] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707899.979853422] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707900.479844199] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707900.980006112] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796707901.420786598] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707899.966 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707901.479885602] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707901.979862981] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707902.479870353] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-16] [INFO] [1796707902.735562282] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707899.966 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707902.979900656] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707903.479915481] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796707903.979920494] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707904.114325847] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707902.777 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707904.480235644] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707904.979833851] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707905.272001088] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707902.375 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707905.479969439] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707905.901993785] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707905.902111653] [amcl]: Setting pose (1796707905.902112): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707905.979907632] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707906.202473121] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707906.202567460] [amcl]: Setting pose (1796707906.202567): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707906.479823443] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707906.502897966] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707906.502999451] [amcl]: Setting pose (1796707906.502999): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707906.627855213] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707905.387 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707906.979826715] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707907.479828127] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707907.926956301] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707905.587 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707907.979828001] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707908.479840459] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707908.979832713] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707909.230331322] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707907.996 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707909.479827457] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707909.979828025] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707910.479831490] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707910.487672056] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707908.197 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707910.979829512] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707911.479825307] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707911.842306926] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707910.603 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707911.979825926] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707912.479790319] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707912.979792908] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707913.079128387] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707910.603 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796707913.318827350] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707913.318909576] [amcl]: Setting pose (1796707913.318910): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707913.479839804] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707913.619370077] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707913.619447124] [amcl]: Setting pose (1796707913.619447): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796707913.919967552] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707913.920042602] [amcl]: Setting pose (1796707913.920043): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707913.979804923] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707914.479860527] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707914.514083773] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707913.211 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707914.979836334] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707915.479832164] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707915.703250495] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707913.211 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707915.979832201] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707916.479837434] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707916.979831958] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707917.022288773] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707915.619 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707917.479828308] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707917.979876903] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707918.481702843] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[rviz2-16] [INFO] [1796707918.807032966] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707916.021 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796707918.979855157] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707919.479832767] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[amcl-4] [INFO] [1796707919.779504079] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707918.429 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707919.979828571] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-8] [INFO] [1796707920.479848316] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-4] [INFO] [1796707920.747519435] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707920.747628771] [amcl]: Setting pose (1796707920.747629): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707920.979827855] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-4] [INFO] [1796707921.049482291] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707921.049593946] [amcl]: Setting pose (1796707921.049593): 0.000 0.000 0.000
+[rviz2-16] [INFO] [1796707921.335701718] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707917.426 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796707921.349878102] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796707921.350026878] [amcl]: Setting pose (1796707921.350026): 0.000 0.000 0.000
+[controller_server-8] [INFO] [1796707921.479826177] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-8] [INFO] [1796707921.979829191] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-4] [INFO] [1796707922.306854549] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707921.039 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707922.480211834] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-8] [INFO] [1796707922.979828362] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[controller_server-8] [INFO] [1796707923.479831678] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Could not find a connection between 'odom' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-4] [INFO] [1796707923.809214635] [amcl]: createLaserObject
+[rviz2-16] [ERROR] [1796707923.844208071] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1796707923.647300 but the latest data is at time 1796707923.499387, when looking up transform from frame [base_scan] to frame [map]
+[controller_server-8] [INFO] [1796707923.979937582] [local_costmap.local_costmap]: start
+[controller_server-8] [WARN] [1796707924.082539575] [controller_server]: Parameter controller_server.verbose not found
+[rviz2-16] [INFO] [1796707924.089045930] [rviz2]: Trying to create a map of size 120 x 120 using 1 swatches
+[controller_server-8] [INFO] [1796707924.089338260] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796707924.089887927] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796707924.089976831] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707924.198839613] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796707924.198894074] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796707924.199277930] [smoother_server]: Activating
+[smoother_server-9] [INFO] [1796707924.199326437] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707924.306858256] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796707924.306922923] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1796707924.307513610] [planner_server]: Activating
+[planner_server-10] [INFO] [1796707924.307564884] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1796707924.307587541] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1796707924.307726812] [global_costmap.global_costmap]: start
+[rviz2-16] [INFO] [1796707924.535378957] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707921.641 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796707924.826574474] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[planner_server-10] [INFO] [1796707924.859101711] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796707924.861016139] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707924.969218824] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796707924.969283862] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796707924.969727188] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1796707924.969767979] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796707924.969790219] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796707924.969805352] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796707924.969819776] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1796707924.969833916] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796707924.969863662] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707925.078412775] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796707925.078456263] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796707925.078834798] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796707925.502423787] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707925.613328326] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-15] [INFO] [1796707925.613402217] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796707925.614584654] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796707925.614679499] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707925.728740342] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-15] [INFO] [1796707925.728901881] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796707925.731624579] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796707925.731783217] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796707925.846755073] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-15] [INFO] [1796707925.846804035] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-15] [INFO] [1796707925.846821743] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-12] [INFO] [1796707929.016981015] [bt_navigator]: Begin navigating from current location (0.00, -0.01) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796707929.038105463] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796707929.038155896] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-8] [INFO] [1796707929.045414820] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796707929.087839354] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796707930.088394501] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707931.138401988] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707932.138412714] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796707932.147923666] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796707932.148656448] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796707932.567875692] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796707933.188395595] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796707933.713455191] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796707932.475 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796707934.188394770] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707935.238398746] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707936.288393825] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707937.288397909] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707938.338399205] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707938.844037110] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707939.338391266] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707940.388443626] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707941.438422317] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707942.438356857] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707943.488397112] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796707944.038451262] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796707944.038542156] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796707944.057545450] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796707944.058649858] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796707944.135389423] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.184440396] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.232318143] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.279974053] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.328696737] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.376844632] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707944.423942953] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707944.508827446] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707945.558800712] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707946.558832176] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707947.608798362] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707948.509194876] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707948.608797791] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707949.658798831] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707950.708803630] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707951.708804616] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707952.758857421] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707953.462016400] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707953.808826996] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707954.809010679] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707955.858818011] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707956.858802903] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707957.908802526] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707958.009972370] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707958.059082731] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707958.908801093] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796707959.108864446] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796707959.108988854] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796707959.127367708] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796707959.128353852] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796707959.267998229] [drive_controller]: mode -> STOP
+[planner_server-10] [WARN] [1796707959.320038025] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.2387 Hz
+[controller_server-8] [INFO] [1796707959.337757101] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796707959.428457286] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796707960.387922904] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707961.437928014] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707962.437933396] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707963.487926306] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707964.537960720] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707965.537948601] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707966.587925269] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707967.587931142] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707967.688931947] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707967.789109079] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796707968.089715983] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707968.637925958] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707969.687926647] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707970.687954703] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707971.737943148] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707972.737926210] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707973.788111441] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796707974.337986573] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796707974.338096724] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796707974.357374126] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796707974.358065793] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796707974.409911313] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707974.808258019] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707975.858265469] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707976.858242138] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707977.908237997] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707978.908238205] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707979.958236231] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707981.008248612] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707982.008241120] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707983.058241769] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707984.058234562] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707985.108246602] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796707985.715272849] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796707986.158469278] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707987.158242688] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707988.208243876] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796707989.208243204] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796707989.408359587] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796707989.408620734] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796707989.428209489] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796707989.428443750] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796707989.527852898] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707989.548700814] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707989.568486880] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707989.647941735] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707989.667726498] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707989.748080440] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707989.768059175] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707989.847885049] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707989.867844663] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707989.948193667] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707989.968005475] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707990.047734523] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707990.068179527] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707990.147894903] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707990.192032022] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707990.248031616] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707990.268420698] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707990.348534309] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796707990.367645900] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796707990.448308273] [drive_controller]: mode -> RATE
+[behavior_server-11] [WARN] [1796707999.428601340] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796707999.428657473] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796707999.428680606] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796707999.447547071] [behavior_server]: Running wait
+[drive_controller-7] [INFO] [1796707999.448575727] [drive_controller]: mode -> STOP
+[bt_navigator-12] [WARN] [1796708001.851170582] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-11] [INFO] [1796708004.447719727] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796708004.487808886] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796708004.492417909] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796708004.567951834] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708005.538016236] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708006.588004462] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708006.996891469] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708006.998716214] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708007.031950457] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708007.060749762] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708007.087196406] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708007.120020228] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708007.128505039] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708007.141982696] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708007.141872016] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708007.181650607] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708007.591969330] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708008.441915707] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708008.642333849] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708009.641941911] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708010.692067421] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708011.691944933] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708012.215569478] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708012.216783191] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708012.391642564] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708012.395240493] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708012.772203248] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708012.794202038] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708012.813205132] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[drive_controller-7] [WARN] [1796708012.847714627] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708012.848595110] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796708012.880364513] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796708012.888077178] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796708013.218188985] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708013.264203004] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708013.844272718] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796708013.864524339] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708012.545 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708014.894277328] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708015.944309731] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796708016.608097040] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708016.609044249] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708016.748552367] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708016.944277228] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796708017.048851680] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708017.348008009] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796708017.485628333] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[amcl-4] [INFO] [1796708017.510529713] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708016.358 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [INFO] [1796708017.648093927] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708017.847539408] [drive_controller]: mode -> RATE
+[bt_navigator-12] [WARN] [1796708017.887227254] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708017.973512147] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708018.044059008] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708018.065734747] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[planner_server-10] [INFO] [1796708018.088025723] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-8] [WARN] [1796708018.100457958] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708018.143077067] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708018.150284713] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708018.150330199] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to global_costmap/clear_entirely_global_costmap.
+[drive_controller-7] [INFO] [1796708018.160359426] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708018.169245771] [drive_controller]: mode -> RATE
+[bt_navigator-12] [ERROR] [1796708018.171222812] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[behavior_server-11] [INFO] [1796708018.173789270] [behavior_server]: Running backup
+[behavior_server-11] [INFO] [1796708018.173980757] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-11] [WARN] [1796708018.174136925] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796708018.174158359] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796708018.174180386] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[bt_navigator-12] [WARN] [1796708018.176086708] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[drive_controller-7] [INFO] [1796708018.188028646] [drive_controller]: mode -> STOP
+[controller_server-8] [WARN] [1796708018.195790729] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708018.195841115] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-8] [INFO] [1796708018.195857126] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[drive_controller-7] [INFO] [1796708018.207937199] [drive_controller]: mode -> RATE
+[bt_navigator-12] [WARN] [1796708018.256039548] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708018.257643634] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796708018.260746324] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796708018.307506765] [drive_controller]: mode -> STOP
+[planner_server-10] [WARN] [1796708018.313155389] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.5264 Hz
+[bt_navigator-12] [WARN] [1796708018.359117718] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708018.401093320] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-12] [WARN] [1796708018.401987565] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[drive_controller-7] [INFO] [1796708018.467726817] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708018.489048258] [drive_controller]: mode -> PASS
+[bt_navigator-12] [WARN] [1796708018.548181844] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[drive_controller-7] [INFO] [1796708018.568137713] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708019.451542251] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796708020.088560576] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708020.089475256] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708020.108425153] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708020.451531114] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708021.501539552] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708022.501546063] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708023.005376544] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708023.066006216] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708023.270208073] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708023.379711393] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708023.466089252] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708023.487438843] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708023.529830440] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708023.907278428] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708024.579780489] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708025.579779694] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708026.629814235] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708027.679788980] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708027.943797429] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708027.959700104] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708028.287298663] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708028.391098280] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708028.490090865] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708028.513252811] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708028.589946877] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708028.598138590] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708028.734930384] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708028.798344453] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708029.149844038] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708029.619414140] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708029.649583805] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708029.776143808] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[planner_server-10] [INFO] [1796708029.776358140] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-12] [WARN] [1796708029.797118355] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to global_costmap/clear_entirely_global_costmap.
+[controller_server-8] [INFO] [1796708029.798207692] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-8] [INFO] [1796708029.798258838] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-11] [INFO] [1796708029.809513768] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796708029.809692742] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796708029.947591265] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.027578053] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.047505578] [drive_controller]: mode -> STOP
+[drive_controller-7] [WARN] [1796708030.128943884] [drive_controller]: EKF feedback 0.40 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708030.130091117] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708030.147749023] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.228249988] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.247601564] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.327997516] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.347595608] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.428129631] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.447675556] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.529531480] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.548031224] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.627945934] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.647542216] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.728045094] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708030.747948977] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708030.827667442] [drive_controller]: mode -> RATE
+[rviz2-16] [INFO] [1796708034.032156155] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796707921.842 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708034.830734707] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708033.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708035.827319983] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708033.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708035.828699649] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708033.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[drive_controller-7] [WARN] [1796708036.687669389] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708036.688221174] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796708036.769435300] [drive_controller]: mode -> RATE
+[rviz2-16] [INFO] [1796708036.773760487] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708034.415 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708036.961669491] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708034.314 for reason 'discarding message because the queue is full'
+[behavior_server-11] [WARN] [1796708039.809889113] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796708039.809940782] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796708039.809958435] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796708039.825394187] [behavior_server]: Running wait
+[drive_controller-7] [INFO] [1796708039.828067046] [drive_controller]: mode -> STOP
+[bt_navigator-12] [WARN] [1796708041.250528202] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708041.268689947] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708041.301692675] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708041.523429821] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708041.601343447] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708041.663247946] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-11] [INFO] [1796708044.825612535] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796708044.879584062] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796708044.883560886] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796708044.948225185] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708045.929846074] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708046.979776055] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708047.979809040] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708048.230558918] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708049.029783048] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [ERROR] [1796708049.069584477] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-12] [INFO] [1796708049.069721438] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [INFO] [1796708049.069919166] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796708049.079780192] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-8] [INFO] [1796708049.079840239] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[drive_controller-7] [INFO] [1796708049.248410852] [drive_controller]: mode -> STOP
+[rviz2-16] [INFO] [1796708054.301548694] [rviz2]: Setting estimate pose: Frame:map, Position(-0.212498, -1.05312, 0), Orientation(0, 0, 0, 1) = Angle: 0
+[amcl-4] [INFO] [1796708054.305554644] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796708054.305676272] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796708054.305617 but the latest data is at time 1796708054.300936, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796708054.305710474] [amcl]: Setting pose (1796708054.305710): -0.212 -1.053 0.000
+[rviz2-16] [INFO] [1796708062.471997430] [rviz2]: Setting estimate pose: Frame:map, Position(-0.0187441, -0.0281246, 0), Orientation(0, 0, 0.00244919, 0.999997) = Angle: 0.00489839
+[amcl-4] [INFO] [1796708062.472210135] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796708062.472297965] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796708062.472251 but the latest data is at time 1796708062.401001, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796708062.472326664] [amcl]: Setting pose (1796708062.472327): -0.019 -0.028 0.005
+[rviz2-16] [INFO] [1796708089.224861799] [rviz_navigation_dialog_action_client]: NavigateToPose will be called using the BT Navigator's default behavior tree.
+[bt_navigator-12] [INFO] [1796708089.225461791] [bt_navigator]: Begin navigating from current location (0.11, -0.06) to (0.99, -0.05)
+[controller_server-8] [INFO] [1796708089.246062391] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796708089.250384833] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796708089.307746822] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708090.296230170] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708091.296225321] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708092.196357245] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.246998688] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708092.346264312] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708092.446885440] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.496595309] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.547258936] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.597921537] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.648270072] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.698276849] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.748159579] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.798921735] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.848950683] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.898611347] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.948564154] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708092.998657167] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708093.396230929] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708094.396229423] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708094.647925169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708094.697470650] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708095.396721651] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708095.446236516] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708096.446228499] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708097.496251872] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708098.496283370] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708099.446521277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708099.496957825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708099.547065287] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708099.547132083] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708099.597075411] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708100.596259227] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708101.596261108] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708102.646231053] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708103.646233436] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708104.246271596] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708104.246381130] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796708104.265790077] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796708104.266353182] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796708104.341272645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708104.368391147] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708104.716510399] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708105.431425570] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708105.718697628] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708105.769414609] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708105.817526573] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708106.166540454] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708106.716649899] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708106.766495028] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708106.916529784] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708107.117039502] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708107.166427784] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708107.316822612] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708107.517079456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708107.766517265] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708108.816488721] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708109.866494365] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708110.866608304] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708111.916519294] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708112.916520721] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708113.966513119] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708114.966495689] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708116.016501633] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708117.016488636] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708118.066498758] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708119.016721463] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708119.116492989] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708119.166585166] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708119.216580836] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [ERROR] [1796708119.366599978] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708119.366717041] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796708119.396100528] [behavior_server]: Running backup
+[behavior_server-11] [WARN] [1796708119.396342379] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796708119.396374186] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796708119.396392937] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796708119.408393007] [drive_controller]: mode -> STOP
+[controller_server-8] [INFO] [1796708119.425825447] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796708119.426135774] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796708119.447520024] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708119.487528641] [drive_controller]: mode -> STOP
+[planner_server-10] [WARN] [1796708119.817231325] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5612 Hz
+[controller_server-8] [INFO] [1796708119.835983387] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796708119.888387323] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708120.886128607] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708121.936126937] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708122.936130126] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708123.986133863] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708124.986131497] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708126.036135081] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708127.086146262] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708128.086138743] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708128.286290097] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708128.336420627] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708128.486414728] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708128.536303044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708129.136127478] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708130.136161259] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708130.786542628] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708131.186131614] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708132.186130140] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708133.236148656] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708134.236315348] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708134.836179901] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708134.836292192] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796708134.855891190] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796708134.856522642] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796708134.951123509] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708134.986905706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708135.022407019] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708135.306662322] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708136.308328939] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708136.308403129] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708136.506879084] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.557286407] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.608314840] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.658391425] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.709131384] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.759046637] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708136.809400670] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [WARN] [1796708137.047745558] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708137.048363316] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796708137.356653946] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796708137.488070278] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708138.356658264] [controller_server]: Passing new path to controller.
+[amcl-4] [INFO] [1796708138.475027830] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708137.559 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708138.695703717] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708136.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708138.695838964] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708136.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708139.406654029] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708140.406654468] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708140.956678355] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708141.456678554] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708142.107893829] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708142.156987741] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708142.506657991] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708143.506659302] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708144.558723942] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708144.558790990] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708144.757102975] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708144.807581116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708144.857209015] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708144.907381969] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708144.956622406] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708145.006779994] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708145.206833204] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708145.406737294] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708145.556843315] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708146.406974873] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708146.606918944] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708146.606986460] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708146.656717145] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708146.806918132] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708147.014787311] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708147.656651384] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708148.557772398] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.608126449] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708148.656660781] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708148.708237490] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.759155058] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.809688391] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.859003055] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.909348470] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708148.960044208] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708149.010909582] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708149.060478615] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708149.556769920] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708149.606590679] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708149.706656459] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708149.956710396] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708149.956842146] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796708149.975944552] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796708149.976046448] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796708150.068407890] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.088466693] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.128377608] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.187961235] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.227953169] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.287882705] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.328616237] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.387993186] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.427900563] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.488130700] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.527758013] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.588034529] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.627753595] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.688164396] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.727698467] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.788891303] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.827862597] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.888059177] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708150.927832794] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708150.987777783] [drive_controller]: mode -> RATE
+[behavior_server-11] [WARN] [1796708159.976180956] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796708159.976230527] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796708159.976249206] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796708159.987502942] [drive_controller]: mode -> STOP
+[behavior_server-11] [INFO] [1796708159.995990698] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796708164.996200482] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796708165.046058808] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796708165.051745550] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796708165.107595443] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796708165.297902767] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708165.350409793] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708165.401881699] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708166.096227619] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708167.146230377] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708168.146229395] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708169.196231314] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708170.196227160] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708171.246231275] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708172.296227762] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708173.296258607] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708174.299175270] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708174.346227347] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708175.346227470] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708176.396248742] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708177.098674909] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.150578308] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.203023321] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.255007548] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.306830371] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.358776015] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.411881986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708177.411965678] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708177.464595082] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.516163219] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.568276034] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.621387570] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.674139508] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.728388137] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.765863764] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708177.803069509] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.299185937] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.352128658] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.403984995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.456547468] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708178.456609289] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708178.510199333] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.562832008] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.614667035] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.666941945] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.720133841] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.773278720] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.824840367] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.877111375] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.929104126] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708178.982483289] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.034894036] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.087588011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.140293591] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.193171957] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.234727140] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708179.264334969] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708179.765940858] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708179.814422177] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708179.814492232] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708179.865965503] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708180.080053750] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708180.086613327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [ERROR] [1796708180.086740013] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708180.086865696] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-12] [WARN] [1796708180.177092678] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708180.179094912] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796708180.181720962] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796708180.247756276] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796708180.248051831] [drive_controller]: mode -> STOP
+[bt_navigator-12] [WARN] [1796708180.267888525] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[drive_controller-7] [INFO] [1796708180.287989396] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708180.481949164] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708181.531903600] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708182.185037858] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708182.531934244] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708183.581908401] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708183.935092277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708183.987478680] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708184.039926458] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708184.092916011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708184.145584830] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708184.198139712] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708184.242097628] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708184.631928415] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708185.635752303] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708185.702771431] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708185.822686359] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708186.231548229] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-12] [WARN] [1796708186.296894587] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708186.329813901] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708186.418765054] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1796708186.672756998] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708187.176907772] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.229956456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.283289626] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.336876849] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.390313559] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.443718428] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.497862290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.551064988] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.605157671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.658249036] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.712118193] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708187.712183875] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708187.765752804] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.819366249] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708187.873046814] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708188.723122711] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708189.723148032] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708190.575789298] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708190.629552239] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708190.681604943] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708190.734222877] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708190.787456265] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708190.787540600] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708190.840744556] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.475787572] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.528180377] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.580173356] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.631933584] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.684279839] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.735925887] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.788023369] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708191.788084738] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708191.840545864] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.894282291] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708191.932683995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708192.677555671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708192.724728411] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708192.823115750] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708193.873143137] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708194.873124638] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708195.223187243] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708195.223333461] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796708195.239168996] [behavior_server]: Running backup
+[behavior_server-11] [WARN] [1796708195.239393392] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-11] [WARN] [1796708195.239429023] [behavior_server]: backup failed
+[behavior_server-11] [WARN] [1796708195.239449594] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796708195.247499849] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708195.267588956] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708195.269188559] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796708195.269611235] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-8] [INFO] [1796708195.329807937] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796708195.367524654] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708195.407912893] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708196.380019496] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708197.034924005] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708197.091300201] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708197.135914410] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708197.429965585] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708197.933568644] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708197.984667253] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708198.429986386] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708198.632298120] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.684478057] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.737477312] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.789939531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.841403201] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.893902372] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.945713918] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708198.998432781] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.035845125] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.484483631] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708199.484548222] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708199.537909021] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.590631164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.644716111] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.697236193] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.750704854] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.803509599] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.857685046] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708199.897215949] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.144968938] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.196125759] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.266601474] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.304937527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.332903973] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.482249170] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708200.482306633] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708200.534231693] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.585455586] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.640505167] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.692010041] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.744344378] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.795922247] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.848783297] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708200.881881907] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708201.483509193] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708201.536856839] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708201.536933996] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708201.590450649] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708201.644316520] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708201.681739901] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708202.030723851] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708202.084581473] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708202.137884957] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708202.191269538] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708202.529962086] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708203.579959844] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708204.629986883] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1796708205.001593175] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708205.016159769] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708205.076096339] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-12] [WARN] [1796708205.091759334] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [WARN] [1796708205.121261298] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708205.165420281] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708205.210440730] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708205.239150441] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708205.629967746] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708206.036437426] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.090051422] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.143497638] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.198599896] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.252267975] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.306929984] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.363670532] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.418711828] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.471733027] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708206.499603447] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708206.679987275] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708207.679980357] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708208.729960051] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708209.082028261] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.134804558] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.186854073] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.238797464] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.291212930] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.343457277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.396557187] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.448252526] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.500237986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708209.548831563] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708209.779988557] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708210.330023144] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708210.330147921] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796708210.342044108] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796708210.342762298] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796708210.449774614] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708210.799843369] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708211.799842645] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708212.849862015] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708213.899864596] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708214.899842233] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708215.101789136] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708215.153677318] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708215.949849177] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708216.704012527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708216.757510373] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708216.810317439] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708216.864091348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708216.952201403] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708216.952271522] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708217.006048847] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708217.059261329] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708217.113092456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708217.165297720] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708217.218405896] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708217.260319161] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708217.999839707] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708219.049846688] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708220.049851168] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708220.953977214] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708221.006858214] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708221.060176614] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708221.112516483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708221.112583981] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708221.167088443] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708221.202424218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708222.099844739] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708222.851563611] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708222.904597578] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708222.957349898] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708223.000460565] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708223.149841719] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708224.199844367] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708225.199840592] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708225.449895355] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708225.450011399] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796708225.462303131] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796708225.462423818] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796708225.587489247] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708225.667927817] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708225.691701223] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708225.768280483] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708225.787512201] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708225.867659281] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708225.887562153] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708225.967947915] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708225.987618368] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708226.067895477] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708226.088004228] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708226.167510954] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708226.187459140] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708226.267511047] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708226.287492210] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708226.367531661] [drive_controller]: mode -> RATE
+[drive_controller-7] [INFO] [1796708226.387501732] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796708226.467965476] [drive_controller]: mode -> RATE
+[behavior_server-11] [WARN] [1796708235.462592684] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[behavior_server-11] [WARN] [1796708235.462650313] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796708235.462670419] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[drive_controller-7] [INFO] [1796708235.468819914] [drive_controller]: mode -> STOP
+[behavior_server-11] [INFO] [1796708235.482246223] [behavior_server]: Running wait
+[behavior_server-11] [INFO] [1796708240.482477986] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796708240.532408401] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796708240.536642330] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796708240.588073722] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796708241.582566661] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708242.335207786] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708242.388133729] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708242.439288992] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708242.632574023] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708242.934331648] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708243.135206171] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708243.632578283] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708244.286562755] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.339547481] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.391329360] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.444731857] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.498002421] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.551271000] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.603938145] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708244.657982243] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708244.658048481] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708244.699412223] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708245.682576444] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708246.732621615] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708247.782598904] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708248.783345570] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708248.783402951] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708248.896530266] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708248.957229004] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.002768108] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.043159011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.189974621] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.257487067] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.303554858] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.342039292] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.637772115] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.688124285] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.767079453] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.827443292] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708249.827547182] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708249.878202960] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.927086766] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708249.966487493] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708250.001403390] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708250.034760961] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708250.189683011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708250.588010431] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708250.832577802] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708251.832572533] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708252.882576345] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796708253.932583229] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708254.063448730] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.119469568] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.159367987] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.198798707] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.234695472] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.288102757] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.341618809] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.394619618] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.449985389] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.503994795] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.557762252] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.611511393] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.655234138] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708254.835190658] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708254.932578520] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796708255.244331665] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708255.289981566] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796708255.337952427] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [ERROR] [1796708255.532646734] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796708255.532753094] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796708255.552925364] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796708255.554049722] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796708255.654583032] [drive_controller]: mode -> STOP
+[controller_server-8] [WARN] [1796708255.681073705] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796708255.689899188] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796708255.843161164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796708255.981164194] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796708256.167691469] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796708256.168320934] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796708257.031150652] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796708257.756786151] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708255.746 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708257.757604194] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708255.746 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708258.031175863] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796708258.167954488] [drive_controller]: EKF feedback 2.30 s old -> PASS (no correction)
+[controller_server-8] [INFO] [1796708259.081177303] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796708259.112339419] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-8] [ERROR] [1796708259.112423989] [tf_help]: Data time: 1796708259s 22516827ns, Transform time: 1796708256s 746220340ns
+[controller_server-8] [INFO] [1796708259.112454026] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796708259.152014605] [bt_navigator]: Goal succeeded
+[drive_controller-7] [INFO] [1796708259.247775947] [drive_controller]: mode -> STOP
+[amcl-4] [INFO] [1796708260.841470925] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708256.749 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708289.249245551] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708288.250 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708289.450211403] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708287.447 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708289.450373373] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708287.447 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708301.889258419] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708300.892 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708302.768266773] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708300.490 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708322.364350994] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708321.358 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708323.229373015] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708320.956 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796708323.364931163] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708321.358 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708323.365043315] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708321.358 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708328.770113526] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708327.778 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708329.671429529] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708327.377 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796708329.770290384] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708327.778 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708329.770476775] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708327.778 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708361.938516663] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708360.688 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708363.098215477] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708360.889 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708363.098742170] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708360.889 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708363.245869486] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708360.688 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708364.024122228] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708361.515 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708364.504577692] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708363.098 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708365.370591170] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708361.586 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708464.012085173] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708463.022 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708469.848776771] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708468.840 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708492.141679885] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708491.114 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708493.141103560] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708491.114 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708493.141340200] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708491.114 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708493.791468631] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708490.913 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708562.150127850] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708561.146 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-4] [INFO] [1796708566.767880170] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708565.761 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708578.923759220] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708576.415 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708580.353721333] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708575.995 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708610.668897392] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708608.115 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708613.236009666] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708610.915 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708615.867896966] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708613.515 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708618.451786752] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708615.815 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708621.183841503] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708618.615 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708623.950458955] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708621.315 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708626.621820366] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708625.321 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708626.733013819] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708623.915 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796708627.622340341] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708625.321 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708627.622340457] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708625.321 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708627.875730898] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708607.099 for reason 'discarding message because the queue is full'
+[rviz2-16] [INFO] [1796708629.443174883] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708626.698 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708629.639310101] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708628.131 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708630.375994346] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708626.726 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796708630.639099152] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708628.131 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [INFO] [1796708630.639118362] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708628.131 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708631.210981703] [rviz2]: Setting estimate pose: Frame:map, Position(0.118756, -0.065625, 0), Orientation(0, 0, -1.83841e-06, 1) = Angle: -3.67682e-06
+[amcl-4] [INFO] [1796708631.211183147] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796708631.211272939] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796708631.211222 but the latest data is at time 1796708608.098562, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796708631.211299993] [amcl]: Setting pose (1796708631.211300): 0.119 -0.066 -0.000
+[rviz2-16] [INFO] [1796708632.009490454] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708629.605 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708633.016848739] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708631.744 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708633.381612897] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708629.736 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796708634.017086630] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708631.744 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708634.018362517] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708631.744 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708634.601080652] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708631.946 for reason 'discarding message because the queue is full'
+[amcl-4] [INFO] [1796708635.655369002] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796708634.553 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708635.899994868] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796708632.546 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796708636.655712193] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708634.553 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796708636.656800593] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796708634.553 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-16] [INFO] [1796708637.168238190] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796708634.546 for reason 'discarding message because the queue is full'
+[velocity_smoother-14] [INFO] [1796708637.991924665] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-14] [INFO] [1796708637.992063770] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-14] [INFO] [1796708637.992142236] [velocity_smoother]: Deactivating
+[velocity_smoother-14] [INFO] [1796708637.992179264] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[rviz2-16] [INFO] [1796708637.991931181] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-15] [INFO] [1796708637.991947535] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-15] [INFO] [1796708637.992055639] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-15] [INFO] [1796708637.992103980] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-8] [INFO] [1796708637.991952725] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-8] [INFO] [1796708637.992030747] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-8] [INFO] [1796708637.992129264] [controller_server]: Deactivating
+[controller_server-8] [INFO] [1796708637.992175761] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796708637.992205679] [local_costmap.local_costmap]: Deactivating
+[lifecycle_manager-5] [INFO] [1796708637.991956550] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796708637.992048983] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-5] [INFO] [1796708637.992103937] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-4] [INFO] [1796708637.991980692] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-4] [INFO] [1796708637.992076708] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-4] [INFO] [1796708637.992142127] [amcl]: Deactivating
+[amcl-4] [INFO] [1796708637.992176571] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796708637.991993875] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-12] [INFO] [1796708637.992074017] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-12] [INFO] [1796708637.992353536] [bt_navigator]: Deactivating
+[bt_navigator-12] [INFO] [1796708637.992400421] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[planner_server-10] [INFO] [1796708637.992088921] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-10] [INFO] [1796708637.992151013] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-10] [INFO] [1796708637.992229071] [planner_server]: Deactivating
+[planner_server-10] [INFO] [1796708637.992285699] [global_costmap.global_costmap]: Deactivating
+[smoother_server-9] [INFO] [1796708637.992127476] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-9] [INFO] [1796708637.992216127] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-9] [INFO] [1796708637.992288885] [smoother_server]: Deactivating
+[smoother_server-9] [INFO] [1796708637.992318674] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1796708637.992406282] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-11] [INFO] [1796708637.992490098] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-11] [INFO] [1796708637.992553748] [behavior_server]: Deactivating
+[behavior_server-11] [INFO] [1796708637.992606315] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796708637.992680574] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-13] [INFO] [1796708637.992814610] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-13] [INFO] [1796708637.992893772] [waypoint_follower]: Deactivating
+[waypoint_follower-13] [INFO] [1796708637.992930602] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[map_server-3] [INFO] [1796708637.999339313] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-3] [INFO] [1796708637.999476883] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-3] [INFO] [1796708637.999571890] [map_server]: Deactivating
+[map_server-3] [INFO] [1796708637.999615342] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796708638.002518847] [velocity_smoother]: Cleaning up
+[amcl-4] [INFO] [1796708638.002526223] [amcl]: Cleaning up
+[smoother_server-9] [INFO] [1796708638.002625357] [smoother_server]: Cleaning up
+[bt_navigator-12] [INFO] [1796708638.004560289] [bt_navigator]: Cleaning up
+[waypoint_follower-13] [INFO] [1796708638.004751028] [waypoint_follower]: Cleaning up
+[map_server-3] [INFO] [1796708638.010905052] [map_server]: Cleaning up
+[map_server-3] [INFO] [1796708638.010970023] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1796708638.013318695] [behavior_server]: Cleaning up
+[velocity_smoother-14] [INFO] [1796708638.025566286] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796708638.028037220] [velocity_smoother]: Destroying
+[controller_server-8] [INFO] [1796708638.045540501] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[smoother_server-9] [INFO] [1796708638.048140345] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796708638.050169623] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796708638.055235533] [waypoint_follower]: Destroying
+[lifecycle_manager-5] [INFO] [1796708638.059198300] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-4] [INFO] [1796708638.060361806] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-3] [INFO] [1796708638.061317734] [map_server]: Destroying
+[smoother_server-9] [INFO] [1796708638.064809344] [smoother_server]: Destroying
+[controller_server-8] [INFO] [1796708638.066516666] [controller_server]: Cleaning up
+[controller_server-8] [INFO] [1796708638.066626306] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796708638.066946784] [local_costmap.local_costmap]: Cleaning up
+[behavior_server-11] [INFO] [1796708638.084146123] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[amcl-4] [INFO] [1796708638.101042040] [amcl]: Destroying
+[INFO] [drive_controller-7]: process has finished cleanly [pid 38179]
+[INFO] [robot_relay-1]: process has finished cleanly [pid 38167]
+[INFO] [scan_fix_node-2]: process has finished cleanly [pid 38169]
+[INFO] [ekf_node-6]: process has finished cleanly [pid 38177]
+[planner_server-10] [INFO] [1796708638.308027966] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796708638.308147783] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796708638.318375159] [planner_server]: Cleaning up
+[planner_server-10] [INFO] [1796708638.336775460] [global_costmap.global_costmap]: Cleaning up
+[lifecycle_manager-15] [INFO] [1796708638.341783920] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [map_server-3]: process has finished cleanly [pid 38171]
+[INFO] [velocity_smoother-14]: process has finished cleanly [pid 38216]
+[INFO] [lifecycle_manager-5]: process has finished cleanly [pid 38175]
+[INFO] [waypoint_follower-13]: process has finished cleanly [pid 38210]
+[INFO] [smoother_server-9]: process has finished cleanly [pid 38183]
+[INFO] [amcl-4]: process has finished cleanly [pid 38173]
+[INFO] [lifecycle_manager-15]: process has finished cleanly [pid 38225]
+[planner_server-10] [INFO] [1796708638.586271161] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796708638.586343802] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[controller_server-8] [INFO] [1796708638.590893790] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796708638.719895297] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1796708638.720651707] [behavior_server]: Destroying
+[controller_server-8] [INFO] [1796708638.733274564] [local_costmap.local_costmap]: Destroying
+[planner_server-10] [INFO] [1796708638.844822049] [global_costmap.global_costmap]: Destroying
+[controller_server-8] [INFO] [1796708638.885001197] [controller_server]: Destroying
+[planner_server-10] [INFO] [1796708639.001544191] [planner_server]: Destroying
+[INFO] [behavior_server-11]: process has finished cleanly [pid 38192]
+[INFO] [controller_server-8]: process has finished cleanly [pid 38181]
+[INFO] [planner_server-10]: process has finished cleanly [pid 38185]
+[bt_navigator-12] [INFO] [1796708639.312160648] [bt_navigator]: Completed Cleaning up
+[bt_navigator-12] [INFO] [1796708639.312239944] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796708639.356959686] [bt_navigator]: Destroying
+[INFO] [bt_navigator-12]: process has finished cleanly [pid 38199]
+[ERROR] [rviz2-16]: process has died [pid 38227, exit code -11, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/art/Perception_Final/ws/install/perception_final/share/perception_final/rviz/navigation.rviz --ros-args -r __node:=rviz2 -r /tf:=/tf_pc -r /tf_static:=/tf_static_pc -r /odom:=/odom_pc -r odom:=/odom_pc'].

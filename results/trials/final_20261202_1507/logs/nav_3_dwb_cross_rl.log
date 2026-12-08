@@ -1,0 +1,716 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-02-15-07-27-384317-art-HP-140907
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=DWB map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True -> Nav2 output /cmd_vel_auto
+[INFO] [scan_fix_node-1]: process started with pid [140914]
+[INFO] [map_server-2]: process started with pid [140918]
+[INFO] [amcl-3]: process started with pid [140925]
+[INFO] [lifecycle_manager-4]: process started with pid [140927]
+[INFO] [ekf_node-5]: process started with pid [140930]
+[INFO] [drive_controller-6]: process started with pid [140932]
+[INFO] [controller_server-7]: process started with pid [140934]
+[INFO] [smoother_server-8]: process started with pid [140936]
+[INFO] [planner_server-9]: process started with pid [140938]
+[INFO] [behavior_server-10]: process started with pid [140943]
+[INFO] [bt_navigator-11]: process started with pid [140951]
+[INFO] [waypoint_follower-12]: process started with pid [140953]
+[INFO] [velocity_smoother-13]: process started with pid [140959]
+[INFO] [lifecycle_manager-14]: process started with pid [140964]
+[INFO] [rviz2-15]: process started with pid [140975]
+[lifecycle_manager-4] [INFO] [1796198847.533260046] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-4] [INFO] [1796198847.538200603] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-3] [INFO] [1796198847.597405439] [amcl]: 
+[amcl-3] 	amcl lifecycle node launched. 
+[amcl-3] 	Waiting on external lifecycle transitions to activate
+[amcl-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796198847.600462676] [amcl]: Creating
+[map_server-2] [INFO] [1796198847.648050274] [map_server]: 
+[map_server-2] 	map_server lifecycle node launched. 
+[map_server-2] 	Waiting on external lifecycle transitions to activate
+[map_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-2] [INFO] [1796198847.648244392] [map_server]: Creating
+[lifecycle_manager-4] [INFO] [1796198847.652550010] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-4] [INFO] [1796198847.652610825] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-2] [INFO] [1796198847.653241635] [map_server]: Configuring
+[map_server-2] [INFO] [1796198847.653322962] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-2] [INFO] [1796198847.654208622] [map_io]: resolution: 0.025
+[map_server-2] [INFO] [1796198847.655469842] [map_io]: origin[0]: -0.2826
+[map_server-2] [INFO] [1796198847.655492020] [map_io]: origin[1]: -3.3581
+[map_server-2] [INFO] [1796198847.655502598] [map_io]: origin[2]: 0
+[map_server-2] [INFO] [1796198847.655513434] [map_io]: free_thresh: 0.25
+[map_server-2] [INFO] [1796198847.655524574] [map_io]: occupied_thresh: 0.65
+[map_server-2] [INFO] [1796198847.655539447] [map_io]: mode: trinary
+[map_server-2] [INFO] [1796198847.655553229] [map_io]: negate: 0
+[map_server-2] [INFO] [1796198847.657286902] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[smoother_server-8] [INFO] [1796198847.686920002] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-13] [INFO] [1796198847.692736169] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-2] [INFO] [1796198847.697914932] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[smoother_server-8] [INFO] [1796198847.701150945] [smoother_server]: Creating smoother server
+[waypoint_follower-12] [INFO] [1796198847.711095809] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796198847.712239374] [waypoint_follower]: Creating
+[controller_server-7] [INFO] [1796198847.717330772] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1796198847.729446737] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-3] [INFO] [1796198847.730195747] [amcl]: Configuring
+[amcl-3] [INFO] [1796198847.730322898] [amcl]: initTransforms
+[lifecycle_manager-14] [INFO] [1796198847.747444532] [lifecycle_manager_navigation]: Creating
+[behavior_server-10] [INFO] [1796198847.751909734] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796198847.757791844] [controller_server]: Creating controller server
+[bt_navigator-11] [INFO] [1796198847.761134477] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796198847.761733904] [bt_navigator]: Creating
+[planner_server-9] [INFO] [1796198847.767694872] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1796198847.768595846] [amcl]: initPubSub
+[lifecycle_manager-14] [INFO] [1796198847.775719597] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-9] [INFO] [1796198847.779854936] [planner_server]: Creating
+[amcl-3] [INFO] [1796198847.798260824] [amcl]: Subscribed to map topic.
+[planner_server-9] [INFO] [1796198847.826772420] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796198847.827916790] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-7] [INFO] [1796198847.833940521] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-4] [INFO] [1796198847.837502704] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-2] [INFO] [1796198847.837765981] [map_server]: Activating
+[controller_server-7] [INFO] [1796198847.837854748] [local_costmap.local_costmap]: Creating Costmap
+[map_server-2] [INFO] [1796198847.838448102] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-3] [INFO] [1796198847.838714684] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[lifecycle_manager-14] [INFO] [1796198847.849218184] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796198847.849283601] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796198847.857393162] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796198847.857800012] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796198847.858375948] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796198847.858488609] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796198847.878599490] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796198847.891627111] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796198847.902625478] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796198847.902676720] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796198847.903529366] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796198847.932631128] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796198847.937301126] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796198847.939474279] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796198847.949114946] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[lifecycle_manager-4] [INFO] [1796198847.951874278] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-4] [INFO] [1796198847.951978847] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-3] [INFO] [1796198847.952440896] [amcl]: Activating
+[amcl-3] [INFO] [1796198847.952510942] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1796198847.955499995] [controller_server]: Setting transform_tolerance to 0.500000
+[controller_server-7] [INFO] [1796198848.002493157] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796198848.007139831] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.008044177] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796198848.010791224] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.011018087] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796198848.011298095] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.011488637] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796198848.015181860] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.015941170] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796198848.017649253] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.017900834] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796198848.018247366] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.018449781] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796198848.020706791] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796198848.020778726] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796198848.057059588] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796198848.057668515] [smoother_server]: Configuring smoother server
+[lifecycle_manager-4] [INFO] [1796198848.070474092] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-4] [INFO] [1796198848.071596759] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-4] [INFO] [1796198848.071624981] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[smoother_server-8] [INFO] [1796198848.135675495] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796198848.153065716] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1796198848.182345318] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796198848.182928853] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796198848.182992930] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796198848.215591613] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796198848.233376945] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796198848.239633979] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796198848.239687691] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796198848.246012484] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796198848.255064344] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796198848.255121291] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796198848.259650952] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796198848.283493980] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[planner_server-9] [INFO] [1796198848.283808725] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796198848.284238343] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796198848.285780542] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1796198848.311356330] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796198848.311856270] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796198848.335525014] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796198848.338083716] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796198848.354954935] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796198848.356309320] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796198848.362801710] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796198848.364927810] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796198848.372264717] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796198848.376203351] [behavior_server]: Configuring assisted_teleop
+[scan_fix_node-1] [INFO] [1796198848.376726045] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[behavior_server-10] [INFO] [1796198848.415006754] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796198848.416518733] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796198848.531861007] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796198848.532971299] [bt_navigator]: Configuring
+[drive_controller-6] [INFO] [1796198848.655789257] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[lifecycle_manager-14] [INFO] [1796198848.694251652] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796198848.694511051] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796198848.712932376] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796198848.715339047] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796198848.715631960] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796198848.721912278] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796198848.722098061] [controller_server]: Activating
+[controller_server-7] [INFO] [1796198848.722133779] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796198848.722147466] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796198848.722246308] [local_costmap.local_costmap]: start
+[rviz2-15] [INFO] [1796198848.742051190] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-15] [INFO] [1796198848.742220251] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[ekf_node-5] [INFO] [1796198848.752608021] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[rviz2-15] [INFO] [1796198848.775037067] [rviz2]: Stereo is NOT SUPPORTED
+[controller_server-7] [INFO] [1796198848.824177030] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[amcl-3] [WARN] [1796198848.908921526] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[lifecycle_manager-14] [INFO] [1796198848.930229679] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796198848.930282988] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796198848.930653036] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796198848.930703876] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198849.037334636] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796198849.037392967] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796198849.037835823] [planner_server]: Activating
+[planner_server-9] [INFO] [1796198849.037895046] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796198849.037915754] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796198849.037951770] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198849.088686285] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[rviz2-15] [ERROR] [1796198849.106129792] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-15] active samplers with a different type refer to the same texture image unit
+[planner_server-9] [INFO] [1796198849.538007040] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198850.032128999] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198848.983 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198850.038038710] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198850.538039521] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198851.038009590] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198851.538003446] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198851.727351213] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198849.123 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198852.038002427] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198852.538001920] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198852.623240398] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198851.633 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198853.038032186] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198853.538010766] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198854.038002912] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198854.447479038] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198851.922 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198854.538005592] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198855.038005123] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198855.151080924] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198854.133 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198855.538038826] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198856.038004371] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198856.538031229] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198857.038013972] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198857.040057967] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198854.423 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198857.538035967] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198857.743658164] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198856.733 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198858.038093626] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198858.538009267] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198859.038005524] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198859.538034052] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198859.823235843] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198857.023 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198860.038031788] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198860.335243926] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198859.333 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198860.538031348] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198861.038002225] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198861.538000205] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198862.038034677] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198862.352113180] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198859.822 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198862.537998996] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198862.927621613] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198861.883 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198863.038006800] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198863.538022789] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198864.038022375] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198864.538020978] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198864.943202479] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198862.323 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198865.038000486] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198865.537990581] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198865.551282854] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198864.383 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198866.038006216] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198866.538004056] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198867.038012711] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198867.538005833] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198867.727503822] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198864.923 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198868.038036366] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198868.143358605] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198866.633 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198868.538023204] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198869.037999190] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198869.538006006] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198870.038025332] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198870.538001081] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198870.543852721] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198868.023 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198870.736499349] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198868.536 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198871.038001198] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198871.538036495] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198872.038040094] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198872.537978791] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198873.038001766] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198873.136249552] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198870.723 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198873.328186188] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198870.435 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198873.538007355] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198874.038000775] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198874.538002827] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198875.038008095] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198875.538039057] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198875.823270953] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198873.322 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198875.952160492] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198873.133 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198876.038175565] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198876.538007909] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198877.038007039] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198877.538002373] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198878.038006731] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198878.448271208] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198875.822 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198878.538003333] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198878.543723904] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198876.933 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198879.038001826] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198879.538007764] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198880.038001596] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198880.538000280] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198881.038002519] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198881.039979050] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198878.423 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198881.135799773] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198879.233 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198881.538074227] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198882.038013048] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198882.538027985] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198883.038072612] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198883.538027717] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198883.728283802] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198880.690 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198883.728606347] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198881.323 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198884.038000025] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198884.538006890] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198885.038004030] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198885.538035535] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198886.038012489] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198886.351499740] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198884.883 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198886.447625091] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198884.022 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198886.538010880] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198887.038028123] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198887.538000946] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198888.037999506] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198888.538019873] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198888.944096352] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198886.933 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198889.038012479] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198889.233184988] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198886.922 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198889.538032635] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198890.038001666] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198890.537990770] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198891.038020357] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198891.536192837] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198888.383 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198891.538005623] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198891.824740587] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198889.223 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198892.038060913] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198892.538040227] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198893.038020565] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198893.538013299] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198894.038020744] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198894.129551634] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198890.533 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198894.448474745] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198891.823 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198894.538042275] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198895.038051699] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198895.538046548] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198896.038197093] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198896.538034956] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198896.753698841] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198892.583 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198897.038001407] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198897.232414078] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198894.623 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198897.538009986] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198898.038003168] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198898.538003231] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198899.038019089] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198899.344210554] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198895.770 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198899.538080628] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198899.824753724] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198897.523 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198900.038010573] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198900.538041324] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198901.038003345] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198901.538008864] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198901.936391442] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198899.239 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198902.038022367] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198902.352131402] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198899.823 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198902.538001635] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198903.038035062] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198903.538008649] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198904.038000833] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198904.528100148] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198902.983 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198904.538009107] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198905.038005039] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198905.136191497] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198902.323 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198905.538034925] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198906.038022955] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198906.538056571] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198907.038027808] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198907.151881028] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198903.283 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198907.538012882] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198907.792526199] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198905.122 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198908.038000216] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198908.538020742] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198909.038059369] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198909.538055876] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198909.714430945] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198904.984 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198910.039017020] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198910.449141569] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198907.764 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198910.538044689] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198911.038031329] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198911.538036326] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198912.038032240] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198912.241647876] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198904.984 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198912.538032300] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198913.038083367] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198913.136675702] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198910.423 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198913.538015497] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198914.038112481] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198914.538039933] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198914.832254945] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198909.514 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198915.038045822] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198915.538040002] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198915.730217422] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198913.122 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198916.038007253] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198916.538015048] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198917.038034645] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198917.424759001] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198909.514 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198917.538022094] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198918.038005324] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198918.448831946] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198915.723 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198918.538010434] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796198918.730065857] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198918.401 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198919.038208001] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198919.429692153] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198918.401 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198919.538007939] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198919.952822957] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198910.784 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198920.038003300] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198920.537993635] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198920.760109157] [rviz2]: Setting estimate pose: Frame:map, Position(0.0065492, 0.00327469, 0), Orientation(0, 0, -1.84779e-06, 1) = Angle: -3.69558e-06
+[amcl-3] [INFO] [1796198920.760450578] [amcl]: initialPoseReceived
+[amcl-3] [INFO] [1796198920.760563762] [amcl]: Setting pose (1796198920.760564): 0.007 0.003 -0.000
+[planner_server-9] [INFO] [1796198921.038020594] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198921.041500507] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198918.423 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198921.397467383] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198921.009 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198921.488860718] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198918.401 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198921.538012650] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198922.038049908] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198922.096759907] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198921.009 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198922.538007451] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198922.544341390] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198915.534 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198923.038629613] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198923.538028558] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198923.729129750] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198921.323 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198923.960624903] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198923.618 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198924.038077271] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198924.051031279] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198921.009 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198924.538008312] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198924.660515277] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198923.618 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198925.038018973] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198925.138453796] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198918.790 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198925.538054822] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198926.038051302] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198926.449663429] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198923.723 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198926.491016584] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198926.227 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198926.538027920] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198926.640249402] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198924.019 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198927.038051305] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198927.190991659] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198926.227 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198927.538000361] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198927.728900258] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198924.111 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198928.038013282] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198928.538017774] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198929.038018175] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198929.040922890] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198926.423 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198929.232630130] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198926.829 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198929.307321611] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198929.036 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198929.538026590] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198930.007344132] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198929.036 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198930.038087975] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198930.324667427] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198927.534 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198930.537998686] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198931.038015380] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198931.538022841] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198931.632318960] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198929.023 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198931.856411033] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198927.832 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198932.038038429] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796198932.132206455] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198931.845 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198932.538019305] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198932.832083664] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198931.845 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198932.849072347] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198929.284 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198933.038050635] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198933.538007430] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198934.038035667] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198934.353168108] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198931.622 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198934.449239703] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198932.447 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198934.538020534] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796198934.734884307] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198934.454 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198935.038003652] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198935.434303353] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198934.454 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198935.440622522] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198929.534 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198935.538026474] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198936.038037183] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198936.538001312] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198937.038036826] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198937.041521964] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198934.323 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198937.265301898] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198934.253 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198937.538018914] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796198937.556684283] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198937.063 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198938.034199375] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198934.895 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198938.038025235] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-3] [INFO] [1796198938.256659690] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198937.063 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198938.538026051] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198939.038000439] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796198939.538030686] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-15] [INFO] [1796198939.634367307] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198937.023 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796198939.756673385] [amcl]: createLaserObject
+[rviz2-15] [INFO] [1796198939.888188726] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198937.866 for reason 'discarding message because the queue is full'
+[planner_server-9] [INFO] [1796198940.038022438] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 1796198939.034307, but only time 1796198939.868626 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[controller_server-7] [INFO] [1796198940.184184961] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198939.872 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198940.538043628] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 1796198939.186777, but only time 1796198939.868626 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[rviz2-15] [INFO] [1796198940.623315777] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198937.900 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796198940.884206156] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198939.872 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198941.038056134] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 1796198939.555393, but only time 1796198939.868626 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796198941.538097141] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796198941.852424690] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198941.478 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198942.068746582] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[planner_server-9] [INFO] [1796198942.090215165] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796198942.094899175] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198942.214368888] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796198942.214459640] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796198942.215051308] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796198942.215123144] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796198942.215168208] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796198942.215192394] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796198942.215214373] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796198942.215234954] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796198942.215261663] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198942.330714627] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796198942.330842777] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796198942.331435498] [bt_navigator]: Activating
+[rviz2-15] [INFO] [1796198942.352862316] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198939.623 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198942.416082007] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198938.869 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198942.694807113] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198942.280 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [INFO] [1796198942.782182011] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198942.902715771] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796198942.902859807] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796198942.903653777] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796198942.903795850] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198943.025577513] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796198943.025715316] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796198943.026946267] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796198943.027153571] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796198943.143883922] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796198943.144001269] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796198943.144063658] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-15] [INFO] [1796198943.156521449] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198939.943 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796198943.394906421] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198942.280 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198944.573337551] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198944.287 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198945.028516443] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198942.523 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198945.155780795] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198941.076 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198945.441356767] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198945.090 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198945.732507145] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198940.901 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796198946.141307530] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198945.090 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198947.428178982] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198947.097 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198947.652485774] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198945.023 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198947.685044099] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198944.287 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198947.965471552] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198947.699 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198948.323997365] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198942.056 for reason 'discarding message because the queue is full'
+[amcl-3] [INFO] [1796198948.664916515] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198947.699 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198949.956942452] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198949.705 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198950.340267297] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198947.823 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198950.851589847] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198948.085 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198951.395543289] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198948.301 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198951.684354142] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198951.311 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796198952.384285869] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198951.311 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198952.718150850] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198952.315 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198953.092224703] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198949.623 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198953.558165413] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198948.687 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198954.023783470] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198949.705 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198954.297198773] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198952.916 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [INFO] [1796198954.999454425] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198952.916 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198955.807545968] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198951.622 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198956.091774818] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198949.059 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198956.339929177] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198941.086432, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198956.840039198] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198941.729439, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198957.340374954] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198942.621459, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198957.846917060] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198942.621459, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198958.341807320] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198943.244054, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198958.496943365] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198955.947 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198958.657314791] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198951.512 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198958.657479800] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198952.485 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198958.847908298] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198943.862634, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[controller_server-7] [INFO] [1796198958.951774622] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198958.535 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198958.951837196] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198958.535 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796198959.340605723] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198943.958880, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796198959.651954255] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198958.535 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [WARN] [1796198959.759612696] [rcl_lifecycle]: No transition matching 1 found for current state active
+[controller_server-7] [WARN] [1796198959.759646318] [rcl_lifecycle]: No transition matching 1 found for current state active
+[controller_server-7] [ERROR] [1796198959.759662443] [controller_server]: Unable to start transition 1 from current state active: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[planner_server-9] [ERROR] [1796198959.842447609] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198943.958880, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198960.338410691] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198943.958880, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198960.842688106] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198944.334218, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198961.060552176] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198958.479 for reason 'discarding message because the queue is full'
+[rviz2-15] [INFO] [1796198961.251545423] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198953.984 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198961.341051449] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198944.390326, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198961.845848805] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198962.347610025] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198962.452098446] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198953.117 for reason 'discarding message because the queue is full'
+[controller_server-7] [INFO] [1796198962.740110272] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198961.947 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [INFO] [1796198962.742428575] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198961.947 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796198962.843614673] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198963.341471508] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796198963.440400032] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198961.947 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198963.668524089] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198961.046 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198963.846174932] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198963.957030106] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198955.834 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198964.346213373] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198964.849010294] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198945.395722, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198965.127775671] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198958.535 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198965.348285021] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [INFO] [1796198965.410618863] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198964.958 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-7] [INFO] [1796198965.411335919] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198964.958 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-9] [ERROR] [1796198965.843821160] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[amcl-3] [INFO] [1796198966.109629477] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796198964.958 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1796198966.235696133] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198964.188 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198966.343506814] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198966.548077555] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796198957.485 for reason 'discarding message because the queue is full'
+[planner_server-9] [ERROR] [1796198966.840369146] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198967.343608864] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[planner_server-9] [ERROR] [1796198967.846081768] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[rviz2-15] [INFO] [1796198967.988365345] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796198960.743 for reason 'discarding message because the queue is full'
+[behavior_server-10] [INFO] [1796198968.104726552] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796198968.104857606] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1796198968.104926323] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1796198968.104971402] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796198968.104726618] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1796198968.105580316] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1796198968.105649915] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1796198968.105686086] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796198968.104724325] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796198968.104865019] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1796198968.104935240] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1796198968.104973255] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796198968.104725234] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1796198968.104882106] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1796198968.104953858] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1796198968.104986449] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[map_server-2] [INFO] [1796198968.104783528] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-2] [INFO] [1796198968.104901092] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-2] [INFO] [1796198968.104965380] [map_server]: Deactivating
+[map_server-2] [INFO] [1796198968.105000921] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1796198968.104783736] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796198968.104886036] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796198968.104953962] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796198968.104986885] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[rviz2-15] [INFO] [1796198968.104798239] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796198968.105162075] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796198968.105261768] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1796198968.105310516] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-3] [INFO] [1796198968.105174510] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-3] [INFO] [1796198968.105256760] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-3] [INFO] [1796198968.105318572] [amcl]: Deactivating
+[amcl-3] [INFO] [1796198968.105353288] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-4] [INFO] [1796198968.105176833] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-4] [INFO] [1796198968.105261765] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-4] [INFO] [1796198968.105310555] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-7] [INFO] [1796198968.105849371] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796198968.105967218] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796198968.106030166] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796198968.106084578] [local_costmap.local_costmap]: Deactivating
+[planner_server-9] [INFO] [1796198968.106738636] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796198968.106852169] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796198968.106918376] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796198968.106969315] [global_costmap.global_costmap]: Deactivating
+[map_server-2] [INFO] [1796198968.115313679] [map_server]: Cleaning up
+[map_server-2] [INFO] [1796198968.115382986] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796198968.116278879] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1796198968.116345013] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[amcl-3] [INFO] [1796198968.120024609] [amcl]: Cleaning up
+[waypoint_follower-12] [INFO] [1796198968.125292243] [waypoint_follower]: Cleaning up
+[smoother_server-8] [INFO] [1796198968.126720371] [smoother_server]: Cleaning up
+[controller_server-7] [INFO] [1796198968.132222223] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796198968.153329513] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1796198968.153524511] [local_costmap.local_costmap]: Cleaning up
+[velocity_smoother-13] [INFO] [1796198968.159046235] [velocity_smoother]: Destroying
+[map_server-2] [INFO] [1796198968.175978986] [map_server]: Destroying
+[amcl-3] [INFO] [1796198968.226419152] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796198968.230631873] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796198968.251549540] [waypoint_follower]: Destroying
+[lifecycle_manager-4] [INFO] [1796198968.252522122] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[smoother_server-8] [INFO] [1796198968.272565768] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796198968.275788652] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796198967.769 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-8] [INFO] [1796198968.319044681] [smoother_server]: Destroying
+[behavior_server-10] [INFO] [1796198968.326102078] [behavior_server]: Cleaning up
+[bt_navigator-11] [INFO] [1796198968.326613693] [bt_navigator]: Cleaning up
+[amcl-3] [INFO] [1796198968.327863208] [amcl]: Destroying
+[planner_server-9] [ERROR] [1796198968.344965820] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1796198939.868626 but the earliest data is at time 1796198947.483938, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] 
+[INFO] [scan_fix_node-1]: process has finished cleanly [pid 140914]
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 140959]
+[INFO] [lifecycle_manager-4]: process has finished cleanly [pid 140927]
+[INFO] [map_server-2]: process has finished cleanly [pid 140918]
+[planner_server-9] [INFO] [1796198968.538393731] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796198968.538441278] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [ekf_node-5]: process has finished cleanly [pid 140930]
+[INFO] [drive_controller-6]: process has finished cleanly [pid 140932]
+[planner_server-9] [INFO] [1796198968.638794098] [planner_server]: Cleaning up
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 140953]
+[INFO] [smoother_server-8]: process has finished cleanly [pid 140936]
+[INFO] [amcl-3]: process has finished cleanly [pid 140925]
+[lifecycle_manager-14] [INFO] [1796198970.099868249] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 140964]
+[behavior_server-10] [INFO] [1796198970.725770094] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796198971.161569637] [global_costmap.global_costmap]: Cleaning up
+[planner_server-9] [INFO] [1796198971.344428459] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796198971.345250354] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[controller_server-7] [INFO] [1796198971.541694114] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796198971.555872345] [local_costmap.local_costmap]: Destroying
+[behavior_server-10] [INFO] [1796198971.837261271] [behavior_server]: Destroying
+[planner_server-9] [INFO] [1796198971.863401636] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796198972.006676235] [global_costmap.global_costmap]: Destroying
+[controller_server-7] [INFO] [1796198972.081473244] [controller_server]: Destroying
+[INFO] [behavior_server-10]: process has finished cleanly [pid 140943]
+[planner_server-9] [INFO] [1796198972.293348681] [planner_server]: Destroying
+[INFO] [controller_server-7]: process has finished cleanly [pid 140934]
+[INFO] [planner_server-9]: process has finished cleanly [pid 140938]
+[bt_navigator-11] [INFO] [1796198973.371808660] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1796198973.371981134] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796198973.406185615] [bt_navigator]: Destroying
+[ERROR] [rviz2-15]: process has died [pid 140975, exit code -11, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/art/Perception_Final/ws/install/perception_final/share/perception_final/rviz/navigation.rviz --ros-args -r __node:=rviz2'].
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 140951]

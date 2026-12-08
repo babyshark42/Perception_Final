@@ -253,26 +253,53 @@ python3 ~/Perception_Final/tools/report_stats.py                                
 
 ---
 
-## โครงสร้าง
+## แผนที่ไฟล์: อะไรอยู่ไหน
 
+### ส่งงาน (อ่านตรงนี้ก่อน)
+| ต้องการ | ไฟล์ |
+|---|---|
+| รายงานฉบับเต็ม | [`report/fusion_report.pdf`](report/fusion_report.pdf) (มี `.docx`, `.html`) |
+| อธิบายโค้ด | [`report/code_explained.pdf`](report/code_explained.pdf), ต้นฉบับ [`docs/CODE_EXPLAINED.md`](docs/CODE_EXPLAINED.md) |
+| แผนภาพ system architecture | [`docs/architecture/`](docs/architecture/) (`.png`, `.svg`, `.dot`) |
+| ปัญหาที่พบ ข้อ 1–33 | [`docs/PROBLEMS.md`](docs/PROBLEMS.md) |
+| กราฟทั้งหมดในรายงาน | [`report/figures/`](report/figures/) |
+| ตารางสถิติ (Mann-Whitney) | [`report/fusion_stats.csv`](report/fusion_stats.csv), [`report/fusion_stats.html`](report/fusion_stats.html) |
+
+### ข้อมูลการทดลอง
+| ต้องการ | ไฟล์ |
+|---|---|
+| **ดัชนีข้อมูลทุก session** (โฟลเดอร์ไหนคือกรณีไหน ใช้ที่หัวข้อไหน) | [`results/README.md`](results/README.md) |
+| ผลรายรอบของงาน fusion | `results/fusion_20261208_{1442,1603,1612,1643}/<กรณี>/summary.csv` |
+| กราฟรายรอบ | `results/<session>/<กรณี>/per_run/` |
+| log ของทุก node | `results/<session>/logs/` |
+| session ที่หยุดกลางทาง (ไม่ใช้ในรายงาน) | `results/trials/` |
+| rosbag | `bags/<session>/` — อยู่ในเครื่องที่ทดลองเท่านั้น (666 MB, ไม่ขึ้น git) |
+| รูปหน้าจอ + วิดีโอระหว่างทดลอง | [`รูป+วิดีโอการทดลอง/`](รูป+วิดีโอการทดลอง/) |
+| แผนที่สนาม | `maps/l_field.{pgm,yaml}`, รูปสนามจริง `maps_pics/` |
+
+### โค้ด
 ```
-ws/src/perception_final/
-  perception_final/vision/        image_rotate_node, yolo_tracker_node (YOLOv8n + ByteTrack)
-  perception_final/perception/    fusion_geometry (คณิตศาสตร์), fusion_node, fusion_view_node
-  perception_final/localization/  scan_fix_node (มุม LiDAR 1.8°), robot_relay_node, ekf_node
-  perception_final/control/       drive_controller_node (PID)
-  perception_final/experiment/    experiment_runner_node, where_am_i
-  config/                         fusion.yaml, localization.yaml, nav2/*.yaml (fusion_layer, mppi_narrow, fine_costmap)
-  launch/                         navigation, fusion, check_fusion, mapping
-tools/                            run_fusion.sh, check_fusion.sh, check_robot.py, analyze_fusion.py, report_stats.py
-report/                           รายงาน (PDF/DOCX/HTML) + figures
-docs/                             CODE_EXPLAINED.md, PROBLEMS.md, ASSIGNMENT10.md
-maps/                             แผนที่สนาม L-field
+ws/src/perception_final/                ROS 2 package (colcon build ด้วย ./build.sh)
+  perception_final/vision/              image_rotate_node, yolo_tracker_node (YOLOv8n + ByteTrack)
+  perception_final/perception/          fusion_geometry (คณิตศาสตร์), fusion_node, fusion_view_node
+  perception_final/localization/        scan_fix_node (มุม LiDAR 1.8°), robot_relay_node, ekf_node
+  perception_final/control/             drive_controller_node (PID)
+  perception_final/experiment/          experiment_runner_node, where_am_i
+  config/fusion.yaml                    ค่ากล้อง + fusion + YOLO (แก้ได้ไม่ต้อง build)
+  config/nav2/                          nav2_common, controller_mppi/dwb, mppi_narrow, fine_costmap, fusion_layer
+  launch/                               navigation, fusion, check_fusion, mapping
+tools/                                  สคริปต์รันทดลอง (run_fusion.sh, check_fusion.sh, check_robot.py)
+                                        และวิเคราะห์ (analyze_fusion.py, report_stats.py, per_run.py)
+env.sh, config_dds/                     ตั้งค่า ROS/FastDDS ฝั่งคอม (ตั้ง ROBOT_IP ก่อน)
+COMMANDS.md                             คำสั่งทั้งหมดแบบละเอียด
 ```
+
+### งานก่อนหน้า (Assignment 10: DWB vs MPPI)
+[`docs/ASSIGNMENT10.md`](docs/ASSIGNMENT10.md), โจทย์ `assignment/`, รายงาน `report/FRA503(AMR)_ Assignment 10_68401.pdf`
 
 ## สถานะและข้อจำกัด
 - ข้อมูลในรายงาน (8 ธ.ค.) เก็บด้วยกล้องตำแหน่งเดิม ค่าใน `config/fusion.yaml` ตอนนี้เป็นของ**กล้องตำแหน่งใหม่**:
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.6-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.6-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v1.7-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.7-submit)
