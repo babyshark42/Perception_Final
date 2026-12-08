@@ -36,8 +36,12 @@ CASES = [  # (label, lidar summary dir, fusion summary dir, lidar bag, fusion ba
     ('คนเดิน ซ้าย→ขวา', 'fusion_20261208_1603/mppi_lidar_cross_lr', 'fusion_20261208_1612/mppi_fusion_cross_lr',
      'fusion_20261208_1603/5_lidar_cross_lr', 'fusion_20261208_1612/6_fusion_cross_lr'),
 ]
-METRICS = [('t_total', 'เวลาวิ่ง (s)'), ('min_front', 'ระยะใกล้สุดด้านหน้า min_front (m)'),
-           ('recoveries', 'จำนวน recovery ต่อรอบ')]
+METRICS = [('t_total', 'Run time (s)'), ('min_front', 'Closest front distance min_front (m)'),
+           ('recoveries', 'Recoveries per run')]
+# English case names for figures (the Thai names stay in the HTML/CSV tables)
+PLOT_NAME = {'ขวดใส': 'Clear bottle', 'คนเดิน ขวา→ซ้าย': 'Person crossing R to L',
+             'คนเดิน ซ้าย→ขวา': 'Person crossing L to R'}
+PLOT_TICK = {'ขวดใส': 'Clear\nbottle', 'คนเดิน ขวา→ซ้าย': 'Person\nR to L', 'คนเดิน ซ้าย→ขวา': 'Person\nL to R'}
 
 
 def setup_font():
@@ -102,14 +106,14 @@ def fig_metrics():
                 med = np.median(v)
                 ax.plot([x.mean() - 0.13, x.mean() + 0.13], [med, med], color=INK, lw=2, zorder=4)
         ax.set_xticks(range(len(CASES)))
-        ax.set_xticklabels([c[0].replace('→', 'ไป') for c in CASES])
+        ax.set_xticklabels([PLOT_TICK[c[0]] for c in CASES])
         ax.set_title(lab, color=INK, fontsize=19)
         ax.yaxis.grid(True, color=GRID, lw=1)
         ax.set_axisbelow(True)
-    h = [plt.Line2D([], [], marker='o', ls='', color=LIDAR, ms=8, label='LiDAR อย่างเดียว'),
+    h = [plt.Line2D([], [], marker='o', ls='', color=LIDAR, ms=8, label='LiDAR only'),
          plt.Line2D([], [], marker='o', ls='', color=FUSION, ms=8, label='Camera-LiDAR fusion'),
-         plt.Line2D([], [], color=INK, lw=2, label='ค่า median'),
-         plt.Line2D([], [], marker='o', ls='', mfc='white', mec=INK2, ms=8, label='รอบที่ไม่สำเร็จ')]
+         plt.Line2D([], [], color=INK, lw=2, label='Median'),
+         plt.Line2D([], [], marker='o', ls='', mfc='white', mec=INK2, ms=8, label='Failed run')]
     fig.legend(handles=h, loc='upper center', ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(os.path.join(OUT, 'fusion_metrics.png'))
@@ -128,19 +132,19 @@ def run_windows(sumdir):
 def fig_progress():
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.4), sharey=True)
     for ax, (name, dl, df, bl, bf) in zip(axes, CASES[:2]):
-        for d, b, col, lab in ((dl, bl, LIDAR, 'LiDAR อย่างเดียว'), (df, bf, FUSION, 'Camera-LiDAR fusion')):
+        for d, b, col, lab in ((dl, bl, LIDAR, 'LiDAR only'), (df, bf, FUSION, 'Camera-LiDAR fusion')):
             m2o, o2b, _, _ = A.read(os.path.join(ROOT, 'bags', b))
             for n, (t0, t1) in enumerate(run_windows(d)):
                 ts = np.arange(t0, min(t1, t0 + 60), 0.25)
                 P = np.array([A.pose_at(m2o, o2b, t)[:2] for t in ts])
                 dist = np.hypot(P[:, 0] - P[0, 0], P[:, 1] - P[0, 1])
                 ax.plot(ts - t0, dist, color=col, lw=2, alpha=0.85, label=lab if n == 0 else None)
-        ax.set_title(name.replace('→', 'ไป'), color=INK, fontsize=19)
-        ax.set_xlabel('เวลาตั้งแต่ส่ง goal (s)')
+        ax.set_title(PLOT_NAME[name], color=INK, fontsize=19)
+        ax.set_xlabel('Time since goal sent (s)')
         ax.grid(True, color=GRID, lw=1)
         ax.set_axisbelow(True)
         ax.set_xlim(0, 60)
-    axes[0].set_ylabel('ระยะห่างจากจุดเริ่ม (m)')
+    axes[0].set_ylabel('Distance from start (m)')
     axes[0].legend(frameon=False, loc='lower right')
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, 'fusion_progress.png'))
@@ -150,40 +154,40 @@ def fig_progress():
 def fig_paths():
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), sharey=True)
     name, dl, df, bl, bf = CASES[0]
-    for ax, (d, b, col, lab) in zip(axes, ((dl, bl, LIDAR, 'LiDAR อย่างเดียว'), (df, bf, FUSION, 'Camera-LiDAR fusion'))):
+    for ax, (d, b, col, lab) in zip(axes, ((dl, bl, LIDAR, 'LiDAR only'), (df, bf, FUSION, 'Camera-LiDAR fusion'))):
         m2o, o2b, _, _ = A.read(os.path.join(ROOT, 'bags', b))
         for t0, t1 in run_windows(d):
             ts = np.arange(t0, t1, 0.2)
             P = np.array([A.pose_at(m2o, o2b, t)[:2] for t in ts])
             ax.plot(P[:, 0], P[:, 1], color=col, lw=1.8, alpha=0.8)
         ax.add_patch(plt.Circle((1.20, -0.12), 0.04, color=INK))
-        ax.annotate('ขวดใส (ประมาณ)', (1.20, -0.12), (1.25, -0.75), color=INK, fontsize=15,
+        ax.annotate('Clear bottle (approx.)', (1.20, -0.12), (1.25, -0.75), color=INK, fontsize=15,
                     arrowprops=dict(arrowstyle='-', color=INK2))
         ax.plot(0, 0, marker='s', color=INK2, ms=7)
-        ax.annotate('จุดเริ่ม', (0, 0), (-0.05, 0.22), color=INK2, fontsize=15)
-        ax.set_title(f'{lab} (5 รอบ)', color=INK, fontsize=19)
-        ax.set_xlabel('x ในแผนที่ (m)')
+        ax.annotate('Start', (0, 0), (-0.05, 0.22), color=INK2, fontsize=15)
+        ax.set_title(f'{lab} (5 runs)', color=INK, fontsize=19)
+        ax.set_xlabel('map x (m)')
         ax.set_aspect('equal')
         ax.grid(True, color=GRID, lw=1)
         ax.set_axisbelow(True)
-    axes[0].set_ylabel('y ในแผนที่ (m)')
+    axes[0].set_ylabel('map y (m)')
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, 'fusion_paths.png'))
     plt.close(fig)
 
 
 def fig_yolo():
-    labels = ['CPU\n(คอมว่าง)', 'CPU\n(ระหว่างวิ่ง Nav2)', 'GPU GTX 960M\n(คอมว่าง)', 'GPU GTX 960M\n(ระหว่างวิ่ง Nav2)']
+    labels = ['CPU\n(PC idle)', 'CPU\n(Nav2 running)', 'GPU GTX 960M\n(PC idle)', 'GPU GTX 960M\n(Nav2 running)']
     v = [16.1, 2.4, 30.8, 23.5]
     fig, ax = plt.subplots(figsize=(8, 4))
     bars = ax.bar(range(4), v, width=0.55, color=LIDAR)
     for b, x in zip(bars, v):
         ax.text(b.get_x() + b.get_width() / 2, x + 0.6, f'{x:g} Hz', ha='center', color=INK, fontsize=17)
     ax.axhline(30, color=INK2, lw=1, ls='--')
-    ax.text(3.45, 30.6, 'กล้อง 30 fps', color=INK2, ha='right', fontsize=15)
+    ax.text(3.45, 30.6, 'Camera 30 fps', color=INK2, ha='right', fontsize=15)
     ax.set_xticks(range(4))
     ax.set_xticklabels(labels)
-    ax.set_ylabel('ภาพที่ YOLO ประมวลผลได้ต่อวินาที')
+    ax.set_ylabel('YOLO frames processed per second')
     ax.yaxis.grid(True, color=GRID, lw=1)
     ax.set_axisbelow(True)
     fig.tight_layout()
