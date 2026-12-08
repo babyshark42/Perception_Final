@@ -66,6 +66,12 @@ def main():
         ok &= good
         print(f'{topic:22s}  {rate:5.1f} Hz  delay median {med:+.2f} s  max {delays[-1]:+.2f} s  '
               f'{"OK" if good else "BAD"}')
+    meds = [sorted(d for _, d in v)[len(v) // 2] for v in data.values() if v]
+    if meds and min(abs(m) for m in meds) > 5.0:
+        off = min(meds, key=abs)
+        print(f'!! every topic is {off:+.0f} s ({off / 86400:+.2f} days) off: this is the ROBOT CLOCK, '
+              f'not WiFi. The Pi has no RTC; without internet/NTP it keeps an old time.\n'
+              f'   fix (PC terminal):  ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"   then restart bringup')
     print('ROBOT OK' if ok else 'ROBOT NOT OK')
     node.destroy_node()
     rclpy.shutdown()
