@@ -9,7 +9,7 @@
 source ~/Perception_Final/env.sh        # ROS Humble + venv + workspace, ROS_DOMAIN_ID=30, burger
 ```
 
-**ฝั่งหุ่น** (ssh เข้า rpi4tb3, IP เปลี่ยนตาม WiFi)
+**ฝั่งหุ่น** (ssh ubuntu@<ROBOT_IP>, IP เปลี่ยนตาม WiFi)
 ```bash
 export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger
 # R1: LiDAR + มอเตอร์ + odom + IMU

@@ -1,342 +1,148 @@
-# FRA503 (AMR) — Camera-LiDAR Fusion Navigation (งานส่ง 9 ธ.ค. 2569)
+# Camera-LiDAR Fusion Navigation บน TurtleBot3 (ROS 2 Humble + Nav2)
 
-> **ผู้ตรวจเริ่มที่นี่** — งานล่าสุด: พัฒนา package ที่ fuse ข้อมูล camera + LiDAR แล้วใช้ navigate,
-> อธิบายโค้ด และเปรียบเทียบ LiDAR อย่างเดียว กับ Camera-LiDAR fusion
+FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
+
+**โจทย์:** พัฒนา package ที่ fuse ข้อมูลจาก camera และ LiDAR แล้วนำไปใช้ navigate, อธิบายการทำงานของโค้ด
+และเปรียบเทียบข้อดีข้อด้อยระหว่างการ navigate ด้วย LiDAR อย่างเดียว กับ Camera-LiDAR fusion
 
 | เอกสาร | เนื้อหา |
 |---|---|
-| [report/fusion_report.pdf](report/fusion_report.pdf) ([docx](report/fusion_report.docx)) | **รายงาน:** หลักการ, ผลการทดลอง, สถิติ (Mann-Whitney U), กราฟ, ข้อดีข้อด้อย, อภิธานศัพท์ |
+| [report/fusion_report.pdf](report/fusion_report.pdf) ([docx](report/fusion_report.docx)) | **รายงาน:** หลักการ, ผลการทดลอง, สถิติ, กราฟ, ข้อดีข้อด้อย, อภิธานศัพท์ |
 | [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) ([PDF](report/code_explained.pdf)) | **อธิบายโค้ดทีละส่วน** |
-| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ ข้อ 17–30 (8 ธ.ค.) |
-| โค้ด fusion | [`fusion_geometry.py`](ws/src/perception_final/perception_final/perception/fusion_geometry.py), [`fusion_node.py`](ws/src/perception_final/perception_final/perception/fusion_node.py), [`fusion_view_node.py`](ws/src/perception_final/perception_final/perception/fusion_view_node.py), [`config/fusion.yaml`](ws/src/perception_final/config/fusion.yaml), [`fusion_layer.yaml`](ws/src/perception_final/config/nav2/fusion_layer.yaml) |
-| เครื่องมือ | [`tools/run_fusion.sh`](tools/run_fusion.sh), [`tools/check_fusion.sh`](tools/check_fusion.sh), [`tools/analyze_fusion.py`](tools/analyze_fusion.py), [`tools/report_stats.py`](tools/report_stats.py) |
-
-**สถานะค่ากล้องใน `config/fusion.yaml`:** ข้อมูลในรายงานวันที่ 8 ธ.ค. เก็บด้วยกล้องตำแหน่งเดิม
-(ค่าเดา แล้ว calibrate ในรอบปรับปรุง) ค่าใน config ตอนนี้เป็นของ**กล้องตำแหน่งใหม่**
-ซึ่งตรวจแล้วว่าถูกต้องที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังไม่ได้ยืนยัน
-(roll และ focal length) — งาน calibration ต่อจากนี้อยู่ใน branch `calib-wip`
+| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอระหว่างทดลอง พร้อมหลักฐานและวิธีแก้ |
+| [COMMANDS.md](COMMANDS.md) | คำสั่งทั้งหมดแบบละเอียด |
+| [docs/ASSIGNMENT10.md](docs/ASSIGNMENT10.md) | งานก่อนหน้า: DWB vs MPPI (ใช้ระบบเดียวกัน) |
 
 ---
 
-## งานก่อนหน้า (Assignment 10): Reactive Obstacle Avoidance: DWA vs MPPI บน TurtleBot3 จริง
+## หลักการโดยย่อ
 
-เปรียบเทียบ local controller ของ Nav2 สองแบบ คือ **DWB** (Dynamic Window Approach) กับ **MPPI**
-(Model Predictive Path Integral) บนหุ่น TurtleBot3 Burger จริง ในสนามกำแพงรูปตัว L กว้าง 77 cm
-ทดสอบทั้งสิ่งกีดขวางนิ่ง และคนเดินตัดหน้า โดยรวมสิ่งที่เรียนมา (แก้มุม LiDAR, EKF, PID, SLAM, Nav2,
-การทดลองอัตโนมัติ) แยกเป็น module และแต่ละ module มีไฟล์ parameter ของตัวเอง
-
-| เอกสาร | เนื้อหา |
-|---|---|
-| [assignment/](assignment/FRA503_AMR-Assignment%2010.pdf) | โจทย์ |
-| [report/ (Word + PDF, 11 หน้า)](report/) | **รายงานสรุป** — [PDF](report/FRA503(AMR)_%20Assignment%2010_68401.pdf) |
-| [COMMANDS.md](COMMANDS.md) | คำสั่งทั้งหมด + ที่เก็บไฟล์ |
-| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ 16 ข้อ พร้อมหลักฐานและวิธีแก้ |
-
-**โจทย์:** 1.1 สร้าง map → 1.2 เทียบ DWA กับ MPPI → 1.3 สิ่งกีดขวางนิ่ง 10 ครั้ง →
-1.4 คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา อย่างละ 10 ครั้ง → 1.5 ทำ 1.3–1.4 ซ้ำด้วย MPPI
-
----
-
-## ผลสรุป
-
-| กรณี | รอบ | ถึง goal | เวลารวม [s] | เวลาช่วงเส้นตรง [s] | ใกล้สิ่งกีดขวางสุด [m] | หยุดนิ่ง [s/รอบ] |
-|---|---|---|---|---|---|---|
-| DWB นิ่ง (inflation 0.35, tol 0.10) | 10 | 9/10 | 60.9 ± 29.1 (ไม่นับ 2 รอบที่ stall หน้า goal: 47.3 ± 4.8) | 31.4 ± 28.0 (18.1 ± 0.7) | 0.16 ± 0.04 | 5.2 |
-| MPPI นิ่ง (รอบ 10 มีวัตถุเพิ่ม) | 10 | 10/10 | 39.5 ± 3.9 | 15.9 ± 0.4 | 0.30 ± 0.02 | 2.5 |
-| DWB คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 36.7 ± 1.2 | 17.1 ± 1.3 | 0.34 ± 0.12 | 0.0 |
-| MPPI คนตัดหน้า ขวา→ซ้าย | 5 | 5/5 | 34.9 ± 1.7 | 16.4 ± 0.6 | 0.39 ± 0.01 | 0.3 |
-
-- **DWB** เข้าใกล้สิ่งกีดขวางมากกว่า (clearance ต่ำกว่า) มี oscillation และชะลอเป็นช่วงๆ เส้นทางแต่ละรอบไม่ซ้ำกัน
-- **MPPI** หลบเป็นเส้นโค้งต่อเนื่องที่ทำซ้ำได้ รักษา clearance ได้มากกว่า
-  แต่บางรอบ stall หน้าช่องแคบนาน และ**ต้อง tune `ObstaclesCritic`** ไม่เช่นนั้นจะไม่ผ่านทาง 77 cm
-- ⚠️ **ข้อจำกัด:** จำนวนรอบน้อยกว่าที่โจทย์กำหนด, ยังไม่ได้ทำคนเดิน ซ้าย→ขวา,
-  DWB กับ MPPI สิ่งกีดขวางอยู่ขาแรกใกล้กันแต่ param costmap ต่างกัน, ในกรณีตัดหน้า GO ขึ้นเร็วไปจนคนข้ามพ้นก่อนหุ่นมาถึงเกือบทุกรอบ
-  (รายละเอียดในรายงานหัวข้อ 8 และ [PROBLEMS.md](docs/PROBLEMS.md) ข้อ 11–12)
-
-หยุดนิ่ง = เวลาที่ความเร็ว < 0.03 m/s (ไม่นับช่วงออกตัวและจอด)
-กรณีนิ่ง: สิ่งกีดขวาง 2 ชิ้น — ขวดในขาแรก (DWB รอบ 1–9 เป็นขวดใส, ชนในรอบ 9 จึงหุ้มพลาสติกตั้งแต่ DWB รอบ 10 และ MPPI ทุกรอบ)
-และขวดแอลกอฮอล์ใสวางกลางทางในขาที่สอง (กรณีคนตัดหน้าเอาออกทั้งหมด) DWB ทดลองก่อนปรับ param costmap
-DWB รอบขวดใส clearance 0.12–0.19 m → หลังหุ้ม 0.26 m (MPPI 0.27–0.34 m): ระยะห่างที่ต่างกันมาจากความชัดของสิ่งกีดขวางด้วย
-(DWB อีก 5 รอบที่ใช้ param ใหม่ใช้ขวดใสในขาที่สอง หุ่นวิ่งไม่ตรง จึงไม่ใช้ — อยู่ใน `results/not_used/`)
-
-**เส้นทางทุกรอบ:** สิ่งกีดขวางนิ่ง (DWB, MPPI)
-
-![paths static](report/figures/paths_static.png)
-
-**คนตัดหน้า ขวา→ซ้าย**
-
-![paths cross](report/figures/paths_cross.png)
-
-**ความเร็วตามระยะทาง**
-
-![speed](report/figures/speed.png)
-
-### ความเร็วและความนุ่มนวลของคำสั่ง เทียบกับทฤษฎี (รายงานหัวข้อ 7.4)
-
-ตั้งไว้ v ≤ 0.15 m/s, ω ≤ 1.0 rad/s ค่าจาก `/cmd_vel` ทุกรอบ (หลัง velocity smoother และ PID)
-
-| ชุด | v สูงสุด | v median | v ต่ำสุด > 0 | จำนวนค่า v | \|ω\| สูงสุด | อัตราเปลี่ยน ω p95 [rad/s²] | อัตราเปลี่ยน v p95 [m/s²] | ω กลับทิศ [ครั้ง/s] |
-|---|---|---|---|---|---|---|---|---|
-| DWB นิ่ง | 0.150 | 0.134 | 0.0026 | 57 | 1.30 | 3.82 | 0.63 | 0.35 |
-| MPPI นิ่ง | 0.158 | 0.150 | 0.0011 | 939 | 0.92 | 1.82 | 0.16 | 0.04 |
-| DWB ตัดหน้า | 0.156 | 0.149 | 0.0016 | 196 | 1.14 | 2.61 | 0.47 | 0.14 |
-| MPPI ตัดหน้า | 0.156 | 0.150 | 0.0021 | 312 | 0.88 | 1.41 | 0.06 | 0.01 |
-
-![commands](report/figures/commands.png)
-
-| ทฤษฎี | ผล | |
+| เซนเซอร์ | รู้ | ไม่รู้ |
 |---|---|---|
-| DWB เลือก (v, ω) จากตาราง 20 × 40 ขั้น | ใน rosbag (`/cmd_vel_nav`) ทุกค่า v เป็นจำนวนเต็มเท่าของ 0.0079 m/s (0.15/19), ≤ 19 ค่า, ω ≤ 41 ค่า | ✅ |
-| MPPI ได้คำสั่งต่อเนื่อง (ค่าเฉลี่ยถ่วงน้ำหนัก) | v ต่างกัน 939 ค่า เทียบกับ DWB 57 | ✅ |
-| MPPI นุ่มนวลกว่า | อัตราเปลี่ยน ω 1.4–1.8 เทียบกับ 2.6–3.8 rad/s², อัตราเปลี่ยน v ต่ำกว่า 3–8 เท่า | ✅ |
-| DWB มี oscillation มากกว่า | ω กลับทิศ 0.14–0.35 เทียบกับ 0.01–0.04 ครั้ง/s | ✅ |
-| MPPI รักษา clearance มากกว่า | 0.30 m เทียบกับ 0.16 m (inflation ต่างกันด้วย) | ✅ |
-| ข้อจำกัดความเร็วของ MPPI เป็นแบบ soft (ConstraintCritic) | v สูงสุด 0.158 เกิน 0.15 เล็กน้อย | ✅ |
+| กล้อง + YOLOv8n | วัตถุ**คืออะไร** (ขวด, คน) และอยู่**ทิศไหน** | ระยะ |
+| LiDAR 2D (สูง ~17 cm) | **ระยะ** แม่นระดับ cm | ชนิดวัตถุ, ยิงทะลุของใส, ไม่เห็นของเตี้ย |
 
-หมายเหตุ: ω 1.30 ของ DWB เป็นค่าหลัง PID (+ไม่เกิน 0.3), v จาก odometry (p99 0.21–0.23) สูงกว่าค่าสั่งเพราะ encoder noise,
-ความเร็วต่ำสุด 0.0079 m/s ในตารางของ DWB คือสาเหตุที่หุ่น stall หน้า goal, ยังไม่มีคำสั่งดิบของ MPPI ใน rosbag
+`fusion_node` รับกรอบวัตถุจาก YOLO แล้วหาระยะด้วย LiDAR ในกรอบนั้น ถ้า LiDAR ไม่เห็น (เช่น ขวดใส) จะคำนวณระยะจาก
+จุดที่วัตถุแตะพื้นในภาพแทน (ground-plane) จากนั้นสร้าง **LaserScan เสมือน** `/fusion/scan` ส่งให้ Nav2
+เป็น costmap layer แยก (`fusion_layer`) และเว้นระยะจากคนมากกว่าสิ่งของ
 
----
+```
+หุ่น: LiDAR /scan, odom, กล้อง JPEG ──WiFi──► PC: scan_fix ─► /scan_fixed ───────────────┐
+                                             image_rotate ─► yolo_tracker ─► /detections ┴► fusion_node ─► /fusion/scan
+                                             Nav2 (AMCL + MPPI), costmap = map + LiDAR + fusion_layer ─► /cmd_vel ─► หุ่น
+```
 
-## รูปและวิดีโอการทดลอง
+## ผลโดยย่อ (หุ่นจริง, 5 รอบต่อกรณี, MPPI)
 
-โฟลเดอร์ [`รูป+วิดีโอการทดลอง/`](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/)
-
-| สนามระหว่างทดสอบ (มองจากปลายขาที่สอง) | ช่วงเส้นตรงขาที่สอง |
-|---|---|
-| ![field run](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/S__37486616.jpg) | ![leg 2](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/S__37486617.jpg) |
-
-- รูปซ้าย: หุ่นอยู่ที่จุดเริ่ม (มุมขวาไกล) มีสิ่งกีดขวางวางในขาแรก และขวดใสวางในขาที่สอง
-- รูปขวา: ขาที่สองกับเทปตำแหน่งสิ่งกีดขวาง (ขวดใส) และช่องคนเดินที่เปิดทั้งสองฝั่ง
-  — ขวดใสใช้เป็นสิ่งกีดขวางไม่ได้ เพราะ LiDAR มองไม่เห็น ([PROBLEMS.md](docs/PROBLEMS.md) ข้อ 7)
-- [สนามมุมกว้าง](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/S__37486598.jpg)
-- วิดีโอ: [c7cff965…mp4](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/c7cff965-a7f4-4cdd-b508-0c525d071569.mp4),
-  [d78a69a1…mp4](%E0%B8%A3%E0%B8%B9%E0%B8%9B%2B%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87/d78a69a1-03b4-4818-bfca-0ade9d5093bf.mp4)
-
----
-
-## สนามและ map
-
-| แบบสนาม | map ที่สร้างได้ (`maps/l_field`) |
-|---|---|
-| ![field](maps_pics/Grey%20Modern%20Minimalist%20Business%20case%20Study%20Presentation%20(1).jpg) | ![map](maps/l_field_preview.png) |
-
-- ทางกว้าง 77 cm, ขาแรก 315 cm, ขาที่สอง 360 cm, ช่องคนเดิน 77 cm เปิดทั้งสองฝั่ง
-- map: slam_toolbox ความละเอียด 2.5 cm, ทางกว้าง 75–80 cm ในแผนที่, ขาแรกตรง ±2.5 cm
-- พิกัด (map frame, หุ่นบนเทปจุดเริ่ม = (0,0) หันไป +x): goal = **(2.679, −2.755, −90°)**,
-  ช่วงเส้นตรงที่วัดผล (2.65, −0.45) → goal, ช่องคนเดิน y ≈ −1.75 … −2.5
-
----
-
-## ระบบ
-
-![system](report/figures/system.png)
-
-| Module | Node / ไฟล์ | ทำอะไร | มาจาก |
+| กรณี | LiDAR: สำเร็จ / median เวลา | Fusion: สำเร็จ / median เวลา | Mann-Whitney p (เวลา) |
 |---|---|---|---|
-| localization | `scan_fix_node` | หมุน `/scan` +1.8° แก้ LiDAR ติดเอียง → `/scan_fixed` | Week 8 |
-| localization | `ekf_node` | EKF รวม wheel odom + gyro → `/ekf/odom` | Week 9 |
-| control | `drive_controller` | PID วงในให้อัตราหมุนจริงตรงกับคำสั่ง (จำกัดแรงแก้ ±0.3 rad/s, ข้อมูลค้าง → ไม่แก้) | Week 9 |
-| mapping | `mapping.launch.py` + slam_toolbox | สร้าง map จาก `/scan_fixed` | — |
-| navigation | `navigation.launch.py` + `config/nav2/` | AMCL + NavFn + **DWB หรือ MPPI** (`controller:=dwb\|mppi`) | Week 7/8 |
-| experiment | `experiment_runner` | ส่ง goal เดิมทุกรอบ ตั้ง initial pose, จับเวลา, GO cue, บันทึก CSV 20 Hz | Week 8 |
-| experiment | `where_am_i` | พิมพ์ตำแหน่งหุ่นบน map ไว้ใส่ `experiment.yaml` | — |
-| tools | `run_all.sh` | การทดลองทั้งหมดในคำสั่งเดียว + rosbag ทุกขั้น | — |
-| tools | `check_robot.py` | เช็กว่า `/odom` `/scan` จากหุ่นมาครบและไม่ช้า | — |
-| tools | `analyze.py`, `command_figs.py`, `concept_figs.py` | กราฟ + ตารางสรุปจาก CSV (เส้นทาง, ความเร็ว, เวลา, คำสั่ง, แผนภาพ) | — |
-| tools | `map_from_bag.py` | ดึง map จาก bag เมื่อ map_saver ไม่สร้างไฟล์ | — |
-| vision / perception | (โฟลเดอร์ว่าง) | **ไม่ได้ทำ**: กล้องบน TurtleBot ต่ำเกินจะเห็นคนช่วงที่ต้องหลบ และกล้องทำให้ WiFi congestion — Nav2 ใช้แค่ LiDAR | Week 10/11 |
+| ขวดใส | 4/5 / 35.5 s | 5/5 / 50.9 s | 0.016 |
+| คนเดินขวาไปซ้าย | 5/5 / 39.2 s | 5/5 / 52.4 s | 0.008 |
+| คนเดินซ้ายไปขวา | 5/5 / 38.4 s | 5/5 / 41.6 s | 0.151 |
 
-**การไหลของคำสั่ง:** `controller_server` → `/cmd_vel_nav` → `velocity_smoother` → `/cmd_vel_auto` →
-`drive_controller` (PID) → `/cmd_vel` → หุ่น (teleop เข้าทาง `/cmd_vel_manual` และชนะ Nav2 เสมอ)
+ผู้ทดลองไม่พบการชนในทุกกรณี; fusion ช้ากว่าเพราะ "สิ่งกีดขวางผี" (YOLO ตรวจจับผิดและค่ากล้องคลาด) และ YOLO บน CPU ทำงานได้แค่ประมาณ 2 Hz
+ระหว่างวิ่ง (ย้ายไป GPU แล้วได้ 23.5 Hz) — รายละเอียดและข้อจำกัดอยู่ใน[รายงาน](report/fusion_report.pdf)
 
----
-
-## โครงสร้างไฟล์
-
-```
-Perception_Final/
-├── env.sh                    source ทุก terminal ฝั่งคอม (ROS + venv + ws, ROS_DOMAIN_ID=30)
-├── build.sh                  build workspace ด้วย python ของ venv
-├── COMMANDS.md               คำสั่งทั้งหมด
-├── assignment/               โจทย์
-├── docs/PROBLEMS.md          บันทึกปัญหา
-├── maps/                     l_field.pgm/.yaml (+ preview)
-├── maps_pics/                แบบสนาม + รูปสนามจริง
-├── report/                   รายงาน .docx + .pdf, figures/, build_report.js (สร้างรายงาน)
-├── results/                  ผลการทดลอง (ดูหัวข้อ "ข้อมูล")
-├── bags/                     rosbag (ไม่ขึ้น git)
-├── tools/                    run_all.sh, check_robot.py, analyze.py, command_figs.py, concept_figs.py,
-│                             map_from_bag.py, record_bag.sh
-└── ws/src/perception_final/
-    ├── perception_final/
-    │   ├── common/utils.py                 wrap มุม, PID, ปิด node อย่างปลอดภัย
-    │   ├── localization/                   scan_fix_node.py, ekf_node.py
-    │   ├── control/                        drive_controller_node.py
-    │   └── experiment/                     experiment_runner_node.py, where_am_i.py
-    ├── config/                             ← แก้ parameter ที่นี่ (ไม่ต้อง build ใหม่)
-    │   ├── localization.yaml               มุม LiDAR, noise ของ EKF
-    │   ├── control.yaml                    gain + ตัวป้องกันของ PID
-    │   ├── slam_toolbox.yaml               การสร้าง map
-    │   ├── experiment.yaml                 start / goal / ช่วงเส้นตรง / GO cue / timeout
-    │   └── nav2/
-    │       ├── nav2_common.yaml            ทุกอย่างของ Nav2 ยกเว้น controller (ใช้ร่วมกัน)
-    │       ├── controller_dwb.yaml         DWB + คำอธิบาย critic
-    │       ├── controller_mppi.yaml        MPPI + คำอธิบาย critic
-    │       ├── mppi_narrow.yaml            ปรับ ObstaclesCritic ให้ผ่านทาง 77 cm (ใช้ในผลทั้งหมดของ MPPI)
-    │       └── global_reactive.yaml        global planner ไม่เห็นสิ่งกีดขวาง (reactive ล้วน)
-    ├── launch/                             mapping.launch.py, navigation.launch.py
-    └── rviz/                               mapping.rviz, navigation.rviz
-```
-
-แก้ `.py` / `.yaml` / launch แล้วไม่ต้อง build ใหม่ (`--symlink-install`) ต้อง `./build.sh` เฉพาะตอนเพิ่ม node หรือไฟล์ใหม่
+![progress](report/figures/fusion_progress.png)
 
 ---
 
 ## ติดตั้ง
 
-ต้องมี ROS 2 Humble + `nav2_bringup`, `nav2_mppi_controller`, `slam_toolbox`, TurtleBot3 packages
-และใช้ venv ของ Week 10 (`~/Perception_Week10/.venv`, numpy < 2)
+ต้องมี: Ubuntu 22.04, ROS 2 Humble, Nav2, `turtlebot3_msgs`, GPU (NVIDIA) แนะนำสำหรับ YOLO
 
 ```bash
+git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
 cd ~/Perception_Final
+# venv ที่มี ultralytics (YOLOv8) — ค่าเริ่มต้นใน env.sh ชี้ไปที่ ~/Perception_Week10/.venv
+#   และโมเดล yolov8n.pt (แก้ path ได้ที่ config/fusion.yaml: yolo_tracker_node.model)
 ./build.sh
-source env.sh          # ทุก terminal ฝั่งคอม
 ```
 
-ฝั่งหุ่น: `export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger` แล้ว `ros2 launch turtlebot3_bringup robot.launch.py`
-(**ไม่ต้องเปิดกล้อง** — กล้องทำให้ WiFi congestionจนคำสั่งช้า 2–3 s)
+`env.sh` ตั้งค่า ROS, venv, `ROS_DOMAIN_ID=30` และสร้าง FastDDS profile แบบ **unicast** ไปที่ `ROBOT_IP`
+(router ในแล็บทำ multicast ขา PC→หุ่นหาย ทำให้หุ่นไม่ได้รับ `/cmd_vel`) — `ROBOT_IP=none` = multicast ปกติ
 
 ---
 
 ## วิธีรัน
 
-### 0. เช็กหุ่นก่อนทุกครั้ง
+### 1. ฝั่งหุ่น (ssh เข้า Raspberry Pi)
 ```bash
-python3 ~/Perception_Final/tools/check_robot.py
-# /odom ~20 Hz, /scan ~5 Hz, delay < 0.5 s  → ROBOT OK
+ssh ubuntu@<ROBOT_IP>
+# นาฬิกา Pi ไม่มี RTC: ถ้า router ไม่มีเน็ต ให้ตั้งเวลาจากคอมก่อน (รันบนคอม)
+#   ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"
+export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
+ros2 launch turtlebot3_bringup robot.launch.py                 # terminal R1: LiDAR + มอเตอร์ + odom
+ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0 \
+  -p image_size:="[320,240]" -p time_per_frame:="[1,10]" -p image_raw.jpeg_quality:=60   # R2: กล้อง (เฉพาะ fusion)
 ```
 
-### 1. สร้าง map (ข้อ 1.1)
+### 2. ฝั่งคอม: ทุก terminal
 ```bash
-ros2 launch perception_final mapping.launch.py          # scan_fix + slam_toolbox + RViz
-ros2 run turtlebot3_teleop teleop_keyboard              # ขับช้าๆ ไป-กลับ 1 รอบ
-~/Perception_Final/tools/record_bag.sh mapping --no-image
-ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/l_field
-# map_saver ไม่สร้างไฟล์: python3 tools/map_from_bag.py bags/<bag> maps/l_field
+export ROBOT_IP=<ROBOT_IP>          # เช่น 192.168.0.100
+source ~/Perception_Final/env.sh
+python3 ~/Perception_Final/tools/check_robot.py --camera     # ต้องได้ ROBOT OK (odom ~20 Hz, scan ~5 Hz, delay < 0.5 s, torque ON)
 ```
 
-### 2. Nav2 (ลองด้วยมือ)
+### 3. ตรวจกล้องและ calibration (หุ่นไม่วิ่ง)
 ```bash
-ros2 launch perception_final navigation.launch.py controller:=dwb
-ros2 launch perception_final navigation.launch.py controller:=mppi \
-  extra_params:=~/Perception_Final/ws/src/perception_final/config/nav2/mppi_narrow.yaml
+~/Perception_Final/tools/check_fusion.sh
 ```
-ใน RViz: **2D Pose Estimate** ที่จุดเริ่ม → **Nav2 Goal**
-ตัวเลือก: `map:=`, `global_obstacles:=false` (reactive ล้วน), `use_pid:=false`, `extra_params:=<yaml>`, `rviz:=false`
+หน้าต่างแสดงเส้นระยะบนพื้น (0.5–2 m), จุด LiDAR และกรอบ YOLO พร้อมระยะ — วางขวดที่ระยะที่รู้ค่า แล้วดูว่า
+`/fusion/objects` ได้ระยะถูก จุด LiDAR ต้องพาดผ่านวัตถุที่สูงประมาณ 17 cm; ปรับค่า `cam_*` ใน
+[`config/fusion.yaml`](ws/src/perception_final/config/fusion.yaml) (ไม่ต้อง build ใหม่)
 
-### 3. การทดลองทั้งหมด (ข้อ 1.3–1.5) — แนะนำ
+### 4. การทดลองตามแผน (LiDAR vs Fusion)
 ```bash
-~/Perception_Final/tools/run_all.sh                        # step 1-6 + rosbag ทุก step
-N_STATIC=10 N_CROSS=5 CUE=1.3 ~/Perception_Final/tools/run_all.sh
-SESSION=final_20261202_0900 ~/Perception_Final/tools/run_all.sh 4   # ทำต่อจาก step 4
+STEPS="1 2" ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
+STEPS="3 4" ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ขวา→ซ้าย
+STEPS="5 6" ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ้าย→ขวา
 ```
-| step | controller | กรณี |
-|---|---|---|
-| 1 / 2 | DWB / MPPI | สิ่งกีดขวางนิ่ง (กล่องต้องวางที่เดียวกันทั้งสอง step) |
-| 3 / 4 | DWB | คนตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา |
-| 5 / 6 | MPPI | คนตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา |
+แต่ละ step = 5 รอบ (Enter เริ่มทีละรอบ, คนเดินเมื่อขึ้น **GO**); สคริปต์เปิด Nav2 (MPPI) + fusion (เฉพาะ step คู่)
++ RViz + อัด bag เอง; ผลอยู่ที่ `results/fusion_<วันเวลา>/` และ `bags/fusion_<วันเวลา>/`
+ตัวเลือก: `RVIZ=false`, `RELAY=false`
 
-แต่ละ step สคริปต์บอกว่าต้องจัดสนามยังไง เช็กหุ่น เปิด Nav2 + RViz + rosbag แล้วรัน runner
-(กด Enter ทีละรอบ) จบแล้วปิดให้เอง ซ้าย/ขวา = มองจากหุ่นที่วิ่งในขาที่สองไปทางจุดหมาย
-
-**คนเดินตัดหน้า:** ยืนรอนอกช่องคนเดิน พอขึ้น **GO** ให้เดินข้ามเป็นเส้นตรง ความเร็วคงที่ ไม่หยุด ไม่หลบหุ่น
-
-### 4. runner ทีละกรณี
+ใช้ Nav2 + fusion เองโดยไม่ผ่านสคริปต์:
 ```bash
-ros2 run perception_final experiment_runner --ros-args \
-  --params-file ~/Perception_Final/ws/src/perception_final/config/experiment.yaml \
-  -p case:=static -p n_runs:=10 -p return_to_start:=false -p controller_label:=dwb
+ros2 launch perception_final fusion.launch.py
+ros2 launch perception_final navigation.launch.py controller:=mppi fusion:=true relay:=true \
+  extra_params:=mppi_narrow.yaml,fine_costmap.yaml
 ```
-`case` = static | cross_rl | cross_lr | free, ตัวเลือกอื่น: `cue_along`, `results_dir`, `timeout`
-runner ไม่เริ่มรอบถ้า `/odom` ช้า > 0.5 s, เช็กว่า AMCL รับ initial pose แล้ว, ไม่บันทึกรอบที่ goal ถูก reject,
-พิมพ์ `x` ตอนถาม note เพื่อทิ้งรอบนั้น
 
-### 5. วิเคราะห์ + รายงาน
+### 5. วิเคราะห์ผล
 ```bash
-python3 -s tools/analyze.py          # report/figures/*.png + summary.csv  (-s: ข้าม numpy 2 ใน ~/.local)
-python3 -s tools/command_figs.py     # commands.png (histogram ความเร็ว + คำสั่ง ω)
-python3 -s tools/concept_figs.py     # system.png, dwa_vs_mppi.png
-cd report && npm install docx && node build_report.js     # สร้าง .docx ใหม่
-soffice --headless --convert-to pdf "FRA503(AMR)_ Assignment 10_68401.docx"   # PDF
+python3 ~/Perception_Final/tools/analyze_fusion.py ~/Perception_Final/bags/fusion_<วันเวลา>   # จาก bag
+python3 ~/Perception_Final/tools/report_stats.py                                            # สถิติ + กราฟในรายงาน
 ```
+
+### 6. ปิดระบบและเก็บหุ่น
+1. คอม: Ctrl+C ทุก terminal (`run_fusion.sh`, `check_fusion.sh`, Nav2)
+2. หุ่น: Ctrl+C ที่ bringup (R1) และกล้อง (R2)
+3. **สั่งปิด Pi ก่อนตัดไฟ** (ป้องกัน SD card เสีย): `sudo shutdown -h now` แล้วรอไฟเขียวบน Pi หยุดกะพริบ ~10–20 s
+4. ปิดสวิตช์ OpenCR แล้วถอดแบตเตอรี่ (อย่าเก็บแบต LiPo ทิ้งไว้ต่อกับหุ่น)
 
 ---
 
-## Parameter หลัก (เหมือนกันทั้งสอง controller)
+## โครงสร้าง
 
-| ค่า | ไฟล์ | หมายเหตุ |
-|---|---|---|
-| v / ω สูงสุด 0.15 m/s / 1.0 rad/s | `controller_dwb.yaml`, `controller_mppi.yaml` | เท่ากันเพื่อความยุติธรรม |
-| controller 20 Hz | `nav2_common.yaml` | MPPI `model_dt` = 0.05 |
-| inflation 0.20 m / cost scaling 10 | `nav2_common.yaml` (+ MPPI ObstaclesCritic) | เดิม 0.35 → MPPI ไม่ผ่านกล่อง |
-| xy goal tolerance 0.15 m, yaw 0.5 rad | `nav2_common.yaml` | เดิม 0.10 → DWB stall หน้า goal |
-| AMCL update 0.05 m / 0.05 rad | `nav2_common.yaml` | จาก Week 8 |
-| DWB `min_speed_xy` 0.03, `min_speed_theta` 0.2 | `controller_dwb.yaml` | กันความเร็วต่ำกว่า deadband มอเตอร์ |
-| MPPI margin 0.03, repulsion 0.5, critical 10 | `mppi_narrow.yaml` | ให้ผ่านทาง 77 cm |
-| LiDAR yaw +1.8° | `localization.yaml` | วัดใน Week 8 |
-| PID heading [2.0, 0.5, 0], rate [0.5, 1.0, 0], max_correction 0.3 | `control.yaml` | |
-| GO cue 1.0 m (ผลที่มี) → แนะนำ 1.3 m | `experiment.yaml` / `CUE=` | |
+```
+ws/src/perception_final/
+  perception_final/vision/        image_rotate_node, yolo_tracker_node (YOLOv8n + ByteTrack)
+  perception_final/perception/    fusion_geometry (คณิตศาสตร์), fusion_node, fusion_view_node
+  perception_final/localization/  scan_fix_node (มุม LiDAR 1.8°), robot_relay_node, ekf_node
+  perception_final/control/       drive_controller_node (PID)
+  perception_final/experiment/    experiment_runner_node, where_am_i
+  config/                         fusion.yaml, localization.yaml, nav2/*.yaml (fusion_layer, mppi_narrow, fine_costmap)
+  launch/                         navigation, fusion, check_fusion, mapping
+tools/                            run_fusion.sh, check_fusion.sh, check_robot.py, analyze_fusion.py, report_stats.py
+report/                           รายงาน (PDF/DOCX/HTML) + figures
+docs/                             CODE_EXPLAINED.md, PROBLEMS.md, ASSIGNMENT10.md
+maps/                             แผนที่สนาม L-field
+```
 
----
-
-## ข้อมูล
-
-| ที่เก็บ | ใช้ในรายงาน | เนื้อหา |
-|---|---|---|
-| `results/not_used/dwb_static_B/` | ❌ | DWB นิ่ง 5 รอบ param ใหม่ แต่ขวดใสในขาที่สอง หุ่นวิ่งไม่ตรง (`NOTES.md`) |
-| `results/dwb_static/` | — | ว่าง สำหรับ DWB นิ่งรอบใหม่ (`run_all.sh` step 1) |
-| `results/mppi_static/` | ✅ | MPPI นิ่ง 10 รอบ (รอบ 10 ที่มีของเพิ่มอยู่ใน `excluded/` แต่นับรวมในรายงาน) |
-| `results/dwb_cross_rl/`, `mppi_cross_rl/` | ✅ | คนตัดหน้า ขวา→ซ้าย 5 รอบต่อ controller |
-| `results/old_infl035/dwb_static/` | ✅ (DWB นิ่ง) | DWB นิ่ง 10 รอบที่ inflation 0.35, tol 0.10 (ก่อนเปลี่ยน param) |
-| `results/mppi_static_bag/` | — | ว่าง (มีแค่ bag) |
-| `results/final_20261202_*` | — | session จาก `run_all.sh` วันที่ 2 ธ.ค. ที่หยุดกลางทางเพราะ WiFi (มีผล 0–2 รอบ, `_1110` = รอบเสียจาก /odom ช้า) |
-| `bags/` | — | rosbag ทุกชุด (ไม่ขึ้น git) เช่น `20261201_170940_dwb_cross_rl`, `..._mppi_static_bag` |
-
-**ไฟล์ในแต่ละโฟลเดอร์ผล:** `summary.csv` (1 แถวต่อรอบ), `run_XX.csv` (20 Hz), `NOTES.md` (ถ้ามี)
-
-| คอลัมน์ `summary.csv` | ความหมาย |
-|---|---|
-| `status`, `t_total` | ผลจาก Nav2, เวลาตั้งแต่ Nav2 รับ goal ถึงจบ |
-| `t_straight` | เวลาในช่วงเส้นตรงขาที่สอง |
-| `path_len`, `max_abs_lat` | ระยะทางที่วิ่ง, เบี่ยงจากแนวตรงมากสุดในขาที่สอง |
-| `min_front`, `min_all` | ระยะ LiDAR ใกล้สุด ด้านหน้า ±30° / รอบตัว |
-| `n_stops`, `recoveries`, `final_err` | หยุด > 0.5 s ในขาที่สอง, recovery ของ Nav2, ห่าง goal ตอนจบ |
-
-`run_XX.csv`: `t, x, y, yaw, along, lateral, v_cmd, w_cmd, v_odom, w_odom, min_front, min_all, recoveries, cue`
-
----
-
-## Topics หลัก
-
-| Topic | จาก | ใช้ทำอะไร |
-|---|---|---|
-| `/scan_fixed` | scan_fix_node | LiDAR ที่แก้มุมแล้ว → slam, AMCL, costmap |
-| `/ekf/odom` | ekf_node | yaw / yaw rate ให้ PID |
-| `/cmd_vel_nav` → `/cmd_vel_auto` | controller → velocity_smoother | คำสั่งจาก Nav2 |
-| `/cmd_vel_manual` | teleop | ชนะ Nav2 เสมอ |
-| `/cmd_vel` | drive_controller | ไปที่หุ่น |
-| `/drive_controller/debug` | drive_controller | mode, v/w, yaw, error |
-| `/trajectories` / `/marker` | MPPI / DWB | เส้นที่สุ่ม (ดูใน RViz) |
-| `/experiment/cue` | experiment_runner | จังหวะ GO ให้คนเดิน |
-
----
-
-## ข้อควรรู้
-
-- **WiFi เป็นตัวแปรใหญ่ที่สุด** (ใช้ hotspot มือถือ): ปิดกล้อง, วางมือถือใกล้สนาม, เช็ก `check_robot.py` ก่อนเริ่ม
-  การค้นหาหุ่นผ่าน hotspot อาจใช้เวลา 3–15 s
-- IP หุ่นเปลี่ยนตาม WiFi — ใช้ `ros2 topic list` / `check_robot.py` แทนการจำ IP
-- ในเครือข่ายเดียวกันอาจมี ROS ของคนอื่น (เจอ domain 77) — เวลาทดสอบใน sim ใช้ `ROS_LOCALHOST_ONLY=1`
-- ห้ามใช้วัตถุใส (ขวด) เป็นสิ่งกีดขวาง — LiDAR มองไม่เห็น
-- TurtleBot3 ทำตามคำสั่งสุดท้ายค้างไว้: node ที่ขับหุ่นส่งศูนย์ก่อนปิดเสมอ
+## สถานะและข้อจำกัด
+- ข้อมูลในรายงาน (8 ธ.ค.) เก็บด้วยกล้องตำแหน่งเดิม ค่าใน `config/fusion.yaml` ตอนนี้เป็นของ**กล้องตำแหน่งใหม่**:
+  ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
+  (roll ~7° และ focal length ยังไม่ได้ calibrate) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
+- ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
+- เวอร์ชันที่ส่งงาน: tag [`v1.0-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.0-submit)
