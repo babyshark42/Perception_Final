@@ -59,7 +59,7 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 <tr><td class="l"><code>tools/check_fusion.sh</code>, <code>tools/run_fusion.sh</code>, <code>tools/analyze_fusion.py</code></td><td class="l">ตรวจหุ่น/กล้องก่อนวิ่ง, รันแผนการทดลอง 6 step, วิเคราะห์ bag</td></tr>
 </table>
 
-<p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด (สมการ, เลขบรรทัด, parameter): <b>ภาคผนวก ก</b> ท้ายรายงาน</p>
+<p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด (สมการ, เลขบรรทัด, parameter): <b>ภาคผนวก ก</b>; วิธีติดตั้งและรัน (รวมคำสั่งสาธิต <code>demo.launch.py</code>): <b>ภาคผนวก ค</b></p>
 <div id="arch-page" style="page-break-before:always;page-break-after:always;text-align:center">
 <img src="../docs/architecture/system_architecture.svg" style="width:100%">
 <p class="note" style="margin:2pt 0">รูปที่ 1 System architecture: การ์ดละ 1 node (ไฟล์, ชื่อ node, Publishers / Subscribers / Service / Action พร้อมชนิด message);
@@ -687,6 +687,70 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>4</td><td>SUCCEEDED</td><td>37.47</td><td>19.5</td><td>0.199</td><td>0.173</td><td>0.173</td><td>1</td><td>0</td><td class="l"></td></tr>
 <tr><td>5</td><td>TIMEOUT</td><td>121.0</td><td>34.45</td><td>0.224</td><td>0.155</td><td>0.155</td><td>1</td><td>8</td><td class="l">โปแกรมขึนไม่ถึงจุดหมายแต่หุ่นจริงถึงแล้ว</td></tr>
 </table>
+<h2 style="page-break-before:always">ภาคผนวก ค: ติดตั้งและวิธีรัน</h2>
+<h3>ค.1 ติดตั้ง</h3>
+<p>ต้องมี: Ubuntu 22.04, ROS 2 Humble, Nav2, <code>turtlebot3_msgs</code>, GPU (NVIDIA) แนะนำสำหรับ YOLO</p>
+<pre><code class="language-bash">git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
+cd ~/Perception_Final
+# venv ที่มี ultralytics (YOLOv8) — ค่าเริ่มต้นใน env.sh ชี้ไปที่ ~/Perception_Week10/.venv
+#   และโมเดล yolov8n.pt (แก้ path ได้ที่ config/fusion.yaml: yolo_tracker_node.model)
+./build.sh
+</code></pre>
+<p><code>env.sh</code> ตั้งค่า ROS, venv, <code>ROS_DOMAIN_ID=30</code> และสร้าง FastDDS profile แบบ <strong>unicast</strong> ไปที่ <code>ROBOT_IP</code>
+(router ในแล็บทำ multicast ขา PC→หุ่นหาย ทำให้หุ่นไม่ได้รับ <code>/cmd_vel</code>) — <code>ROBOT_IP=none</code> = multicast ปกติ</p>
+
+<h3>ค.2 วิธีรัน</h3>
+<h4>1. ฝั่งหุ่น (ssh เข้า Raspberry Pi)</h4>
+<pre><code class="language-bash">ssh ubuntu@&lt;ROBOT_IP&gt;
+# นาฬิกา Pi ไม่มี RTC: ถ้า router ไม่มีเน็ต ให้ตั้งเวลาจากคอมก่อน (รันบนคอม)
+#   ssh -t ubuntu@&lt;ROBOT_IP&gt; &quot;sudo date -s @$(date +%s)&quot;
+export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
+ros2 launch turtlebot3_bringup robot.launch.py                 # terminal R1: LiDAR + มอเตอร์ + odom
+# terminal R2: กล้อง (เฉพาะ fusion)
+ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0 \
+  -p image_size:=&quot;[320,240]&quot; -p time_per_frame:=&quot;[1,10]&quot; -p image_raw.jpeg_quality:=60
+</code></pre>
+<h4>2. ฝั่งคอม: ทุก terminal</h4>
+<pre><code class="language-bash">export ROBOT_IP=&lt;ROBOT_IP&gt;          # เช่น 192.168.0.100
+source ~/Perception_Final/env.sh
+# ต้องได้ ROBOT OK (odom ~20 Hz, scan ~5 Hz, delay &lt; 0.5 s, torque ON)
+python3 ~/Perception_Final/tools/check_robot.py --camera
+</code></pre>
+<h4>3. ตรวจกล้องและ calibration (หุ่นไม่วิ่ง)</h4>
+<pre><code class="language-bash">~/Perception_Final/tools/check_fusion.sh
+</code></pre>
+<p>หน้าต่างแสดงเส้นระยะบนพื้น (0.5–2 m), จุด LiDAR และกรอบ YOLO พร้อมระยะ — วางขวดที่ระยะที่รู้ค่า แล้วดูว่า
+<code>/fusion/objects</code> ได้ระยะถูก จุด LiDAR ต้องพาดผ่านวัตถุที่สูงประมาณ 17 cm; ปรับค่า <code>cam_*</code> ใน
+<code>config/fusion.yaml</code> (ไม่ต้อง build ใหม่)</p>
+<h4>4. การทดลองตามแผน (LiDAR vs Fusion)</h4>
+<pre><code class="language-bash">STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
+STEPS=&quot;3 4&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ขวา→ซ้าย
+STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ้าย→ขวา
+</code></pre>
+<p>แต่ละ step = 5 รอบ (Enter เริ่มทีละรอบ, คนเดินเมื่อขึ้น <strong>GO</strong>); สคริปต์เปิด Nav2 (MPPI) + fusion (เฉพาะ step คู่)
++ RViz + อัด bag เอง; ผลอยู่ที่ <code>results/fusion_&lt;วันเวลา&gt;/</code> และ <code>bags/fusion_&lt;วันเวลา&gt;/</code>
+ตัวเลือก: <code>RVIZ=false</code>, <code>RELAY=false</code></p>
+<p><strong>สาธิตด้วยคำสั่งเดียว (ไม่ผ่านสคริปต์ทดลอง)</strong> — ใช้ค่าเดียวกับการทดลอง แล้วส่ง goal เองใน RViz ("2D Goal Pose"):</p>
+<pre><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
+ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่างเดียว (ไว้เปรียบเทียบ)
+</code></pre>
+<p>ตรวจกล้อง/fusion โดยหุ่นไม่วิ่ง: <code>ros2 launch perception_final check_fusion.launch.py</code> (หรือ <code>tools/check_fusion.sh</code>)</p>
+<h4>5. วิเคราะห์ผล</h4>
+<pre><code class="language-bash">cd ~/Perception_Final
+python3 tools/analyze_fusion.py bags/fusion_&lt;วันเวลา&gt;   # วิเคราะห์จาก bag
+python3 tools/report_stats.py         # สถิติ + กราฟในรายงาน
+python3 tools/arch_diagram.py         # แผนภาพ architecture (SVG/PNG)
+python3 tools/build_code_appendix.py  # ภาคผนวก ก + ค ของรายงาน (ต้องมี pip markdown)
+tools/build_report_pdf.sh             # รายงาน PDF/DOCX (หน้า architecture เป็น A3)
+</code></pre>
+<h4>6. ปิดระบบและเก็บหุ่น</h4>
+<ol>
+<li>คอม: Ctrl+C ทุก terminal (<code>run_fusion.sh</code>, <code>check_fusion.sh</code>, Nav2)</li>
+<li>หุ่น: Ctrl+C ที่ bringup (R1) และกล้อง (R2)</li>
+<li><strong>สั่งปิด Pi ก่อนตัดไฟ</strong> (ป้องกัน SD card เสีย): <code>sudo shutdown -h now</code> แล้วรอไฟเขียวบน Pi หยุดกะพริบ ~10–20 s</li>
+<li>ปิดสวิตช์ OpenCR แล้วถอดแบตเตอรี่ (อย่าเก็บแบต LiPo ทิ้งไว้ต่อกับหุ่น)</li>
+</ol>
+
 <h2 style="page-break-before:always">อภิธานศัพท์</h2>
 <table width="100%" border="1" cellpadding="3"><tr><th>คำศัพท์</th><th>ความหมาย</th></tr>
 <tr><td class="l"><b>AMCL</b></td><td class="l">Adaptive Monte Carlo Localization: หาตำแหน่งหุ่นบนแผนที่ด้วยการสุ่มจุดเดาจำนวนมาก (particle) แล้วเทียบกับ LiDAR</td></tr>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Rebuild 'Appendix A: code explanation' inside report/fusion_report.html from docs/CODE_EXPLAINED.md,
+"""Rebuild 'Appendix A: code explanation' (from docs/CODE_EXPLAINED.md) and 'Appendix C: install + run'
+(from README.md) inside report/fusion_report.html,
 and regenerate report/code_explained.html. Needs the `markdown` package."""
 import re
 import markdown
@@ -10,6 +11,7 @@ MD = ROOT / 'docs/CODE_EXPLAINED.md'
 REPORT = ROOT / 'report/fusion_report.html'
 START = '<h2 style="page-break-before:always">ภาคผนวก ก: อธิบายโค้ดแบบละเอียด</h2>'
 END = '<h2 style="page-break-before:always">ภาคผนวก ข:'
+START_C = '<h2 style="page-break-before:always">ภาคผนวก ค: ติดตั้งและวิธีรัน</h2>'
 
 
 def normalize(md):
@@ -53,8 +55,24 @@ def main():
     body = re.sub(r'<h3>(\d+)\.(\d+) (.*?)</h3>', r'<h4>ก.\1.\2 \3</h4>', body)
     body = re.sub(r'<h2>(\d+)\. (.*?)</h2>', r'<h3>ก.\1 \2</h3>', body)
     i, j = report.index(START), report.index(END)
-    REPORT.write_text(report[:i] + START + '\n' + body + '\n' + report[j:])
-    print('appendix rebuilt')
+    report = report[:i] + START + '\n' + body + '\n' + report[j:]
+
+    # appendix C: install + run, copied from README.md (single source of truth)
+    readme = (ROOT / 'README.md').read_text()
+    c = readme[readme.index('## ติดตั้ง'):readme.index('## แผนที่ไฟล์')]
+    c = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', c)          # links -> plain text
+    cbody = to_html(c).replace('<hr />', '')
+    n = iter(range(1, 100))
+    cbody = re.sub(r'<h2>(.*?)</h2>', lambda m: f'<h3>ค.{next(n)} {m.group(1)}</h3>', cbody)
+    cbody = re.sub(r'<h3>(\d+)\. (.*?)</h3>', r'<h4>\1. \2</h4>', cbody)
+    gl = '<h2 style="page-break-before:always">อภิธานศัพท์</h2>'
+    if START_C in report:
+        k = report.index(START_C)
+        report = report[:k] + report[report.index(gl):]
+    k = report.index(gl)
+    report = report[:k] + START_C + '\n' + cbody + '\n' + report[k:]
+    REPORT.write_text(report)
+    print('appendix A and C rebuilt')
 
 
 if __name__ == '__main__':

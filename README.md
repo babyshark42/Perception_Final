@@ -234,15 +234,17 @@ ssh ubuntu@<ROBOT_IP>
 #   ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"
 export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
 ros2 launch turtlebot3_bringup robot.launch.py                 # terminal R1: LiDAR + มอเตอร์ + odom
+# terminal R2: กล้อง (เฉพาะ fusion)
 ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0 \
-  -p image_size:="[320,240]" -p time_per_frame:="[1,10]" -p image_raw.jpeg_quality:=60   # R2: กล้อง (เฉพาะ fusion)
+  -p image_size:="[320,240]" -p time_per_frame:="[1,10]" -p image_raw.jpeg_quality:=60
 ```
 
 ### 2. ฝั่งคอม: ทุก terminal
 ```bash
 export ROBOT_IP=<ROBOT_IP>          # เช่น 192.168.0.100
 source ~/Perception_Final/env.sh
-python3 ~/Perception_Final/tools/check_robot.py --camera     # ต้องได้ ROBOT OK (odom ~20 Hz, scan ~5 Hz, delay < 0.5 s, torque ON)
+# ต้องได้ ROBOT OK (odom ~20 Hz, scan ~5 Hz, delay < 0.5 s, torque ON)
+python3 ~/Perception_Final/tools/check_robot.py --camera
 ```
 
 ### 3. ตรวจกล้องและ calibration (หุ่นไม่วิ่ง)
@@ -272,11 +274,12 @@ ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่�
 
 ### 5. วิเคราะห์ผล
 ```bash
-python3 ~/Perception_Final/tools/analyze_fusion.py ~/Perception_Final/bags/fusion_<วันเวลา>   # จาก bag
-python3 ~/Perception_Final/tools/report_stats.py                                            # สถิติ + กราฟในรายงาน
-python3 ~/Perception_Final/tools/arch_diagram.py                                            # แผนภาพ architecture (SVG/PNG)
-python3 ~/Perception_Final/tools/build_code_appendix.py                                     # ภาคผนวก ก จาก docs/CODE_EXPLAINED.md (ต้องมี pip markdown)
-~/Perception_Final/tools/build_report_pdf.sh                                                # รายงาน PDF/DOCX (หน้า architecture เป็น A3)
+cd ~/Perception_Final
+python3 tools/analyze_fusion.py bags/fusion_<วันเวลา>   # วิเคราะห์จาก bag
+python3 tools/report_stats.py         # สถิติ + กราฟในรายงาน
+python3 tools/arch_diagram.py         # แผนภาพ architecture (SVG/PNG)
+python3 tools/build_code_appendix.py  # ภาคผนวก ก + ค ของรายงาน (ต้องมี pip markdown)
+tools/build_report_pdf.sh             # รายงาน PDF/DOCX (หน้า architecture เป็น A3)
 ```
 
 ### 6. ปิดระบบและเก็บหุ่น
@@ -336,4 +339,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.1-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.1-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.2-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.2-submit)
