@@ -38,8 +38,8 @@ fusion_node:
     cam_y: 0.04                         # measured 8 Dec: lens 4 cm LEFT of the robot centre line
     cam_z: 0.12                         # measured 8 Dec: lens 12 cm above the floor (was a 0.20 guess)
     cam_roll: 0.0
-    cam_pitch: 0.0
-    cam_yaw: 0.0
+    cam_pitch: -0.14                    # ~8 deg UP (negative = up): corridor end wall (LiDAR 3.06 m) in the image, 8 Dec
+    cam_yaw: 0.14                       # ~8 deg LEFT: LiDAR dots vs end-wall corner in the image, 8 Dec
     lidar_x: -0.032                     # base_scan in base_link (TurtleBot3 burger URDF)
     lidar_y: 0.0
     lidar_z: 0.172
