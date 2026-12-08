@@ -32,10 +32,72 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
                                              Nav2 (AMCL + MPPI), costmap = map + LiDAR + fusion_layer ─► /cmd_vel ─► หุ่น
 ```
 
-## ผลโดยย่อ (หุ่นจริง, 5 รอบต่อกรณี, MPPI)
+## ผลการทดลอง (หุ่นจริง, 5 รอบต่อกรณี, Nav2 MPPI, 8 ธ.ค. 2569)
 
-| กรณี | LiDAR: สำเร็จ / median เวลา | Fusion: สำเร็จ / median เวลา | Mann-Whitney p (เวลา) |
-|---|---|---|---|
+### ตารางรวม
+| กรณี | โหมด | สำเร็จ | เวลาเฉลี่ย (s) | median (s) | min_front เฉลี่ย (m) | min_all เฉลี่ย (m) | หยุดรวม | recovery รวม | YOLO |
+|---|---|---|---|---|---|---|---|---|---|
+| ขวดใส | LiDAR | 4/5 | 35.4 | 35.5 | 0.265 | 0.145 | 0 | 16 | — |
+| ขวดใส | Fusion | 5/5 | 58.7 | 50.9 | 0.291 | 0.164 | 5 | 14 | CPU ~2 Hz |
+| คนเดิน ขวา→ซ้าย | LiDAR | 5/5 | 39.7 | 39.2 | 0.206 | 0.152 | 7 | 6 | — |
+| คนเดิน ขวา→ซ้าย | Fusion | 5/5 | 52.9 | 52.4 | 0.227 | 0.174 | 11 | 15 | CPU ~2 Hz |
+| คนเดิน ซ้าย→ขวา | LiDAR | 5/5 | 50.6* | 38.4 | 0.224 | 0.166 | 6 | 5 | — |
+| คนเดิน ซ้าย→ขวา | Fusion | 5/5 | 45.5 | 41.6 | 0.169 | 0.157 | 6 | 12 | CPU 2.4 Hz |
+| ขวดใส (หลังปรับปรุง) | Fusion | 1/1 | 83.3 | — | 0.237 | 0.123 | 0 | 3 | GPU 23.5 Hz |
+
+\* รอบ 2 ใช้ 102 s (ผู้ทดลองบันทึก: ถึงจุดแล้วแต่คำสั่งไม่หยุด); LiDAR ขวดใส รอบ 2 ABORTED;
+ผู้ทดลองไม่พบการชนในทุกกรณี — ข้อมูลรายรอบอยู่ในภาคผนวกของ[รายงาน](report/fusion_report.pdf) และ `results/*/summary.csv`
+
+### การวิเคราะห์ทางสถิติ
+ใช้ **Mann-Whitney U test** (two-sided, exact) เทียบ LiDAR กับ Fusion ในแต่ละกรณี — เลือกเพราะ n = 5 ต่อกลุ่ม
+ไม่ควรสมมติการกระจายแบบปกติ จึงใช้ลำดับ (rank) ซึ่งทนต่อรอบผิดปกติ; เวลาใช้เฉพาะรอบที่สำเร็จ
+(สคริปต์: [`tools/report_stats.py`](tools/report_stats.py), ผล: [`report/fusion_stats.csv`](report/fusion_stats.csv))
+
+| กรณี | ตัวชี้วัด | LiDAR mean ± SD | LiDAR median | Fusion mean ± SD | Fusion median | p | แปลผล (α = 0.05) |
+|---|---|---|---|---|---|---|---|
+| ขวดใส | เวลา (s) | 35.4 ± 0.6 (n=4) | 35.5 | 58.7 ± 19.9 (n=5) | 50.9 | 0.016 | **ต่างอย่างมีนัยสำคัญ** |
+| ขวดใส | min_front (m) | 0.265 ± 0.119 (n=5) | 0.262 | 0.291 ± 0.018 (n=5) | 0.299 | 0.841 | ไม่พบความต่าง |
+| ขวดใส | recovery/รอบ | 3.2 ± 7.2 (n=5) | 0.0 | 2.8 ± 4.1 (n=5) | 1.0 | 0.310 | ไม่พบความต่าง |
+| คนเดิน ขวา→ซ้าย | เวลา (s) | 39.7 ± 1.5 (n=5) | 39.2 | 52.9 ± 6.5 (n=5) | 52.4 | 0.008 | **ต่างอย่างมีนัยสำคัญ** |
+| คนเดิน ขวา→ซ้าย | min_front (m) | 0.206 ± 0.062 (n=5) | 0.176 | 0.227 ± 0.043 (n=5) | 0.218 | 0.421 | ไม่พบความต่าง |
+| คนเดิน ขวา→ซ้าย | recovery/รอบ | 1.2 ± 1.6 (n=5) | 0.0 | 3.0 ± 2.5 (n=5) | 2.0 | 0.222 | ไม่พบความต่าง |
+| คนเดิน ซ้าย→ขวา | เวลา (s) | 50.6 ± 29.0 (n=5) | 38.4 | 45.5 ± 7.4 (n=5) | 41.6 | 0.151 | ไม่พบความต่าง |
+| คนเดิน ซ้าย→ขวา | min_front (m) | 0.224 ± 0.020 (n=5) | 0.219 | 0.169 ± 0.028 (n=5) | 0.165 | 0.008 | **ต่างอย่างมีนัยสำคัญ** |
+| คนเดิน ซ้าย→ขวา | recovery/รอบ | 1.0 ± 2.2 (n=5) | 0.0 | 2.4 ± 1.7 (n=5) | 2.0 | 0.151 | ไม่พบความต่าง |
+
+**สรุป:** fusion ช้ากว่าอย่างมีนัยสำคัญในกรณีขวดใสและคนเดินขวา→ซ้าย; คนเดินซ้าย→ขวา fusion เข้าใกล้คนมากกว่า
+(ทั้งที่ควรเว้นระยะมากกว่า — สอดคล้องกับ YOLO บน CPU ที่ได้แค่ 2.4 Hz จน fusion แทบไม่เห็นคน); recovery ไม่ต่างอย่างมีนัยสำคัญ
+**ข้อจำกัด:** n = 5 ต่อกลุ่ม (p ต่ำสุดที่เป็นไปได้ = 0.008), ทดสอบ 9 คู่จึงอาจมีผลบวกลวงได้บ้าง, "ไม่พบความต่าง" ≠ "เหมือนกัน"
+
+### กราฟ
+**ผลทุกรอบ** (จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = ไม่สำเร็จ)
+![metrics](report/figures/fusion_metrics.png)
+
+**ระยะที่วิ่งได้หลังส่ง goal** — LiDAR ออกตัวทันที, fusion หลายรอบค้างที่ ~0.2 m นาน 15–40 s (สิ่งกีดขวางผี)
+![progress](report/figures/fusion_progress.png)
+
+**เส้นทางในแผนที่ กรณีขวดใส**
+![paths](report/figures/fusion_paths.png)
+
+**ความเร็ว YOLO** — บน CPU ระหว่างวิ่งเหลือ 2.4 Hz, ย้ายไป GPU ได้ 23.5 Hz
+![yolo](report/figures/fusion_yolo_rate.png)
+
+**การ calibrate กล้อง** — (a) ค่าเดา: ขวดกลางทางไปอยู่ขอบขวาของภาพ (b) หลัง calibrate: ขวดใส 1.20 m วัดได้ 1.23 m, มุม 0°
+(c) ขวดทึบเยื้องซ้าย: LiDAR ยิงโดน แต่กรอบ YOLO ไม่ถึงก้นขวด ทำให้ระยะจากกล้องคลาด
+![calib](report/figures/fusion_calib.png)
+
+### ข้อดีข้อด้อย (สรุปจากข้อมูล)
+| หัวข้อ | LiDAR อย่างเดียว | Camera-LiDAR Fusion |
+|---|---|---|
+| วัตถุใส / เตี้ย | ❌ ไม่เห็น (ขวดใสโปร่งต่อ laser) | ✅ เห็นจากกล้อง — แต่เฉพาะเมื่อพื้นหลังมี contrast; หน้าผนังขาว YOLO ไม่เห็นเลย |
+| รู้ชนิดวัตถุ | ❌ | ✅ เว้นระยะจากคนมากกว่า (+0.25 m) |
+| ความแม่นของระยะ | ✅ ระดับ cm | ⚠️ ระยะจากกล้องขึ้นกับ calibration และขอบล่างของกรอบ YOLO |
+| ความน่าเชื่อถือ | ✅ ไม่มีของผี, ผลสม่ำเสมอ | ❌ false positive → หุ่นค้าง/หมุน (ช้ากว่า 13–23 s อย่างมีนัยสำคัญ) |
+| มุมมอง | ✅ 360° | ⚠️ ~48° ด้านหน้า |
+| ทรัพยากร | ✅ เบา | ❌ ภาพ 30 fps ผ่าน WiFi, ต้องใช้ GPU |
+| การติดตั้ง | ✅ ใช้ได้ทันที | ❌ ต้อง calibrate กล้อง (6 ค่า + intrinsic) |
+
+---|---|---|---|
 | ขวดใส | 4/5 / 35.5 s | 5/5 / 50.9 s | 0.016 |
 | คนเดินขวาไปซ้าย | 5/5 / 39.2 s | 5/5 / 52.4 s | 0.008 |
 | คนเดินซ้ายไปขวา | 5/5 / 38.4 s | 5/5 / 41.6 s | 0.151 |
@@ -44,6 +106,47 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
 ระหว่างวิ่ง (ย้ายไป GPU แล้วได้ 23.5 Hz) — รายละเอียดและข้อจำกัดอยู่ใน[รายงาน](report/fusion_report.pdf)
 
 ![progress](report/figures/fusion_progress.png)
+
+---
+
+## อธิบายโค้ด
+
+ฉบับเต็ม (ทุก node, สมการ, เลขบรรทัด, อภิธานศัพท์): [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) ([PDF](report/code_explained.pdf))
+
+### โมดูล
+| โฟลเดอร์ (`ws/src/perception_final/perception_final/`) | หน้าที่ |
+|---|---|
+| `vision/image_rotate_node.py` | รับภาพ JPEG จากหุ่น (ประหยัด WiFi) → decode + หมุน 90° → `/camera/image_raw` + `camera_info` |
+| `vision/yolo_tracker_node.py` | YOLOv8n + ByteTrack → `/detections` (class, score, bbox, track id); `device: '0'` = GPU |
+| `perception/fusion_geometry.py` | คณิตศาสตร์ล้วน (ไม่มี ROS, unit-test ได้): transform, pinhole projection, ground-plane, virtual scan |
+| `perception/fusion_node.py` | **หัวใจ:** รวม detection + LiDAR → `/fusion/scan`, `/fusion/objects`, `/fusion/markers` |
+| `perception/fusion_view_node.py` | วาดเส้นระยะบนพื้น, จุด LiDAR, กรอบ YOLO ลงภาพ → ใช้ตรวจ calibration |
+| `localization/scan_fix_node.py` | แก้มุม LiDAR 1.8° → `/scan_fixed` |
+| `localization/robot_relay_node.py` | รับ `/odom` `/tf` จากหุ่นครั้งเดียวแล้วแจกในเครื่อง (ลดภาระ Pi) |
+| `localization/ekf_node.py`, `control/drive_controller_node.py` | EKF (ล้อ + gyro) และ PID ให้หุ่นหมุนตามคำสั่งจริง |
+| `experiment/experiment_runner_node.py` | ส่ง goal ซ้ำ, จับเวลา, สัญญาณ GO ให้คนเดิน, บันทึก `summary.csv` |
+
+### ขั้นตอนใน `fusion_node` (ต่อ 1 detection)
+1. **กรอง** class ที่สนใจ (bottle, person, cup, chair, …) และ score ≥ 0.35
+2. **จุดแตะพื้นจากกล้อง** (`ground_point`) — ยิงรังสีจากกล้องผ่านพิกเซลกึ่งกลางขอบล่างของกรอบไปตัดพื้น z = 0:
+   ```
+   d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศรังสีใน frame กล้อง
+   d     = R · d_cam                          หมุนเข้า frame หุ่น (R จาก cam_roll/pitch/yaw)
+   p     = c + s·d ,  s = −c_z / d_z          จุดตัดพื้น (c = ตำแหน่งกล้อง, c_z = ความสูง)
+   ```
+3. **จุด LiDAR ในกรอบ** (`lidar_points_in_box`) — project ทุกจุดด้วย pinhole `u = fx·x/z + cx`, `v = fy·y/z + cy`
+4. **ตัดพื้นหลัง** — จุดที่ไกลกว่า `ระยะจุดแตะพื้น + max(0.30 m, 30%)` คือของที่อยู่หลังวัตถุ (เช่น ผนังที่มองทะลุขวดใส)
+5. **เลือกแหล่งระยะ** — เหลือจุด LiDAR ≥ 3 → ใช้ผิวหน้า (percentile 20) `source = lidar`; ไม่พอ → ใช้จุดแตะพื้น `source = camera`
+6. **รัศมีตาม class** — ขวด 0.04 m, คน 0.20 + social margin 0.25 m
+7. **Virtual LaserScan** (10 Hz) — มุมที่วัตถุบังได้ระยะผิวหน้า มุมอื่นในมุมมองกล้องเป็น +inf (ให้ Nav2 ล้าง costmap ได้); เก็บวัตถุไว้ 0.4 s
+
+### ทำไมต้องเป็น costmap layer แยก (`config/nav2/fusion_layer.yaml`)
+ถ้าใส่ `/fusion/scan` ใน `obstacle_layer` เดียวกับ LiDAR รังสี LiDAR ที่ทะลุขวดใสจะ **raytrace clear** ช่องที่ fusion mark ไว้ทันที
+จึงแยกเป็น `fusion_layer` (`inf_is_valid: true`, `raytrace_min_range: 0.6` ไม่ลบวัตถุใกล้ที่หลุดจากมุมกล้องไปแล้ว)
+
+### ค่าที่ปรับได้ (`config/fusion.yaml`, ไม่ต้อง build ใหม่)
+`cam_x/y/z/roll/pitch/yaw` (ตำแหน่ง-มุมกล้อง), `classes`, `radius_<class>`, `person_margin`, `min_score`, `min_lidar_points`,
+`background_gap/ratio`, `ground_max_range` (2 m), `hold_time`, และของ YOLO: `model`, `conf`, `imgsz`, `device`
 
 ---
 
@@ -145,4 +248,4 @@ maps/                             แผนที่สนาม L-field
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.1-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.1-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v1.2-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.2-submit)
