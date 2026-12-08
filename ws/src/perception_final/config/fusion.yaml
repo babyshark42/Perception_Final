@@ -19,7 +19,7 @@ yolo_tracker_node:
     model: /home/art/Perception_Week10/detector_test/yolov8n.pt
     conf: 0.35                          # low enough to catch a small clear bottle
     imgsz: 640                          # upscale the 240x320 image: small objects are found better
-    device: cpu                         # '0' = CUDA GPU
+    device: '0'                         # CUDA GPU (GTX 960M): 31 fps vs 2.4 fps on the busy CPU during runs (8 Dec)
     track: true
     tracker: bytetrack.yaml
     classes: [bottle, person, cup, chair, backpack, suitcase]

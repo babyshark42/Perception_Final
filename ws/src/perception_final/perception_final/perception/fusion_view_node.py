@@ -18,6 +18,7 @@ Parameters: the same mount parameters as fusion_node (config/fusion.yaml) + show
 """
 import json
 import math
+import time
 
 import cv2
 import numpy as np
@@ -42,6 +43,7 @@ class FusionViewNode(Node):
                      ('lidar_y', 0.0), ('lidar_z', 0.172), ('hfov_deg', 48.5)):
             p(k, v)
         p('show_window', True)
+        p('max_rate', 5.0)       # [Hz] draw at most this often: 30 fps drawing cost CPU Nav2 needed (8 Dec)
         p('scan_topic', '/scan_fixed')
         g = lambda n: self.get_parameter(n).value  # noqa: E731
         self.g = g
@@ -51,6 +53,7 @@ class FusionViewNode(Node):
         self.lidar_off = np.array([g('lidar_x'), g('lidar_y'), g('lidar_z')])
         self.bridge = CvBridge()
         self.K = None
+        self.last_draw = 0.0
         self.scan = None
         self.dets = []
         self.objs = []
@@ -74,6 +77,10 @@ class FusionViewNode(Node):
         return u, v, z
 
     def _on_image(self, msg):
+        now = time.time()
+        if now - self.last_draw < 1.0 / max(self.g('max_rate'), 0.1):
+            return
+        self.last_draw = now
         img = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
         h, w = img.shape[:2]
         if self.K is None:
