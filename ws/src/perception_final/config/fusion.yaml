@@ -34,9 +34,9 @@ fusion_node:
     base_frame: base_link
     # camera mount relative to base_link — MEASURE ON THE ROBOT
     #   cam_z = lens height above the floor, cam_pitch > 0 = looking down
-    cam_x: 0.05
-    cam_y: 0.0
-    cam_z: 0.20
+    cam_x: 0.068                        # measured 8 Dec: lens 10 cm in front of the LiDAR (lidar_x -0.032)
+    cam_y: 0.04                         # measured 8 Dec: lens 4 cm LEFT of the robot centre line
+    cam_z: 0.12                         # measured 8 Dec: lens 12 cm above the floor (was a 0.20 guess)
     cam_roll: 0.0
     cam_pitch: 0.0
     cam_yaw: 0.0
