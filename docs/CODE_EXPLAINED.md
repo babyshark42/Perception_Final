@@ -148,7 +148,7 @@ pitch และ yaw หาจากขวดที่วางรู้ตำแ
 
 ### 4.1 `localization/scan_fix_node.py`
 LiDAR ติดตั้งเอียงไปทางซ้าย 1.8° (วัดใน Week 8) node นี้เลื่อน `angle_min` และ `angle_max` ของทุก scan ไป +1.8° แล้วส่งเป็น `/scan_fixed`
-ทุก node (AMCL, costmap, fusion) จึงใช้ `/scan_fixed` ทำให้หุ่นไม่วิ่งเฉ
+ทุก node (AMCL, costmap, fusion) จึงใช้ `/scan_fixed` ทำให้หุ่นไม่วิ่งเฉียง
 
 ### 4.2 `localization/robot_relay_node.py`
 ใน ROS 2 subscriber แต่ละตัวได้สำเนาข้อมูลแยกกัน ถ้าบน PC มีประมาณ 12 node ที่ฟัง `/tf` ของหุ่น Pi ต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง (เรียกว่า DDS fan-out)

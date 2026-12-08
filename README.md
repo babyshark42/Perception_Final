@@ -258,8 +258,8 @@ python3 ~/Perception_Final/tools/report_stats.py                                
 ### ส่งงาน (อ่านตรงนี้ก่อน)
 | ต้องการ | ไฟล์ |
 |---|---|
-| รายงานฉบับเต็ม | [`report/fusion_report.pdf`](report/fusion_report.pdf) (มี `.docx`, `.html`) |
-| อธิบายโค้ด | [`report/code_explained.pdf`](report/code_explained.pdf), ต้นฉบับ [`docs/CODE_EXPLAINED.md`](docs/CODE_EXPLAINED.md) |
+| **รายงานฉบับเต็ม (ไฟล์เดียว: รวมอธิบายโค้ดเป็นภาคผนวก ก)** | [`report/fusion_report.pdf`](report/fusion_report.pdf) (มี `.docx`, `.html`) |
+| อธิบายโค้ด (แยกไฟล์) | [`report/code_explained.pdf`](report/code_explained.pdf), ต้นฉบับ [`docs/CODE_EXPLAINED.md`](docs/CODE_EXPLAINED.md) |
 | แผนภาพ system architecture | [`docs/architecture/`](docs/architecture/) (`.png`, `.svg`, `.dot`) |
 | ปัญหาที่พบ ข้อ 1–33 | [`docs/PROBLEMS.md`](docs/PROBLEMS.md) |
 | กราฟทั้งหมดในรายงาน | [`report/figures/`](report/figures/) |
@@ -302,4 +302,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.7-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.7-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v1.8-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.8-submit)
