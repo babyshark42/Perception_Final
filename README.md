@@ -42,20 +42,38 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
 
 ภาพรวมแบบย่อ (เรียงตามลำดับการทำงาน): [`docs/architecture/overview.png`](docs/architecture/overview.png)
 
-**จำนวน** (นับจาก `ros2 node list` / `ros2 topic list` ตอนรันโหมด fusion ครบทุกส่วน: navigation + fusion + experiment_runner)
+**หน้าที่ของแต่ละ node** (รวม 30 node: บนหุ่น 4, เขียนเอง 9, Nav2 15 (นับจากไฟล์ launch), TF คงที่ 2 — การเชื่อมต่อด้วย topic/service/action ดูได้จากแผนภาพด้านบน)
 
-| | จำนวน | รายละเอียด |
+| กลุ่ม | Node | หน้าที่ |
 |---|---|---|
-| Node บนหุ่น | 4 | `turtlebot3_node`, `robot_state_publisher`, `hlds_laser_publisher`, `v4l2_camera` (executable `v4l2_camera_node`) |
-| Node บนคอม: เขียนเอง | 9 | `robot_relay`, `scan_fix_node`, `ekf_node`, `drive_controller`, `image_rotate_node`, `yolo_tracker_node`, `fusion_node`, `fusion_view_node`, `experiment_runner` |
-| Node บนคอม: Nav2 | 14 | `map_server`, `amcl`, `bt_navigator` (+2 node ย่อย), `planner_server`, `controller_server`, `global_costmap`, `local_costmap`, `smoother_server`, `behavior_server`, `velocity_smoother`, `waypoint_follower`, `lifecycle_manager` ×2 |
-| Node บนคอม: TF คงที่ | 2 | `tf_camera_mount` (base_link→camera_link จาก `cam_*`), `tf_camera_optical` |
-| **รวม node** | **29** | (ไม่นับ `transform_listener_impl_*` ที่ tf2 สร้างเอง) |
-| Topic ข้อมูลหลัก | 35 | sensor, TF, cmd_vel, detection, fusion, plan, map, … |
-| Topic ภายใน costmap | 12 | `/global_costmap/*`, `/local_costmap/*` (costmap, footprint, updates) |
-| Topic ระบบ | 10 | `/rosout`, `/parameter_events`, `/bond`, `/diagnostics`, `*/transition_event` |
-| **รวม topic** | **57** | |
-| Action หลัก | 4 | `navigate_to_pose` (runner → bt_navigator), `compute_path_to_pose`, `follow_path`, `spin`/`backup` |
+| บนหุ่น (Raspberry Pi) | `turtlebot3_node` | คุยกับบอร์ด OpenCR: รับ /cmd_vel ไปขับมอเตอร์, ส่ง /odom (encoder), /imu, /joint_states, service /motor_power |
+|  | `robot_state_publisher` | ส่ง TF ของชิ้นส่วนหุ่นตาม URDF (base_link → base_scan ฯลฯ) |
+|  | `hlds_laser_publisher` | driver ของ LiDAR LDS-01 → /scan 360° 5 Hz |
+|  | `v4l2_camera` | driver กล้อง USB → /image_raw/compressed (JPEG 320×240) + /camera_info |
+| เขียนเอง (perception_final) | `robot_relay` | รับ /odom, /tf, /tf_static จากหุ่นครั้งเดียวแล้วแจกในคอมเป็น /odom_pc, /tf_pc (แก้ DDS fan-out) |
+|  | `scan_fix_node` | แก้มุม LiDAR ที่ติดเอียง 1.8° : /scan → /scan_fixed |
+|  | `ekf_node` | EKF รวมความเร็วล้อ + gyro → /ekf/odom (อัตราหมุนที่แม่นกว่า encoder) |
+|  | `drive_controller` | PID แก้อัตราหมุนให้ตรงคำสั่งของ Nav2: /cmd_vel_auto → /cmd_vel |
+|  | `image_rotate_node` | decode JPEG + หมุนภาพ 90° + ปรับ camera_info → /camera/image_raw |
+|  | `yolo_tracker_node` | YOLOv8n + ByteTrack บน GPU → /detections (กรอบ, class, score, track id) |
+|  | `fusion_node ★` | รวมกรอบ YOLO กับจุด LiDAR (หรือ ground-plane) → ตำแหน่งวัตถุ → /fusion/scan ให้ costmap, /fusion/objects, /fusion/markers |
+|  | `fusion_view_node` | วาดภาพตรวจ calibration (เส้นระยะพื้น, จุด LiDAR, กรอบ) → /fusion/debug_image |
+|  | `experiment_runner` | ส่ง goal (action navigate_to_pose), สัญญาณ GO ให้คนเดิน, จับเวลา/วัดระยะ → summary.csv |
+| Nav2 | `map_server` | โหลดแผนที่ maps/l_field → /map |
+|  | `amcl` | particle filter หาตำแหน่งหุ่นบนแผนที่ → TF map→odom |
+|  | `bt_navigator (+2 node ย่อย)` | Behavior Tree รับ goal แล้วสั่งวางทาง → ตามทาง → recovery; node ย่อยคือ navigate_to_pose / navigate_through_poses |
+|  | `planner_server` | NavFn (Dijkstra) วางเส้นทางบน global costmap → /plan |
+|  | `smoother_server` | ทำเส้นทางให้เรียบ |
+|  | `controller_server` | MPPI คำนวณ (v, ω) 20 Hz ตามเส้นทางและหลบสิ่งกีดขวาง → /cmd_vel_nav |
+|  | `global_costmap / local_costmap` | ตารางราคาสิ่งกีดขวาง: static + LiDAR + fusion_layer + inflation (local 3×3 m, 2.5 cm) |
+|  | `behavior_server` | recovery: spin, backup, wait |
+|  | `velocity_smoother` | จำกัดความเร่ง: /cmd_vel_nav → /cmd_vel_auto |
+|  | `waypoint_follower` | วิ่งผ่านหลายจุด (เปิดไว้ตามมาตรฐาน ไม่ได้ใช้ในการทดลอง) |
+|  | `lifecycle_manager ×2` | เปิด node ของ localization และ navigation ตามลำดับ (configure → activate) |
+| TF คงที่ของกล้อง | `tf_camera_mount` | base_link → camera_link จากค่า cam_* ใน fusion.yaml |
+|  | `tf_camera_optical` | camera_link → camera_optical_frame (หมุนแกนเป็นมาตรฐานกล้อง) |
+
+Action หลัก: `navigate_to_pose` (runner → bt_navigator), `compute_path_to_pose`, `follow_path`, `spin`/`backup`
 
 **Topic สำคัญของ fusion**
 
@@ -340,4 +358,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.4-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.4-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.5-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.5-submit)

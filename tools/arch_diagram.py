@@ -61,7 +61,7 @@ NODES = [
               ('/scan_fixed', 'sensor_msgs/LaserScan'), ('/detections', 'vision_msgs/Detection2DArray'),
               ('/fusion/objects', 'std_msgs/String')]),
 
-    dict(id='nav2', file='Nav2 (nav2_bringup, MPPI)', name='14 nodes: /bt_navigator, /controller_server, /amcl, ...', col=4,
+    dict(id='nav2', file='Nav2 (nav2_bringup, MPPI)', name='15 nodes: /bt_navigator, /controller_server, /amcl, ...', col=4,
          pub=[('/cmd_vel_auto', 'geometry_msgs/Twist'), ('/plan', 'nav_msgs/Path'), ('/map', 'nav_msgs/OccupancyGrid')],
          sub=[('/scan_fixed', 'sensor_msgs/LaserScan'), ('/fusion/scan', 'sensor_msgs/LaserScan'),
               ('/odom_pc', 'nav_msgs/Odometry'), ('/tf_pc', 'tf2_msgs/TFMessage'), ('/tf_static_pc', 'tf2_msgs/TFMessage'),

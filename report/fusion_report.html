@@ -66,19 +66,36 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 เส้นเขียว = topic จาก publisher ไป subscriber, เส้นส้ม = service, เส้นประส้ม = action, การ์ดกรอบส้ม = fusion_node
 (ใน PDF หน้านี้เป็นกระดาษ A3 แนวนอน; ไฟล์ขยายได้: <code>docs/architecture/system_architecture.svg</code>)</p>
 </div>
-<h3>2.2.1 จำนวน node และ topic</h3>
-<p>นับจาก <code>ros2 node list</code> / <code>ros2 topic list</code> ขณะรันโหมด fusion ครบ (navigation + fusion + experiment_runner); node บนหุ่นนับจากคำสั่ง launch ฝั่งหุ่น</p>
+<h3>2.2.1 หน้าที่ของแต่ละ node</h3>
+<p>รวม 30 node: บนหุ่น 4, เขียนเอง 9, Nav2 15 (นับจากไฟล์ launch), TF คงที่ 2 — การเชื่อมต่อด้วย topic/service/action ดูได้จากรูปที่ 1</p>
 <table width="100%" border="1" cellpadding="3">
-<tr><th>กลุ่ม</th><th>จำนวน</th><th>รายชื่อ</th></tr>
-<tr><td class="l">Node บนหุ่น</td><td>4</td><td class="l"><code>turtlebot3_node</code>, <code>robot_state_publisher</code>, <code>hlds_laser_publisher</code>, <code>v4l2_camera</code></td></tr>
-<tr><td class="l">Node ที่เขียนเอง (perception_final)</td><td>9</td><td class="l"><code>robot_relay</code>, <code>scan_fix_node</code>, <code>ekf_node</code>, <code>drive_controller</code>, <code>image_rotate_node</code>, <code>yolo_tracker_node</code>, <code>fusion_node</code>, <code>fusion_view_node</code>, <code>experiment_runner</code></td></tr>
-<tr><td class="l">Node ของ Nav2</td><td>14</td><td class="l"><code>map_server</code>, <code>amcl</code>, <code>bt_navigator</code> (+2 node ย่อย), <code>planner_server</code>, <code>controller_server</code>, <code>global_costmap</code>, <code>local_costmap</code>, <code>smoother_server</code>, <code>behavior_server</code>, <code>velocity_smoother</code>, <code>waypoint_follower</code>, <code>lifecycle_manager</code> ×2</td></tr>
-<tr><td class="l">Node TF คงที่ของกล้อง</td><td>2</td><td class="l"><code>tf_camera_mount</code>, <code>tf_camera_optical</code></td></tr>
-<tr><th>รวม node</th><th>29</th><th class="l">ไม่นับ <code>transform_listener_impl_*</code> ที่ tf2 สร้างเอง</th></tr>
-<tr><td class="l">Topic ข้อมูลหลัก</td><td>35</td><td class="l">sensor, TF, cmd_vel, detections, fusion, plan, map</td></tr>
-<tr><td class="l">Topic ภายใน costmap</td><td>12</td><td class="l"><code>/global_costmap/*</code>, <code>/local_costmap/*</code></td></tr>
-<tr><td class="l">Topic ระบบ</td><td>10</td><td class="l"><code>/rosout</code>, <code>/parameter_events</code>, <code>/bond</code>, <code>/diagnostics</code>, <code>*/transition_event</code></td></tr>
-<tr><th>รวม topic</th><th>57</th><th></th></tr>
+<tr><th>กลุ่ม</th><th>Node</th><th>หน้าที่</th></tr>
+<tr><td class="l" rowspan="4">บนหุ่น (Raspberry Pi)</td><td class="l"><code>turtlebot3_node</code></td><td class="l">คุยกับบอร์ด OpenCR: รับ /cmd_vel ไปขับมอเตอร์, ส่ง /odom (encoder), /imu, /joint_states, service /motor_power</td></tr>
+<tr><td class="l"><code>robot_state_publisher</code></td><td class="l">ส่ง TF ของชิ้นส่วนหุ่นตาม URDF (base_link → base_scan ฯลฯ)</td></tr>
+<tr><td class="l"><code>hlds_laser_publisher</code></td><td class="l">driver ของ LiDAR LDS-01 → /scan 360° 5 Hz</td></tr>
+<tr><td class="l"><code>v4l2_camera</code></td><td class="l">driver กล้อง USB → /image_raw/compressed (JPEG 320×240) + /camera_info</td></tr>
+<tr><td class="l" rowspan="9">เขียนเอง (perception_final)</td><td class="l"><code>robot_relay</code></td><td class="l">รับ /odom, /tf, /tf_static จากหุ่นครั้งเดียวแล้วแจกในคอมเป็น /odom_pc, /tf_pc (แก้ DDS fan-out)</td></tr>
+<tr><td class="l"><code>scan_fix_node</code></td><td class="l">แก้มุม LiDAR ที่ติดเอียง 1.8° : /scan → /scan_fixed</td></tr>
+<tr><td class="l"><code>ekf_node</code></td><td class="l">EKF รวมความเร็วล้อ + gyro → /ekf/odom (อัตราหมุนที่แม่นกว่า encoder)</td></tr>
+<tr><td class="l"><code>drive_controller</code></td><td class="l">PID แก้อัตราหมุนให้ตรงคำสั่งของ Nav2: /cmd_vel_auto → /cmd_vel</td></tr>
+<tr><td class="l"><code>image_rotate_node</code></td><td class="l">decode JPEG + หมุนภาพ 90° + ปรับ camera_info → /camera/image_raw</td></tr>
+<tr><td class="l"><code>yolo_tracker_node</code></td><td class="l">YOLOv8n + ByteTrack บน GPU → /detections (กรอบ, class, score, track id)</td></tr>
+<tr><td class="l"><code>fusion_node ★</code></td><td class="l">รวมกรอบ YOLO กับจุด LiDAR (หรือ ground-plane) → ตำแหน่งวัตถุ → /fusion/scan ให้ costmap, /fusion/objects, /fusion/markers</td></tr>
+<tr><td class="l"><code>fusion_view_node</code></td><td class="l">วาดภาพตรวจ calibration (เส้นระยะพื้น, จุด LiDAR, กรอบ) → /fusion/debug_image</td></tr>
+<tr><td class="l"><code>experiment_runner</code></td><td class="l">ส่ง goal (action navigate_to_pose), สัญญาณ GO ให้คนเดิน, จับเวลา/วัดระยะ → summary.csv</td></tr>
+<tr><td class="l" rowspan="11">Nav2</td><td class="l"><code>map_server</code></td><td class="l">โหลดแผนที่ maps/l_field → /map</td></tr>
+<tr><td class="l"><code>amcl</code></td><td class="l">particle filter หาตำแหน่งหุ่นบนแผนที่ → TF map→odom</td></tr>
+<tr><td class="l"><code>bt_navigator (+2 node ย่อย)</code></td><td class="l">Behavior Tree รับ goal แล้วสั่งวางทาง → ตามทาง → recovery; node ย่อยคือ navigate_to_pose / navigate_through_poses</td></tr>
+<tr><td class="l"><code>planner_server</code></td><td class="l">NavFn (Dijkstra) วางเส้นทางบน global costmap → /plan</td></tr>
+<tr><td class="l"><code>smoother_server</code></td><td class="l">ทำเส้นทางให้เรียบ</td></tr>
+<tr><td class="l"><code>controller_server</code></td><td class="l">MPPI คำนวณ (v, ω) 20 Hz ตามเส้นทางและหลบสิ่งกีดขวาง → /cmd_vel_nav</td></tr>
+<tr><td class="l"><code>global_costmap / local_costmap</code></td><td class="l">ตารางราคาสิ่งกีดขวาง: static + LiDAR + fusion_layer + inflation (local 3×3 m, 2.5 cm)</td></tr>
+<tr><td class="l"><code>behavior_server</code></td><td class="l">recovery: spin, backup, wait</td></tr>
+<tr><td class="l"><code>velocity_smoother</code></td><td class="l">จำกัดความเร่ง: /cmd_vel_nav → /cmd_vel_auto</td></tr>
+<tr><td class="l"><code>waypoint_follower</code></td><td class="l">วิ่งผ่านหลายจุด (เปิดไว้ตามมาตรฐาน ไม่ได้ใช้ในการทดลอง)</td></tr>
+<tr><td class="l"><code>lifecycle_manager ×2</code></td><td class="l">เปิด node ของ localization และ navigation ตามลำดับ (configure → activate)</td></tr>
+<tr><td class="l" rowspan="2">TF คงที่ของกล้อง</td><td class="l"><code>tf_camera_mount</code></td><td class="l">base_link → camera_link จากค่า cam_* ใน fusion.yaml</td></tr>
+<tr><td class="l"><code>tf_camera_optical</code></td><td class="l">camera_link → camera_optical_frame (หมุนแกนเป็นมาตรฐานกล้อง)</td></tr>
 </table>
 <table width="100%" border="1" cellpadding="3">
 <tr><th>Topic สำคัญของ fusion</th><th>ชนิด</th><th>จาก → ไป</th><th>ความถี่</th></tr>

@@ -49,7 +49,7 @@
 - **Lifecycle node** (Nav2): configure → activate; `lifecycle_manager` คุมลำดับ
 - **DDS discovery:** ปกติใช้ multicast — router ในแล็บทำ multicast ขา PC→หุ่นหาย (หุ่นไม่ได้ `/cmd_vel`) จึงใช้ **unicast** (initial peers = IP หุ่น) ใน `env.sh`
 
-**จำนวน (นับจริงตอนรันโหมด fusion):** **29 node** (หุ่น 4, เขียนเอง 9, Nav2 14, static TF 2), **57 topic** (ข้อมูลหลัก 35, costmap 12, ระบบ 10)
+**จำนวน node:** **30** (หุ่น 4, เขียนเอง 9, Nav2 15 นับจากไฟล์ launch, static TF 2) — ไม่ต้องจำจำนวน topic; อธิบายจาก diagram แทน
 
 ---
 
@@ -272,7 +272,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 21. **ByteTrack มีไว้ทำไม?** — ให้ id เดิมข้ามเฟรม → `self.objects` อัปเดตวัตถุเดิม ไม่สร้างซ้ำ
 22. **ถ้าทำต่อจะปรับอะไร?** — intrinsic calibration (ArUco/checkerboard), วัดตำแหน่งวัตถุหลายจุดทั่วภาพ, กรอง detection ด้วยหลายเฟรม (ต้องเห็นติดกัน N เฟรม), ใช้ GPU/ภาพบน PC ใกล้หุ่น, รอบปรับปรุงให้ครบ 5 รอบ
 23. **ข้อจำกัดของการทดลอง?** — n = 5, ตำแหน่งวัตถุเป็นค่าประมาณ, การชนตัดสินด้วยตา (บางชุดไม่ได้บันทึก), ข้อมูลหลักเก็บด้วยค่ากล้องเดา
-24. **มีกี่ node กี่ topic?** — 29 node, 57 topic (หัวข้อ 3)
+24. **มีกี่ node?** — 30 node: หุ่น 4, เขียนเอง 9, Nav2 15, TF 2 (หัวข้อ 3); topic ชี้ใน diagram
 25. **สาธิตยังไง?** — `ros2 launch perception_final demo.launch.py` (หรือ `fusion:=false`) แล้ว "2D Goal Pose" ใน RViz
 
 ---
@@ -290,5 +290,5 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 | Nav2 | MPPI 2000 × 56 × 0.05 s (2.8 s), λ 0.3, 20 Hz, vx 0.15 m/s, ω 1.0 rad/s; costmap 2.5 cm; inflation 0.20 m; robot r 0.105 m; goal 0.15 m / 0.5 rad |
 | AMCL | 500–2000 particles, likelihood field |
 | สนาม | ทาง 77 cm, ขวด 1.20 m, GO ที่ 1.3 m, 5 รอบ/กรณี |
-| ระบบ | 29 node, 57 topic, 9 node เขียนเอง |
+| ระบบ | 30 node (9 node เขียนเอง) |
 | ผล | fusion ช้ากว่า 13–23 s (p 0.016, 0.008), สำเร็จ 15/15 vs 14/15 |

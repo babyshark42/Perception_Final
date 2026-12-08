@@ -216,7 +216,7 @@
 <text x="1534" y="1047.0" font-weight="bold" fill="#c0560a">Action clients<tspan fill="#999" font-weight="normal">   –</tspan></text>
 <rect x="2008" y="372.0" width="372" height="391" rx="10" fill="white" stroke="#222" stroke-width="1.8"/>
 <text x="2026" y="398.0" font-size="15" font-weight="bold">Nav2 (nav2_bringup, MPPI)</text>
-<text x="2026" y="415.0" fill="#777" font-size="12">14 nodes: /bt_navigator, /controller_server, /amcl, ...</text>
+<text x="2026" y="415.0" fill="#777" font-size="12">15 nodes: /bt_navigator, /controller_server, /amcl, ...</text>
 <line x1="2020" x2="2368" y1="424.0" y2="424.0" stroke="#999"/>
 <text x="2026" y="449.0" font-weight="bold" fill="#16805a">Publishers</text>
 <text x="2040" y="466.0" fill="#222" font-size="13">/cmd_vel_auto : geometry_msgs/Twist</text>

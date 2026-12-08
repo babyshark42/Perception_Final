@@ -22,7 +22,7 @@
 
 ![system architecture](architecture/system_architecture.png)
 
-รวม 29 node (หุ่น 4, คอม 25) และ 57 topic (ข้อมูลหลัก 35, ภายใน costmap 12, ระบบ 10). ตารางจำนวนและ topic สำคัญอยู่ใน [README](../README.md#สถาปัตยกรรมระบบ-system-architecture)
+รวม 30 node (หุ่น 4, คอม 26). ตารางหน้าที่ของแต่ละ node และ topic สำคัญอยู่ใน [README](../README.md#สถาปัตยกรรมระบบ-system-architecture)
 
 ## 1. ภาพรวมการไหลของข้อมูล
 

@@ -87,7 +87,7 @@ package <code>perception_final</code> ใช้ <strong>YOLOv8n</strong> หา�
 <li><strong>Lifecycle node</strong> (Nav2): configure → activate; <code>lifecycle_manager</code> คุมลำดับ</li>
 <li><strong>DDS discovery:</strong> ปกติใช้ multicast — router ในแล็บทำ multicast ขา PC→หุ่นหาย (หุ่นไม่ได้ <code>/cmd_vel</code>) จึงใช้ <strong>unicast</strong> (initial peers = IP หุ่น) ใน <code>env.sh</code></li>
 </ul>
-<p><strong>จำนวน (นับจริงตอนรันโหมด fusion):</strong> <strong>29 node</strong> (หุ่น 4, เขียนเอง 9, Nav2 14, static TF 2), <strong>57 topic</strong> (ข้อมูลหลัก 35, costmap 12, ระบบ 10)</p>
+<p><strong>จำนวน node:</strong> <strong>30</strong> (หุ่น 4, เขียนเอง 9, Nav2 15 นับจากไฟล์ launch, static TF 2) — ไม่ต้องจำจำนวน topic; อธิบายจาก diagram แทน</p>
 <hr />
 <h2>4. ภาพรวมเส้นทางข้อมูล (วาดบนกระดานได้)</h2>
 <pre><code>หุ่น:  LDS-01 ─/scan─► scan_fix_node ─/scan_fixed─┬─► fusion_node ─/fusion/scan─► Nav2 fusion_layer
@@ -509,7 +509,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <li><strong>ByteTrack มีไว้ทำไม?</strong> — ให้ id เดิมข้ามเฟรม → <code>self.objects</code> อัปเดตวัตถุเดิม ไม่สร้างซ้ำ</li>
 <li><strong>ถ้าทำต่อจะปรับอะไร?</strong> — intrinsic calibration (ArUco/checkerboard), วัดตำแหน่งวัตถุหลายจุดทั่วภาพ, กรอง detection ด้วยหลายเฟรม (ต้องเห็นติดกัน N เฟรม), ใช้ GPU/ภาพบน PC ใกล้หุ่น, รอบปรับปรุงให้ครบ 5 รอบ</li>
 <li><strong>ข้อจำกัดของการทดลอง?</strong> — n = 5, ตำแหน่งวัตถุเป็นค่าประมาณ, การชนตัดสินด้วยตา (บางชุดไม่ได้บันทึก), ข้อมูลหลักเก็บด้วยค่ากล้องเดา</li>
-<li><strong>มีกี่ node กี่ topic?</strong> — 29 node, 57 topic (หัวข้อ 3)</li>
+<li><strong>มีกี่ node?</strong> — 30 node: หุ่น 4, เขียนเอง 9, Nav2 15, TF 2 (หัวข้อ 3); topic ชี้ใน diagram</li>
 <li><strong>สาธิตยังไง?</strong> — <code>ros2 launch perception_final demo.launch.py</code> (หรือ <code>fusion:=false</code>) แล้ว "2D Goal Pose" ใน RViz</li>
 </ol>
 <hr />
@@ -560,7 +560,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 </tr>
 <tr>
 <td>ระบบ</td>
-<td>29 node, 57 topic, 9 node เขียนเอง</td>
+<td>30 node (9 node เขียนเอง)</td>
 </tr>
 <tr>
 <td>ผล</td>
