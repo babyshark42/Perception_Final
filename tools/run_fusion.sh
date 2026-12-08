@@ -6,6 +6,9 @@
 #   step 2  FUSION      clear bottle (same place)           N runs
 #   step 3  LiDAR only  person crossing right->left         N runs
 #   step 4  FUSION      person crossing right->left         N runs
+#   step 5  LiDAR only  person crossing left->right         N runs
+#   step 6  FUSION      person crossing left->right         N runs
+#   STEPS="2 5 6" ...   run only these steps (default "1 2 3 4")
 #
 #   ROBOT_IP=10.230.155.207 ~/Perception_Final/tools/run_fusion.sh        # N=5
 # Run tools/check_fusion.sh first (camera mount + data check).
@@ -22,6 +25,7 @@ source "$ROOT/env.sh"
 N=${N:-5}
 CUE=${CUE:-1.3}
 START_STEP=${1:-1}
+STEPS=${STEPS:-"1 2 3 4"}   # e.g. STEPS="2 5 6" = fusion bottle again + crossing L->R both modes
 SESSION=${SESSION:-fusion_$(date +%Y%m%d_%H%M)}
 RES_DIR="$ROOT/results/$SESSION"; BAG_DIR="$ROOT/bags/$SESSION"; LOG_DIR="$RES_DIR/logs"
 CFG="$ROOT/ws/src/perception_final/config"
@@ -53,7 +57,8 @@ trap 'echo; echo "stopping ..."; cleanup; exit 130' INT TERM
 run_step() {   # step mode(lidar|fusion) case n field-text
   local step=$1 mode=$2 case=$3 n=$4 field=$5
   [ "$step" -lt "$START_STEP" ] && return
-  banner "STEP $step / 4 :  MPPI  ${mode^^}  $case  ($n runs)"
+  [[ " $STEPS " == *" $step "* ]] || return
+  banner "STEP $step / 6 :  MPPI  ${mode^^}  $case  ($n runs)"
   echo -e "$field"
   read -r -p "Field ready? Enter = start this step, s = skip: " ans
   [ "$ans" = "s" ] && return
@@ -89,4 +94,8 @@ run_step 1 lidar  static_bottle "$N" "$BOTTLE"
 run_step 2 fusion static_bottle "$N" "$BOTTLE"
 run_step 3 lidar  cross_rl      "$N" "$CROSS"
 run_step 4 fusion cross_rl      "$N" "$CROSS"
+CROSS_LR="No static obstacles. Person waits OUTSIDE the walk zone on the robot's LEFT.
+At GO: walk straight across (left -> right) at a steady pace."
+run_step 5 lidar  cross_lr      "$N" "$CROSS_LR"
+run_step 6 fusion cross_lr      "$N" "$CROSS_LR"
 banner "ALL DONE   results: $RES_DIR   bags: $BAG_DIR"
