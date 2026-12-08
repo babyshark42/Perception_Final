@@ -2,8 +2,8 @@
 
   localization/  scan_fix_node, ekf_node            (Week 8, Week 9)
   control/       drive_controller_node              (Week 9 PID)
-  vision/        image_rotate_node, yolo_tracker    (Week 10)          [coming]
-  perception/    obstacle_tracker_node              (LiDAR + camera)   [coming]
+  vision/        image_rotate_node, yolo_tracker_node (Week 10)
+  perception/    fusion_node + fusion_geometry      (camera + LiDAR -> Nav2)
   experiment/    experiment_runner_node, where_am_i (Week 8 style)
 
 Every node reads its parameters from config/<module>.yaml.
@@ -19,7 +19,11 @@ ENTRY_POINTS = [
     # name used by `ros2 run perception_final <name>` = module:function
     f'scan_fix_node = {PKG}.localization.scan_fix_node:main',
     f'ekf_node = {PKG}.localization.ekf_node:main',
+    f'robot_relay = {PKG}.localization.robot_relay_node:main',
     f'drive_controller = {PKG}.control.drive_controller_node:main',
+    f'image_rotate_node = {PKG}.vision.image_rotate_node:main',
+    f'yolo_tracker_node = {PKG}.vision.yolo_tracker_node:main',
+    f'fusion_node = {PKG}.perception.fusion_node:main',
     f'experiment_runner = {PKG}.experiment.experiment_runner_node:main',
     f'where_am_i = {PKG}.experiment.where_am_i:main',
 ]

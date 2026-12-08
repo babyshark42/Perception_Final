@@ -12,3 +12,4 @@ bags/
 *.pt
 # office lock files
 .~lock.*#
+config_dds/active/

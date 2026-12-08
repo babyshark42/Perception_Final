@@ -1,0 +1,13 @@
+# Finer costmaps (2.5 cm instead of 5 cm) for the camera-LiDAR fusion assignment.
+# Load it in BOTH modes (LiDAR only and fusion) so the comparison stays fair.
+# Why: in the 77 cm corridor a bottle in the middle leaves ~34 cm on each side (robot 21 cm),
+# but with 5 cm cells the inflated walls and bottle merged and the planner found no path
+# (sim test 8 Dec). Same map resolution as maps/l_field (0.025 m).
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      resolution: 0.025
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      resolution: 0.025

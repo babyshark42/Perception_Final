@@ -1,0 +1,49 @@
+# Loaded on top of nav2_common.yaml when navigation.launch.py fusion:=true
+#
+# Fused camera+LiDAR obstacles (/fusion/scan from perception/fusion_node) go into their OWN
+# obstacle layer. In the normal obstacle_layer the real LiDAR scan would clear them again,
+# because laser rays pass through a transparent bottle.
+#   marking: an object seen by YOLO marks its cells
+#   clearing: +inf bearings in the camera view clear old marks, but only beyond
+#             raytrace_min_range, so an object the robot is close to (below the camera's
+#             view, < ~0.35 m) is kept instead of being erased
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      plugins: ["obstacle_layer", "fusion_layer", "inflation_layer"]
+      fusion_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        footprint_clearing_enabled: False
+        observation_sources: fusion
+        fusion:
+          topic: /fusion/scan
+          data_type: "LaserScan"
+          marking: True
+          clearing: True
+          inf_is_valid: True
+          max_obstacle_height: 2.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+          raytrace_max_range: 2.5
+          raytrace_min_range: 0.6
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ["static_layer", "obstacle_layer", "fusion_layer", "inflation_layer"]
+      fusion_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        footprint_clearing_enabled: False
+        observation_sources: fusion
+        fusion:
+          topic: /fusion/scan
+          data_type: "LaserScan"
+          marking: True
+          clearing: True
+          inf_is_valid: True
+          max_obstacle_height: 2.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+          raytrace_max_range: 2.5
+          raytrace_min_range: 0.6
