@@ -37,9 +37,9 @@ fusion_node:
     cam_x: 0.068                        # measured 8 Dec: lens 10 cm in front of the LiDAR (lidar_x -0.032)
     cam_y: 0.04                         # measured 8 Dec: lens 4 cm LEFT of the robot centre line
     cam_z: 0.12                         # measured 8 Dec: lens 12 cm above the floor (was a 0.20 guess)
-    cam_roll: 0.0
+    cam_roll: -0.125                    # re-mounted camera is rolled ~7 deg (image right side lower): end-wall base slope + vertical edges, 8 Dec
     cam_pitch: 0.036                    # camera re-mounted 8 Dec evening: ~2 deg DOWN, from bottle at 1.20 m (was -0.14 on the old mount)
-    cam_yaw: -0.033                     # re-mounted: bottle on the centre line at 1.20 m lands on cx -> ~0 (was +0.14 on the old mount)
+    cam_yaw: -0.026                     # re-mounted: bottle on the centre line at 1.20 m (refit with roll)
     lidar_x: -0.032                     # base_scan in base_link (TurtleBot3 burger URDF)
     lidar_y: 0.0
     lidar_z: 0.172
