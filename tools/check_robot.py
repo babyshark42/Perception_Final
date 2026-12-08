@@ -2,6 +2,7 @@
 """check_robot.py — is the robot's data arriving, fast enough and fresh enough?
 
   python3 ~/Perception_Final/tools/check_robot.py          # prints a verdict, exit 0 = OK
+  python3 ~/Perception_Final/tools/check_robot.py --camera # also the robot camera (fusion)
 
 Waits up to 20 s for discovery (a phone hotspot can delay it by seconds), then
 listens for 5 s and reports, for /odom and /scan:
@@ -17,15 +18,19 @@ import rclpy
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import LaserScan
+from sensor_msgs.msg import CompressedImage, LaserScan
 
 LIMITS = {'/odom': (10.0, 0.5), '/scan': (3.0, 0.5)}   # min rate [Hz], max median delay [s]
+CAMERA = ('/image_raw/compressed', 5.0, 0.5)
 
 
 def main():
+    limits = dict(LIMITS)
+    if '--camera' in sys.argv:
+        limits[CAMERA[0]] = CAMERA[1:]
     rclpy.init()
     node = Node('check_robot')
-    data = {k: [] for k in LIMITS}
+    data = {k: [] for k in limits}
 
     def cb(topic):
         def f(m):
@@ -35,6 +40,8 @@ def main():
 
     node.create_subscription(Odometry, '/odom', cb('/odom'), 20)
     node.create_subscription(LaserScan, '/scan', cb('/scan'), qos_profile_sensor_data)
+    if CAMERA[0] in limits:
+        node.create_subscription(CompressedImage, CAMERA[0], cb(CAMERA[0]), qos_profile_sensor_data)
 
     t0 = time.time()
     while time.time() - t0 < 20.0 and not all(data.values()):   # discovery (hotspot: up to ~15 s)
@@ -46,10 +53,10 @@ def main():
         rclpy.spin_once(node, timeout_sec=0.05)
 
     ok = True
-    for topic, (min_rate, max_delay) in LIMITS.items():
+    for topic, (min_rate, max_delay) in limits.items():
         v = data[topic]
         if not v:
-            print(f'{topic:6s}  NO DATA')
+            print(f'{topic:22s}  NO DATA')
             ok = False
             continue
         rate = len(v) / 5.0
@@ -57,7 +64,7 @@ def main():
         med = delays[len(delays) // 2]
         good = rate >= min_rate and med <= max_delay
         ok &= good
-        print(f'{topic:6s}  {rate:5.1f} Hz  delay median {med:+.2f} s  max {delays[-1]:+.2f} s  '
+        print(f'{topic:22s}  {rate:5.1f} Hz  delay median {med:+.2f} s  max {delays[-1]:+.2f} s  '
               f'{"OK" if good else "BAD"}')
     print('ROBOT OK' if ok else 'ROBOT NOT OK')
     node.destroy_node()

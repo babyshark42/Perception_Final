@@ -24,6 +24,7 @@ ENTRY_POINTS = [
     f'image_rotate_node = {PKG}.vision.image_rotate_node:main',
     f'yolo_tracker_node = {PKG}.vision.yolo_tracker_node:main',
     f'fusion_node = {PKG}.perception.fusion_node:main',
+    f'fusion_view_node = {PKG}.perception.fusion_view_node:main',
     f'experiment_runner = {PKG}.experiment.experiment_runner_node:main',
     f'where_am_i = {PKG}.experiment.where_am_i:main',
 ]

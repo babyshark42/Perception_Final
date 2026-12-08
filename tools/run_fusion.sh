@@ -8,6 +8,7 @@
 #   step 4  FUSION      person crossing right->left         N runs
 #
 #   ROBOT_IP=10.230.155.207 ~/Perception_Final/tools/run_fusion.sh        # N=5
+# Run tools/check_fusion.sh first (camera mount + data check).
 #   N=10 ~/Perception_Final/tools/run_fusion.sh
 #   SESSION=fusion_20261208_2000 ~/Perception_Final/tools/run_fusion.sh 3  # continue at step 3
 #
@@ -44,7 +45,7 @@ run_step() {   # step mode(lidar|fusion) case n field-text
   echo -e "$field"
   read -r -p "Field ready? Enter = start this step, s = skip: " ans
   [ "$ans" = "s" ] && return
-  while ! python3 "$ROOT/tools/check_robot.py"; do
+  while ! python3 "$ROOT/tools/check_robot.py" --camera; do
     read -r -p "!! robot data missing or late - Enter to check again: " _; done
   local fus=false; [ "$mode" = fusion ] && fus=true
   setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=false \
