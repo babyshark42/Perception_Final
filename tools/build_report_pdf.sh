@@ -40,4 +40,9 @@ pdf cheat_sheet.html cheat_sheet.pdf
 for n in fusion_report code_explained; do
   timeout 120 soffice --headless --convert-to "docx:MS Word 2007 XML" "$n.html" >/dev/null 2>&1 || echo "docx $n failed"
 done
+# 4) copies with the course submission file name
+SUBMIT="FRA503(AMR)_Assignment 11_68401"
+cp fusion_report.pdf "$SUBMIT.pdf"
+cp fusion_report.docx "$SUBMIT.docx"
+echo "submission copy: report/$SUBMIT.pdf"
 echo "done"

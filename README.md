@@ -8,6 +8,7 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
 | เอกสาร | เนื้อหา |
 |---|---|
 | [report/fusion_report.pdf](report/fusion_report.pdf) ([docx](report/fusion_report.docx)) | **รายงาน:** หลักการ, ผลการทดลอง, สถิติ, กราฟ, ข้อดีข้อด้อย, อภิธานศัพท์ |
+| [report/FRA503(AMR)_Assignment 11_68401.pdf](<report/FRA503(AMR)_Assignment 11_68401.pdf>) | **ไฟล์ที่ใช้ส่ง** (ชื่อตามรูปแบบรายวิชา) — เนื้อหาเหมือน `fusion_report.pdf` ทุกหน้า |
 | [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) ([PDF](report/code_explained.pdf)) | **อธิบายโค้ดทีละส่วน** |
 | [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอระหว่างทดลอง พร้อมหลักฐานและวิธีแก้ |
 | [COMMANDS.md](COMMANDS.md) | คำสั่งทั้งหมดแบบละเอียด |
@@ -358,4 +359,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.8-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.8-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.9-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.9-submit)
