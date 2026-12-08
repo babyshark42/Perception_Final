@@ -40,6 +40,10 @@ LOG_DIR="$RES_DIR/logs"
 CFG="$ROOT/ws/src/perception_final/config"
 MPPI_EXTRA="$CFG/nav2/mppi_narrow.yaml"
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
+STEPS=${STEPS:-"1 2 3 4 5 6"}   # e.g. STEPS="4 6" = only the crossing L->R steps
+# RELAY=true (default since 8 Dec): robot sends /odom,/tf once, robot_relay republishes on the PC
+RELAY=${RELAY:-true}
+RUNNER_REMAP=""
 
 # topics in every bag: robot pose/scan/commands + Nav2 plans + MPPI samples (no images = no WiFi load)
 # rosbag = only what describes the run (pose, commands, plans, cue). Robot topics
@@ -51,8 +55,14 @@ mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 #   /cmd_vel_nav /cmd_vel     command from DWB/MPPI and what was sent to the robot
 #   /plan /local_plan         global path / controller's local path
 #   /amcl_pose /experiment/cue /drive_controller/debug  localization, GO time, PID state
-BAG_TOPICS="/tf /tf_static /scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan \
+BAG_TOPICS="/scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan \
 /amcl_pose /experiment/cue /drive_controller/debug /map"
+if [ "$RELAY" = true ]; then
+  BAG_TOPICS="$BAG_TOPICS /tf_pc /tf_static_pc /odom_pc"
+  RUNNER_REMAP="-r /tf:=/tf_pc -r /tf_static:=/tf_static_pc -r /odom:=/odom_pc"
+else
+  BAG_TOPICS="$BAG_TOPICS /tf /tf_static"
+fi
 USE_PID=${USE_PID:-true}    # same as the 1 Dec runs that worked (USE_PID=false to turn the PID off)
 RVIZ=${RVIZ:-true}          # RVIZ=false: one fewer /tf + /map subscriber over WiFi, ~50 % less PC CPU
 
@@ -81,6 +91,7 @@ wait_robot() {
 run_step() {   # $1 step  $2 controller  $3 case  $4 n_runs  $5 field instructions
   local step=$1 ctrl=$2 case=$3 n=$4 field=$5
   [ "$step" -lt "$START_STEP" ] && return
+  [[ " $STEPS " == *" $step "* ]] || return
   banner "STEP $step / 6 :  ${ctrl^^}  $case  ($n runs)"
   echo -e "$field"
   read -r -p "Field ready? Enter = start this step, s = skip: " ans
@@ -90,7 +101,7 @@ run_step() {   # $1 step  $2 controller  $3 case  $4 n_runs  $5 field instructio
   local extra=""
   [ "$ctrl" = "mppi" ] && extra="extra_params:=$MPPI_EXTRA"
   echo "starting Nav2 ($ctrl) -> log $LOG_DIR/nav_${step}_${ctrl}_${case}.log"
-  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" use_pid:="$USE_PID" rviz:="$RVIZ" $extra \
+  setsid ros2 launch perception_final navigation.launch.py controller:="$ctrl" use_pid:="$USE_PID" rviz:="$RVIZ" relay:="$RELAY" $extra \
       > "$LOG_DIR/nav_${step}_${ctrl}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 (navigate_to_pose) ..."
@@ -108,7 +119,7 @@ run_step() {   # $1 step  $2 controller  $3 case  $4 n_runs  $5 field instructio
 
   local cue_arg=""
   [[ "$case" == cross_* ]] && cue_arg="-p cue_along:=$CUE"
-  ros2 run perception_final experiment_runner --ros-args \
+  ros2 run perception_final experiment_runner --ros-args $RUNNER_REMAP \
       --params-file "$CFG/experiment.yaml" \
       -p case:="$case" -p n_runs:="$n" -p return_to_start:=false \
       -p controller_label:="$ctrl" -p results_dir:="$RES_DIR" $cue_arg
@@ -128,6 +139,7 @@ static runs: $N_STATIC, crossing runs per side: $N_CROSS, GO at cue_along = $CUE
 MPPI extra params: config/nav2/mppi_narrow.yaml
 use_pid: $USE_PID
 rviz: $RVIZ
+relay: $RELAY, steps: $STEPS
 EOF
 
 BOX="Put the BOX on its tape mark.  No people in the field.\nRobot on the start tape."
