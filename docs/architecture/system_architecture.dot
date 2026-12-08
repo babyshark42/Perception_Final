@@ -1,0 +1,78 @@
+// System architecture (block view): Camera-LiDAR fusion navigation, fusion run (relay:=true, use_pid:=true)
+// box = ROS 2 node, arrow = topic [message type], dashed = action, orange = fusion data path
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=22, nodesep=0.35, ranksep=0.9, pad=0.4, splines=true, newrank=true,
+         label="System architecture — Camera-LiDAR fusion navigation (package perception_final, ROS 2 Humble)\nbox = node    arrow = topic [message type]    dashed = action    orange = fusion path\n ", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, fillcolor="#ffffff", color="#333333", margin="0.15,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#555555", fontcolor="#333333", arrowsize=0.8];
+
+  subgraph cluster_robot { label="ROBOT  (Raspberry Pi 4 + OpenCR)"; style="rounded,filled"; fillcolor="#eeeeee"; color="#888888"; fontsize=15;
+    tb3 [label="turtlebot3_node\n+ robot_state_publisher\n(motors, wheel odom, IMU, TF)"];
+    lds [label="hlds_laser_publisher\n(LDS-01 LiDAR, 5 Hz)"];
+    cam [label="v4l2_camera\n(320x240 JPEG)"];
+  }
+  subgraph cluster_pre { label="localization/ + vision/  (PC)"; style="rounded,filled"; fillcolor="#e3f0fc"; color="#257de0"; fontsize=15;
+    relay   [label="robot_relay\n(1 copy over WiFi)"];
+    scanfix [label="scan_fix_node\n(LiDAR yaw +1.8°)"];
+    rot     [label="image_rotate_node\n(decode + rotate 90°)"];
+    ekf     [label="ekf_node\n(wheel odom + gyro)"];
+  }
+  subgraph cluster_vis { label="vision/"; style="rounded,filled"; fillcolor="#e6f7f2"; color="#00a888"; fontsize=15;
+    yolo [label="yolo_tracker_node\nYOLOv8n + ByteTrack (GPU)"];
+  }
+  subgraph cluster_fus { label="perception/  — FUSION"; style="rounded,filled"; fillcolor="#fde7dc"; color="#f47230"; penwidth=2.5; fontsize=15;
+    fusion [label="fusion_node\n1 LiDAR points in YOLO box\n2 else camera ground-plane range\n3 class radius (+0.25 m person)\n4 virtual LaserScan", penwidth=2.5, color="#f47230"];
+    view   [label="fusion_view_node\n(debug overlay)"];
+  }
+  subgraph cluster_nav { label="Nav2  (MPPI)"; style="rounded,filled"; fillcolor="#efeafc"; color="#6a4ce2"; fontsize=15;
+    amcl  [label="map_server + amcl\n(localization)"];
+    bt    [label="bt_navigator"];
+    plan  [label="planner_server\nglobal_costmap"];
+    ctrl  [label="controller_server (MPPI)\nlocal_costmap:\nstatic + obstacle + fusion_layer + inflation"];
+    beh   [label="behavior_server\n(recoveries)"];
+    vs    [label="velocity_smoother"];
+  }
+  subgraph cluster_ctl { label="control/"; style="rounded,filled"; fillcolor="#fdf1d6"; color="#d28e05"; fontsize=15;
+    pid [label="drive_controller\n(PID, RATE mode)"];
+  }
+  subgraph cluster_exp { label="experiment/ + tools"; style="rounded,filled"; fillcolor="#f3f3f3"; color="#666666"; fontsize=15;
+    runner [label="experiment_runner\n(goals, timing, GO cue)"];
+    rviz   [label="rviz2 / ros2 bag"];
+  }
+  { rank=same; tb3; lds; cam; }
+  { rank=same; relay; scanfix; rot; }
+  { rank=same; ekf; yolo; }
+
+  // sensors -> preprocessing
+  tb3 -> relay   [label="/odom [Odometry]\n/tf, /tf_static [TFMessage]"];
+  lds -> scanfix [label="/scan [LaserScan]"];
+  cam -> rot     [label="/image_raw/compressed\n[CompressedImage]"];
+  tb3 -> ekf     [label="/imu [Imu]"];
+  relay -> ekf   [label="/odom_pc [Odometry]"];
+  rot -> yolo    [label="/camera/image_raw [Image]\n/camera/camera_info [CameraInfo]"];
+  // fusion
+  yolo -> fusion    [label="/detections\n[Detection2DArray]", color="#f47230", penwidth=2.5];
+  scanfix -> fusion [label="/scan_fixed [LaserScan]", color="#f47230", penwidth=2.5];
+  fusion -> view    [label="/fusion/objects [String JSON]"];
+  // nav2
+  fusion -> ctrl [label="/fusion/scan [LaserScan]\n→ fusion_layer", color="#f47230", penwidth=2.5];
+  fusion -> plan [label="/fusion/scan", color="#f47230", penwidth=2.5];
+  scanfix -> amcl [label="/scan_fixed"];
+  scanfix -> ctrl [label="/scan_fixed → obstacle_layer"];
+  relay -> amcl  [label="/tf_pc, /odom_pc"];
+  amcl -> ctrl   [label="TF map→odom (/tf_pc)\n/map [OccupancyGrid]"];
+  bt -> plan [style=dashed, label="ComputePathToPose"];
+  bt -> ctrl [style=dashed, label="FollowPath"];
+  bt -> beh  [style=dashed, label="Spin / BackUp"];
+  plan -> ctrl [label="/plan [Path]"];
+  ctrl -> vs   [label="/cmd_vel_nav [Twist]"];
+  vs -> pid    [label="/cmd_vel_auto [Twist]"];
+  beh -> pid   [label="/cmd_vel_auto"];
+  ekf -> pid   [label="/ekf/odom [Odometry]"];
+  pid -> tb3   [label="/cmd_vel [Twist]", penwidth=2.5, constraint=false];
+  // experiment
+  runner -> bt   [style=dashed, label="navigate_to_pose\n[NavigateToPose action]"];
+  runner -> amcl [label="/initialpose"];
+  fusion -> rviz [label="/fusion/markers [MarkerArray]"];
+  view -> rviz   [label="/fusion/debug_image [Image]"];
+}

@@ -32,6 +32,43 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
                                              Nav2 (AMCL + MPPI), costmap = map + LiDAR + fusion_layer ─► /cmd_vel ─► หุ่น
 ```
 
+## สถาปัตยกรรมระบบ (System architecture)
+
+![system architecture](docs/architecture/system_architecture.png)
+
+กล่อง = node, ลูกศร = topic [ชนิด message], เส้นประ = action, สีส้ม = เส้นทางข้อมูลของ fusion
+(ไฟล์ต้นฉบับ: [`docs/architecture/system_architecture.dot`](docs/architecture/system_architecture.dot), [SVG](docs/architecture/system_architecture.svg))
+
+**จำนวน** (นับจาก `ros2 node list` / `ros2 topic list` ตอนรันโหมด fusion ครบทุกส่วน: navigation + fusion + experiment_runner)
+
+| | จำนวน | รายละเอียด |
+|---|---|---|
+| Node บนหุ่น | 4 | `turtlebot3_node`, `robot_state_publisher`, `hlds_laser_publisher`, `v4l2_camera` (executable `v4l2_camera_node`) |
+| Node บนคอม: เขียนเอง | 9 | `robot_relay`, `scan_fix_node`, `ekf_node`, `drive_controller`, `image_rotate_node`, `yolo_tracker_node`, `fusion_node`, `fusion_view_node`, `experiment_runner` |
+| Node บนคอม: Nav2 | 14 | `map_server`, `amcl`, `bt_navigator` (+2 node ย่อย), `planner_server`, `controller_server`, `global_costmap`, `local_costmap`, `smoother_server`, `behavior_server`, `velocity_smoother`, `waypoint_follower`, `lifecycle_manager` ×2 |
+| Node บนคอม: TF คงที่ | 2 | `tf_camera_mount` (base_link→camera_link จาก `cam_*`), `tf_camera_optical` |
+| **รวม node** | **29** | (ไม่นับ `transform_listener_impl_*` ที่ tf2 สร้างเอง) |
+| Topic ข้อมูลหลัก | 35 | sensor, TF, cmd_vel, detection, fusion, plan, map, … |
+| Topic ภายใน costmap | 12 | `/global_costmap/*`, `/local_costmap/*` (costmap, footprint, updates) |
+| Topic ระบบ | 10 | `/rosout`, `/parameter_events`, `/bond`, `/diagnostics`, `*/transition_event` |
+| **รวม topic** | **57** | |
+| Action หลัก | 4 | `navigate_to_pose` (runner → bt_navigator), `compute_path_to_pose`, `follow_path`, `spin`/`backup` |
+
+**Topic สำคัญของ fusion**
+
+| Topic | ชนิด | จาก → ไป | ความถี่ |
+|---|---|---|---|
+| `/image_raw/compressed` | CompressedImage | หุ่น → image_rotate_node | ~30 Hz (WiFi) |
+| `/camera/image_raw`, `/camera/camera_info` | Image, CameraInfo | image_rotate_node → yolo, fusion, view | ~30 Hz |
+| `/scan` → `/scan_fixed` | LaserScan | หุ่น → scan_fix_node → fusion, amcl, costmap | 5 Hz |
+| `/detections` | vision_msgs/Detection2DArray | yolo_tracker_node → fusion_node | 23.5 Hz (GPU) |
+| `/fusion/scan` | LaserScan (virtual) | fusion_node → `fusion_layer` ของ global/local costmap | 10 Hz |
+| `/fusion/objects` | String (JSON) | fusion_node → fusion_view_node, bag | 10 Hz |
+| `/fusion/markers`, `/fusion/debug_image` | MarkerArray, Image | → rviz2 | 10 / 5 Hz |
+| `/cmd_vel_nav` → `/cmd_vel_auto` → `/cmd_vel` | Twist | MPPI → smoother → PID → หุ่น | 20 Hz |
+
+---
+
 ## ผลการทดลอง (หุ่นจริง, 5 รอบต่อกรณี, Nav2 MPPI, 8 ธ.ค. 2569)
 
 ### ตารางรวม
@@ -238,4 +275,4 @@ maps/                             แผนที่สนาม L-field
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.3-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.3-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v1.4-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.4-submit)
