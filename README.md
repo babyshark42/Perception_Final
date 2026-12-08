@@ -36,8 +36,11 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
 
 ![system architecture](docs/architecture/system_architecture.png)
 
-กล่อง = node, ลูกศร = topic [ชนิด message], เส้นประ = action, สีส้ม = เส้นทางข้อมูลของ fusion
-(ไฟล์ต้นฉบับ: [`docs/architecture/system_architecture.dot`](docs/architecture/system_architecture.dot), [SVG](docs/architecture/system_architecture.svg))
+การ์ดละ 1 node: ชื่อไฟล์, ชื่อ node, แล้ว Publishers / Subscribers / Service servers / Service clients / Action servers / Action clients
+(`ชื่อ : ชนิด message`) เส้นเขียว = topic จาก publisher ไปทุก subscriber ที่ชื่อตรงกัน, เส้นส้ม = service, เส้นประส้ม = action,
+การ์ดกรอบส้ม = `fusion_node` — สร้างด้วย [`tools/arch_diagram.py`](tools/arch_diagram.py) (ไฟล์ขยายได้: [SVG](docs/architecture/system_architecture.svg))
+
+ภาพรวมแบบย่อ (เรียงตามลำดับการทำงาน): [`docs/architecture/overview.png`](docs/architecture/overview.png)
 
 **จำนวน** (นับจาก `ros2 node list` / `ros2 topic list` ตอนรันโหมด fusion ครบทุกส่วน: navigation + fusion + experiment_runner)
 
@@ -243,6 +246,9 @@ ros2 launch perception_final navigation.launch.py controller:=mppi fusion:=true 
 ```bash
 python3 ~/Perception_Final/tools/analyze_fusion.py ~/Perception_Final/bags/fusion_<วันเวลา>   # จาก bag
 python3 ~/Perception_Final/tools/report_stats.py                                            # สถิติ + กราฟในรายงาน
+python3 ~/Perception_Final/tools/arch_diagram.py                                            # แผนภาพ architecture (SVG/PNG)
+python3 ~/Perception_Final/tools/build_code_appendix.py                                     # ภาคผนวก ก จาก docs/CODE_EXPLAINED.md (ต้องมี pip markdown)
+~/Perception_Final/tools/build_report_pdf.sh                                                # รายงาน PDF/DOCX (หน้า architecture เป็น A3)
 ```
 
 ### 6. ปิดระบบและเก็บหุ่น
@@ -302,4 +308,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.9-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.9-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.0-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.0-submit)

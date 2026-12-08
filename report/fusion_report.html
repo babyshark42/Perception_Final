@@ -60,9 +60,11 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 </table>
 
 <p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด (สมการ, เลขบรรทัด, parameter): <b>ภาคผนวก ก</b> ท้ายรายงาน</p>
-<div style="page-break-before:always;page-break-after:always;text-align:center">
-<img src="figures/system_architecture_rot.png" style="height:24.2cm">
-<p class="note" style="margin:2pt 0">รูปที่ 1 System architecture (หมุนกระดาษตามเข็มนาฬิกาเพื่ออ่าน): เรียงจากเซนเซอร์บนหุ่น (บน) ถึงมอเตอร์ (ล่าง); สีกล่อง = โมดูล, ลูกศร = topic (ชนิด message ดูตาราง 2.2.1), เส้นประ = action, สีส้ม = เส้นทางข้อมูล fusion</p>
+<div id="arch-page" style="page-break-before:always;page-break-after:always;text-align:center">
+<img src="../docs/architecture/system_architecture.svg" style="width:100%">
+<p class="note" style="margin:2pt 0">รูปที่ 1 System architecture: การ์ดละ 1 node (ไฟล์, ชื่อ node, Publishers / Subscribers / Service / Action พร้อมชนิด message);
+เส้นเขียว = topic จาก publisher ไป subscriber, เส้นส้ม = service, เส้นประส้ม = action, การ์ดกรอบส้ม = fusion_node
+(ใน PDF หน้านี้เป็นกระดาษ A3 แนวนอน; ไฟล์ขยายได้: <code>docs/architecture/system_architecture.svg</code>)</p>
 </div>
 <h3>2.2.1 จำนวน node และ topic</h3>
 <p>นับจาก <code>ros2 node list</code> / <code>ros2 topic list</code> ขณะรันโหมด fusion ครบ (navigation + fusion + experiment_runner); node บนหุ่นนับจากคำสั่ง launch ฝั่งหุ่น</p>
