@@ -1,7 +1,7 @@
 # สถานะงาน (ส่งต่อไปทำอีกเครื่อง) — 8 ธ.ค. 2569 ค่ำ
 
 ## ส่งแล้ว
-- tag `v2.7-submit` = เวอร์ชันส่งงานฉบับสมบูรณ์ (รายงาน `report/fusion_report.pdf`, อธิบายโค้ด `report/code_explained.pdf`)
+- tag `v2.8-submit` = เวอร์ชันส่งงานฉบับสมบูรณ์ (รายงาน `report/fusion_report.pdf`, อธิบายโค้ด `report/code_explained.pdf`)
 - repo public; branch `master` = หน้า public, branch `calib-wip` = ทำต่อ (ตอนนี้ทั้งสองชี้ commit เดียวกัน)
 - กำหนดส่ง: 9 ธ.ค. 2569 ก่อนเที่ยงคืน
 
