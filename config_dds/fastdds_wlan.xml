@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fast DDS profile: use ONLY the WiFi interface (+ loopback, + shared memory on the PC).
+  Why (8 Dec): the PC and the robot both have docker0 = 172.17.0.1. The robot advertises
+  that address, Fast DDS on the PC thinks it is on the same subnet and sends PC->robot data
+  (/cmd_vel!) to 172.17.0.1 = its own docker bridge. Robot->PC worked, so everything looked
+  fine (odom, scan, camera), but /cmd_vel never reached the robot: Nav2 drove, robot didn't.
+  env.sh fills PC_IP automatically (address of the interface that routes to the robot).
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>udp_wlan</transport_id>
+      <type>UDPv4</type>
+      <interfaceWhiteList>
+        <address>PC_IP_PLACEHOLDER</address>
+        <address>127.0.0.1</address>
+      </interfaceWhiteList>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>shm</transport_id>
+      <type>SHM</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="wlan_only" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>udp_wlan</transport_id>
+        <transport_id>shm</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

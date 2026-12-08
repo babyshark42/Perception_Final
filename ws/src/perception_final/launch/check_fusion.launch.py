@@ -28,7 +28,6 @@ def generate_launch_description():
         Node(package=PKG, executable='scan_fix_node', name='scan_fix_node',
              parameters=[os.path.join(share, 'config', 'localization.yaml')], output='screen'),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(
-            os.path.join(share, 'launch', 'fusion.launch.py'))),
-        Node(package=PKG, executable='fusion_view_node', name='fusion_view_node',
-             parameters=[view_params], output='screen'),
+            os.path.join(share, 'launch', 'fusion.launch.py')),
+            launch_arguments={'view_window': 'true'}.items()),
     ])
