@@ -58,7 +58,7 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 <tr>
 <td class="l"><code>launch/</code></td>
 <td class="l">เปิดหลาย node พร้อมกัน</td>
-<td class="l"><code>navigation.launch.py</code>, <code>fusion.launch.py</code>, <code>check_fusion.launch.py</code></td>
+<td class="l"><code>demo.launch.py</code>, <code>navigation.launch.py</code>, <code>fusion.launch.py</code>, <code>check_fusion.launch.py</code>, <code>mapping.launch.py</code></td>
 </tr>
 </tbody>
 </table>
@@ -288,11 +288,40 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 <li><strong>Costmap:</strong> <code>static_layer</code> (แผนที่) + <code>obstacle_layer</code> (LiDAR) + <strong><code>fusion_layer</code></strong> (fusion) + <code>inflation_layer</code> (ขยายสิ่งกีดขวางออกตามขนาดหุ่น); <code>fine_costmap.yaml</code> ใช้ความละเอียด 2.5 cm</li>
 <li><code>nav2_common.yaml</code>: <code>transform_tolerance: 2.0</code> แก้บั๊กของ Nav2 Humble ที่ goal กลายเป็น (0,0) ถ้า TF เก่า (PROBLEMS.md ข้อ 21)</li>
 </ul>
-<p><strong>Launch:</strong></p>
-<ul>
-<li><code>navigation.launch.py controller:=mppi fusion:=true relay:=true extra_params:=mppi_narrow.yaml,fine_costmap.yaml</code></li>
-<li><code>fusion.launch.py</code>: image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง</li>
-</ul>
+<p><strong>Launch files</strong> (<code>launch/</code>):</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>ไฟล์</th>
+<th>ใช้ทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l"><code>demo.launch.py</code></td>
+<td class="l">สาธิตด้วยคำสั่งเดียว: <code>navigation.launch.py</code> ด้วยค่าเดียวกับการทดลอง (mppi + <code>mppi_narrow.yaml</code>, <code>fine_costmap.yaml</code>, relay, PID) และ <code>fusion:=true/false</code></td>
+</tr>
+<tr>
+<td class="l"><code>navigation.launch.py</code></td>
+<td class="l">AMCL + Nav2; argument <code>controller</code>, <code>fusion</code>, <code>relay</code>, <code>use_pid</code>, <code>extra_params</code>, <code>rviz</code></td>
+</tr>
+<tr>
+<td class="l"><code>fusion.launch.py</code></td>
+<td class="l">image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง (navigation <code>fusion:=true</code> เรียกให้)</td>
+</tr>
+<tr>
+<td class="l"><code>check_fusion.launch.py</code></td>
+<td class="l">ตรวจ calibration โดยไม่เปิด Nav2</td>
+</tr>
+<tr>
+<td class="l"><code>mapping.launch.py</code></td>
+<td class="l">ทำแผนที่ (slam_toolbox)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ไฟล์ ↔ node:</strong> node ที่เขียนเองแยกไฟล์ละ 1 node รันเดี่ยวได้ด้วย <code>ros2 run perception_final &lt;executable&gt;</code>
+(ชื่อ executable = ชื่อ node ยกเว้น <code>robot_relay_node.py</code> → <code>robot_relay</code>, <code>drive_controller_node.py</code> → <code>drive_controller</code>,
+<code>experiment_runner_node.py</code> → <code>experiment_runner</code>; ลงทะเบียนใน <code>setup.py</code>)</p>
 <hr />
 <h2>7. Experiment: <code>experiment/experiment_runner_node.py</code></h2>
 <ol>

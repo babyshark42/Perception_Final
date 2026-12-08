@@ -180,6 +180,34 @@ FRA503 Autonomous Mobile Robots — งาน Final (ส่ง 9 ธ.ค. 2569)
 
 ---
 
+## Node และ launch file
+
+node ที่เขียนเอง **แยกไฟล์ละ 1 node** (`ws/src/perception_final/perception_final/`); รันเดี่ยวได้ด้วย `ros2 run perception_final <executable>`
+
+| ไฟล์ | node | executable | เปิดโดย launch |
+|---|---|---|---|
+| `vision/image_rotate_node.py` | `/image_rotate_node` | `image_rotate_node` | fusion |
+| `vision/yolo_tracker_node.py` | `/yolo_tracker_node` | `yolo_tracker_node` | fusion |
+| `perception/fusion_node.py` | `/fusion_node` | `fusion_node` | fusion |
+| `perception/fusion_view_node.py` | `/fusion_view_node` | `fusion_view_node` | fusion, check_fusion |
+| `localization/scan_fix_node.py` | `/scan_fix_node` | `scan_fix_node` | navigation, check_fusion, mapping |
+| `localization/robot_relay_node.py` | `/robot_relay` | `robot_relay` | navigation (`relay:=true`) |
+| `localization/ekf_node.py` | `/ekf_node` | `ekf_node` | navigation, mapping (`use_pid:=true`) |
+| `control/drive_controller_node.py` | `/drive_controller` | `drive_controller` | navigation, mapping (`use_pid:=true`) |
+| `experiment/experiment_runner_node.py` | `/experiment_runner` | `experiment_runner` | `tools/run_fusion.sh` (ros2 run) |
+
+ไฟล์ที่ไม่ใช่ node: `perception/fusion_geometry.py` (คณิตศาสตร์ของ fusion), `common/utils.py` (ฟังก์ชันใช้ร่วม), `experiment/where_am_i.py` (พิมพ์ตำแหน่งหุ่น)
+
+| launch file (`ws/src/perception_final/launch/`) | ใช้ทำอะไร |
+|---|---|
+| `demo.launch.py` | **สาธิตด้วยคำสั่งเดียว**: navigation + fusion ด้วยค่าเดียวกับการทดลอง (`fusion:=false` = LiDAR อย่างเดียว) |
+| `navigation.launch.py` | AMCL + Nav2 (`controller:=dwb\|mppi`, `fusion`, `relay`, `use_pid`, `extra_params`, `rviz`) |
+| `fusion.launch.py` | กล้อง → YOLO → fusion_node → `/fusion/scan` (+ fusion_view, TF กล้อง); navigation `fusion:=true` เรียกให้เอง |
+| `check_fusion.launch.py` | ตรวจ calibration กล้อง/LiDAR โดยไม่เปิด Nav2 (หุ่นไม่วิ่ง) |
+| `mapping.launch.py` | ทำแผนที่ด้วย slam_toolbox |
+
+---
+
 ## ติดตั้ง
 
 ต้องมี: Ubuntu 22.04, ROS 2 Humble, Nav2, `turtlebot3_msgs`, GPU (NVIDIA) แนะนำสำหรับ YOLO
@@ -235,12 +263,12 @@ STEPS="5 6" ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ�
 + RViz + อัด bag เอง; ผลอยู่ที่ `results/fusion_<วันเวลา>/` และ `bags/fusion_<วันเวลา>/`
 ตัวเลือก: `RVIZ=false`, `RELAY=false`
 
-ใช้ Nav2 + fusion เองโดยไม่ผ่านสคริปต์:
+**สาธิตด้วยคำสั่งเดียว (ไม่ผ่านสคริปต์ทดลอง)** — ใช้ค่าเดียวกับการทดลอง แล้วส่ง goal เองใน RViz ("2D Goal Pose"):
 ```bash
-ros2 launch perception_final fusion.launch.py
-ros2 launch perception_final navigation.launch.py controller:=mppi fusion:=true relay:=true \
-  extra_params:=mppi_narrow.yaml,fine_costmap.yaml
+ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
+ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่างเดียว (ไว้เปรียบเทียบ)
 ```
+ตรวจกล้อง/fusion โดยหุ่นไม่วิ่ง: `ros2 launch perception_final check_fusion.launch.py` (หรือ `tools/check_fusion.sh`)
 
 ### 5. วิเคราะห์ผล
 ```bash
@@ -293,7 +321,7 @@ ws/src/perception_final/                ROS 2 package (colcon build ด้วย
   perception_final/experiment/          experiment_runner_node, where_am_i
   config/fusion.yaml                    ค่ากล้อง + fusion + YOLO (แก้ได้ไม่ต้อง build)
   config/nav2/                          nav2_common, controller_mppi/dwb, mppi_narrow, fine_costmap, fusion_layer
-  launch/                               navigation, fusion, check_fusion, mapping
+  launch/                               demo (สาธิตคำสั่งเดียว), navigation, fusion, check_fusion, mapping
 tools/                                  สคริปต์รันทดลอง (run_fusion.sh, check_fusion.sh, check_robot.py)
                                         และวิเคราะห์ (analyze_fusion.py, report_stats.py, per_run.py)
 env.sh, config_dds/                     ตั้งค่า ROS/FastDDS ฝั่งคอม (ตั้ง ROBOT_IP ก่อน)
@@ -308,4 +336,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.0-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.0-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.1-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.1-submit)

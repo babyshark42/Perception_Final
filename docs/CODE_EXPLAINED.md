@@ -14,7 +14,7 @@
 | `experiment/` | ส่ง goal ซ้ำ, จับเวลา, บันทึกผล | `experiment_runner_node.py`, `where_am_i.py` |
 | `common/` | ฟังก์ชันใช้ร่วม (มุม, PID, ปิด node อย่างปลอดภัย) | `utils.py` |
 | `config/` | parameter ทุกตัว (แก้ได้โดยไม่ต้อง build) | `fusion.yaml`, `localization.yaml`, `nav2/*.yaml`, ... |
-| `launch/` | เปิดหลาย node พร้อมกัน | `navigation.launch.py`, `fusion.launch.py`, `check_fusion.launch.py` |
+| `launch/` | เปิดหลาย node พร้อมกัน | `demo.launch.py`, `navigation.launch.py`, `fusion.launch.py`, `check_fusion.launch.py`, `mapping.launch.py` |
 
 ---
 
@@ -176,9 +176,19 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 - **Costmap:** `static_layer` (แผนที่) + `obstacle_layer` (LiDAR) + **`fusion_layer`** (fusion) + `inflation_layer` (ขยายสิ่งกีดขวางออกตามขนาดหุ่น); `fine_costmap.yaml` ใช้ความละเอียด 2.5 cm
 - `nav2_common.yaml`: `transform_tolerance: 2.0` แก้บั๊กของ Nav2 Humble ที่ goal กลายเป็น (0,0) ถ้า TF เก่า (PROBLEMS.md ข้อ 21)
 
-**Launch:**
-- `navigation.launch.py controller:=mppi fusion:=true relay:=true extra_params:=mppi_narrow.yaml,fine_costmap.yaml`
-- `fusion.launch.py`: image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง
+**Launch files** (`launch/`):
+
+| ไฟล์ | ใช้ทำอะไร |
+|---|---|
+| `demo.launch.py` | สาธิตด้วยคำสั่งเดียว: `navigation.launch.py` ด้วยค่าเดียวกับการทดลอง (mppi + `mppi_narrow.yaml`, `fine_costmap.yaml`, relay, PID) และ `fusion:=true/false` |
+| `navigation.launch.py` | AMCL + Nav2; argument `controller`, `fusion`, `relay`, `use_pid`, `extra_params`, `rviz` |
+| `fusion.launch.py` | image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง (navigation `fusion:=true` เรียกให้) |
+| `check_fusion.launch.py` | ตรวจ calibration โดยไม่เปิด Nav2 |
+| `mapping.launch.py` | ทำแผนที่ (slam_toolbox) |
+
+**ไฟล์ ↔ node:** node ที่เขียนเองแยกไฟล์ละ 1 node รันเดี่ยวได้ด้วย `ros2 run perception_final <executable>`
+(ชื่อ executable = ชื่อ node ยกเว้น `robot_relay_node.py` → `robot_relay`, `drive_controller_node.py` → `drive_controller`,
+`experiment_runner_node.py` → `experiment_runner`; ลงทะเบียนใน `setup.py`)
 
 ---
 

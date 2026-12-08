@@ -8,7 +8,8 @@ Arguments
   map               path to the map yaml (default: ~/Perception_Final/maps/l_field.yaml)
   global_obstacles  true | false  false = global planner ignores obstacles -> pure reactive
                                   avoidance by the local controller (config/nav2/global_reactive.yaml)
-  extra_params      yaml file(s) loaded LAST, comma separated (try values without editing the main files)
+  extra_params      yaml file(s) loaded LAST, comma separated (try values without editing the main files);
+                    a bare name such as mppi_narrow.yaml is looked up in config/nav2/
   use_pid           true | false  true = Nav2 -> /cmd_vel_auto -> drive_controller (PID) -> /cmd_vel
                                   false = Nav2 -> /cmd_vel directly
   rviz              true | false
@@ -74,7 +75,10 @@ def _setup(context):
         nav_params.append(cfg('nav2', 'fusion_layer.yaml'))
     extra = LaunchConfiguration('extra_params').perform(context)
     for f in [x for x in extra.split(',') if x.strip()]:   # one or more yaml, comma separated
-        nav_params.append(os.path.expanduser(f.strip()))
+        f = os.path.expanduser(f.strip())
+        if not os.path.isabs(f) and not os.path.exists(f):   # bare name -> config/nav2/<name>
+            f = cfg('nav2', f)
+        nav_params.append(f)
     # Where the final Nav2 velocity goes
     nav_out = '/cmd_vel_auto' if use_pid else '/cmd_vel'
 
