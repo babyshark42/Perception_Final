@@ -281,9 +281,35 @@ class ExperimentRunner(Node):
             time.sleep(0.3)
         time.sleep(1.5)                        # let AMCL settle
 
+    def wait_fresh_tf(self, max_age=0.6, hold=1.0, timeout=15.0):
+        """Wait until map->odom (AMCL) and odom->base (robot, over WiFi) are both fresh for
+        `hold` seconds. 8 Dec: a goal sent during a 1.5-2.4 s WiFi stall of the robot's TF made
+        Nav2 answer "Reached the goal!" without moving (goal transformed with stale TF)."""
+        t_end, ok_since = time.time() + timeout, None
+        while time.time() < t_end:
+            try:
+                now = time.time()
+                a1 = self.tf.lookup_transform('odom', 'base_footprint', Time())
+                a2 = self.tf.lookup_transform('map', 'odom', Time())
+                age_odom = now - (a1.header.stamp.sec + a1.header.stamp.nanosec * 1e-9)
+                age_map = now - (a2.header.stamp.sec + a2.header.stamp.nanosec * 1e-9)
+                fresh = age_odom < max_age and age_map < max_age + 0.3
+            except Exception:
+                fresh = False
+            if fresh:
+                ok_since = ok_since or time.time()
+                if time.time() - ok_since >= hold:
+                    return True
+            else:
+                ok_since = None
+            time.sleep(0.05)
+        print('  !! TF still stale after %.0f s (robot WiFi?) - sending the goal anyway' % timeout)
+        return False
+
     def navigate(self, xyyaw, record):
         """Send a goal and block until it finishes. Returns (status, t_total)."""
         self.recoveries = 0
+        self.wait_fresh_tf()
         goal = NavigateToPose.Goal(pose=self.make_pose(xyyaw))
         fut = self.nav.send_goal_async(goal, feedback_callback=self._on_feedback)
         while not fut.done():

@@ -31,6 +31,7 @@ mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 # every PC node reads /odom_pc /tf_pc /tf_static_pc. 8 Dec: without it /odom fell to 8.6 Hz,
 # 2.3 s late as soon as Nav2 started -> AMCL never published map, Nav2 never became ready.
 RELAY=${RELAY:-true}
+RVIZ=${RVIZ:-true}           # with relay RViz reads /tf_pc on the PC: no extra load on the robot
 RUNNER_REMAP=""
 BAG_TOPICS="/scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan /amcl_pose \
 /experiment/cue /fusion/scan /fusion/objects /detections /map"
@@ -59,7 +60,7 @@ run_step() {   # step mode(lidar|fusion) case n field-text
   while ! python3 "$ROOT/tools/check_robot.py" --camera; do
     read -r -p "!! robot data missing or late - Enter to check again: " _; done
   local fus=false; [ "$mode" = fusion ] && fus=true
-  setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=false \
+  setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=$RVIZ \
       fusion:=$fus relay:=$RELAY extra_params:="$EXTRA" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 ..."; for _ in $(seq 1 60); do ros2 action list 2>/dev/null | grep -q navigate_to_pose && break; sleep 1; done; sleep 3
