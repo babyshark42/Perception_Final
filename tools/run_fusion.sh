@@ -27,8 +27,19 @@ RES_DIR="$ROOT/results/$SESSION"; BAG_DIR="$ROOT/bags/$SESSION"; LOG_DIR="$RES_D
 CFG="$ROOT/ws/src/perception_final/config"
 EXTRA="$CFG/nav2/mppi_narrow.yaml,$CFG/nav2/fine_costmap.yaml"
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
-BAG_TOPICS="/tf /tf_static /scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan /amcl_pose \
+# RELAY=true (default): the throttled Pi sends /odom and /tf ONCE to robot_relay on the PC,
+# every PC node reads /odom_pc /tf_pc /tf_static_pc. 8 Dec: without it /odom fell to 8.6 Hz,
+# 2.3 s late as soon as Nav2 started -> AMCL never published map, Nav2 never became ready.
+RELAY=${RELAY:-true}
+RUNNER_REMAP=""
+BAG_TOPICS="/scan_fixed /cmd_vel_nav /cmd_vel /plan /local_plan /amcl_pose \
 /experiment/cue /fusion/scan /fusion/objects /detections /map"
+if [ "$RELAY" = true ]; then
+  BAG_TOPICS="$BAG_TOPICS /tf_pc /tf_static_pc /odom_pc"
+  RUNNER_REMAP="-r /tf:=/tf_pc -r /tf_static:=/tf_static_pc -r /odom:=/odom_pc"
+else
+  BAG_TOPICS="$BAG_TOPICS /tf /tf_static"
+fi
 NAV_PID=""; BAG_PID=""
 
 banner() { echo; echo "════════════════════════════════════════════════════════════"; echo "  $*"; echo "════════════════════════════════════════════════════════════"; }
@@ -49,13 +60,13 @@ run_step() {   # step mode(lidar|fusion) case n field-text
     read -r -p "!! robot data missing or late - Enter to check again: " _; done
   local fus=false; [ "$mode" = fusion ] && fus=true
   setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=false \
-      fusion:=$fus extra_params:="$EXTRA" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
+      fusion:=$fus relay:=$RELAY extra_params:="$EXTRA" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 ..."; for _ in $(seq 1 60); do ros2 action list 2>/dev/null | grep -q navigate_to_pose && break; sleep 1; done; sleep 3
   setsid ros2 bag record -o "$BAG_DIR/${step}_${mode}_${case}" $BAG_TOPICS > "$LOG_DIR/bag_${step}.log" 2>&1 &
   BAG_PID=$!; sleep 2
   local cue_arg=""; [[ "$case" == cross_* ]] && cue_arg="-p cue_along:=$CUE"
-  ros2 run perception_final experiment_runner --ros-args \
+  ros2 run perception_final experiment_runner --ros-args $RUNNER_REMAP \
       --params-file "$CFG/experiment.yaml" -p case:="$case" -p n_runs:="$n" -p return_to_start:=false \
       -p controller_label:="mppi_$mode" -p results_dir:="$RES_DIR" $cue_arg
   echo "step $step done"; cleanup
@@ -66,7 +77,7 @@ cat > "$RES_DIR/SESSION.md" <<EOT
 # $SESSION (camera-LiDAR fusion assignment)
 started: $(date '+%Y-%m-%d %H:%M'), git $(git -C "$ROOT" rev-parse --short HEAD)
 MPPI + mppi_narrow.yaml + fine_costmap.yaml (2.5 cm); fusion steps add fusion.launch.py + fusion_layer.yaml
-runs per step: $N, GO cue at $CUE m (crossing)
+runs per step: $N, GO cue at $CUE m (crossing), relay: $RELAY
 EOT
 BOTTLE="Put the CLEAR alcohol bottle in leg 2 about 1 m after the corner, 12 cm from the
 corridor centre toward the INNER side (on the robot's usual line). No other obstacles.
