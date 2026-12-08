@@ -143,6 +143,6 @@ maps/                             แผนที่สนาม L-field
 ## สถานะและข้อจำกัด
 - ข้อมูลในรายงาน (8 ธ.ค.) เก็บด้วยกล้องตำแหน่งเดิม ค่าใน `config/fusion.yaml` ตอนนี้เป็นของ**กล้องตำแหน่งใหม่**:
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
-  (roll ~7° และ focal length ยังไม่ได้ calibrate) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
+  (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v1.0-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.0-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v1.1-submit`](https://github.com/babyshark42/Perception_Final/tree/v1.1-submit)

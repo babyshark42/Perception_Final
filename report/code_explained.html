@@ -198,7 +198,7 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 - <strong>จุด LiDAR</strong> (แดง = ใกล้, น้ำเงิน = ไกล) ต้องตกบนวัตถุจริงที่ความสูงประมาณ 17 cm ถ้าเลื่อนไปทางซ้ายหรือขวา แปลว่า <code>cam_yaw</code> หรือ <code>cam_y</code> ผิด
 - <strong>กรอบ YOLO</strong> พร้อมระยะที่ fusion ได้ และแหล่งของระยะ (lidar หรือ camera)
 - วาดแค่ 5 fps (<code>max_rate</code>) เพื่อไม่แย่ง CPU จาก Nav2</p>
-<h3>3.5 <code>config/fusion.yaml</code>: ค่าติดตั้งกล้อง (วัด 8 ธ.ค.)</h3>
+<h3>3.5 <code>config/fusion.yaml</code>: ค่าติดตั้งกล้อง (ค่าปัจจุบัน หลังย้ายกล้อง 8 ธ.ค. ค่ำ)</h3>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -224,18 +224,23 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 <td>0.12 m</td>
 </tr>
 <tr>
+<td><code>cam_roll</code></td>
+<td>เอียงข้าง</td>
+<td>−0.125 rad (ภาพเอียงประมาณ 7°)</td>
+</tr>
+<tr>
 <td><code>cam_pitch</code></td>
 <td>+ = ก้ม, − = เงย</td>
-<td>−0.14 rad (เงยประมาณ 8°)</td>
+<td>+0.036 rad (ก้มประมาณ 2°)</td>
 </tr>
 <tr>
 <td><code>cam_yaw</code></td>
 <td>+ = หันซ้าย</td>
-<td>+0.14 rad (ประมาณ 8°)</td>
+<td>−0.026 rad (ประมาณ −1.5°)</td>
 </tr>
 </tbody>
 </table>
-<p>pitch และ yaw หาจากการเทียบภาพกับจุด LiDAR บนผนัง (ดูรายงานหัวข้อ 4.2)</p>
+<p>pitch และ yaw หาจากขวดที่วางรู้ตำแหน่ง (1.20 m กลางทาง) ส่วน roll หาจากความลาดของขอบผนังในภาพ (รายงานหัวข้อ 4.7); x, y, z วัดด้วยไม้บรรทัด</p>
 <hr />
 <h2>4. Localization และเครือข่าย</h2>
 <h3>4.1 <code>localization/scan_fix_node.py</code></h3>

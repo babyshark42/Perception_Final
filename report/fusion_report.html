@@ -13,7 +13,7 @@ code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:10.5pt}pre{backgroun
 
 <h1>รายงานสรุป: Navigation ด้วย Camera-LiDAR Fusion บน TurtleBot3</h1>
 <p>FRA503 (AMR) งาน Final — package <code>perception_final</code> (ROS 2 Humble, Nav2 MPPI)<br>
-<b>ฉบับสรุปจากข้อมูลที่มี ณ 8 ธ.ค. 2569 (ประมาณ 17:00)</b> — รอบปรับปรุงหลัง calibrate กล้องยังเก็บไม่ครบ</p>
+<b>ฉบับสมบูรณ์ ข้อมูลถึง 8 ธ.ค. 2569 (ค่ำ)</b> — รอบปรับปรุงหลัง calibrate กล้องเก็บได้ 1 รอบ (ระบุไว้ในหัวข้อ 4.7 และ 6)</p>
 
 <div class="warn">ตัวเลขทั้งหมดมาจากการทดลองจริงบนหุ่น (<code>results/</code>, <code>bags/</code>) ไม่มีการปรับแต่งค่า
 รอบที่ผิดปกติแสดงตามสถานะที่โปรแกรมบันทึก พร้อมหมายเหตุของผู้ทดลอง</div>
@@ -155,10 +155,29 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td>MPPI</td><td>4/5 (รอบ 5 TIMEOUT แต่หุ่นถึงจุดหมายจริงตามบันทึก)</td><td>39.8</td><td>0.175</td><td>16</td></tr>
 </table>
 
+<h3>4.7 การ calibrate กล้อง และการย้ายตำแหน่งกล้อง</h3>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_calib.png" style="width:100%"><figcaption class="note">
+รูปที่ 5 ภาพจาก <code>fusion_view_node</code> (เส้นเขียว = ระยะบนพื้นตามค่า calibration, จุด = LiDAR, กรอบเหลือง = YOLO + ระยะจาก fusion)
+(a) กล้องตำแหน่งเดิม + ค่าเดา: ขวดที่วางกลางทางไปอยู่ชิดขอบขวาของภาพ (กล้องหันซ้าย), ระยะได้ครึ่งเดียวของจริง
+(b) กล้องตำแหน่งใหม่ + ค่าที่ calibrate แล้ว: ขวดใสที่ 1.20 m กลางทางวัดได้ 1.23 m จากกล้อง (LiDAR ยิงทะลุ จุดสีน้ำเงินคือผนังปลายทาง)
+เส้นบนพื้นเอียงตามภาพที่เอียง 7° (roll)
+(c) ขวดทึบเยื้องซ้าย: LiDAR ยิงโดน (จุดบนตัวขวด) แต่ YOLO ระบุเป็น <code>person</code> และกรอบสิ้นสุดที่ขอบล่างของฉลาก ไม่ถึงก้นขวดใส</figcaption></figure>
+<table width="100%" border="1" cellpadding="3">
+<tr><th>ขั้น</th><th>ค่ากล้อง</th><th>วิธีหา</th><th>ผล (ขวดกลางทาง)</th></tr>
+<tr><td class="l">ค่าเดา (ข้อมูลหลัก 8 ธ.ค.)</td><td class="l">สูง 0.20 m, ตรงกลาง, ไม่ก้ม/หัน</td><td class="l">เดา</td><td class="l">1.20 m → 0.61 m, มุมคลาด −12..−19°</td></tr>
+<tr><td class="l">calibrate ตำแหน่งเดิม (รอบปรับปรุง)</td><td class="l">x 0.068, y +0.04, z 0.12 (วัด), pitch −8° (เงย), yaw +8° (หันซ้าย)</td><td class="l">ไม้บรรทัด + เทียบจุด LiDAR บนผนังกับภาพ</td><td class="l">มุม −1.5..−2.7°</td></tr>
+<tr><td class="l">ย้ายกล้องให้ตรงขึ้น (ค่าปัจจุบัน)</td><td class="l">pitch +2° (ก้ม), yaw −1.5°, roll −7°</td><td class="l">ขวดที่ 1.20 m กลางทาง + ความลาดของขอบผนังปลายทางในภาพ</td><td class="l"><b>1.20–1.26 m, มุม 0.0°</b></td></tr>
+</table>
+<p><b>ข้อจำกัดที่ยังเหลือ:</b> ตรวจความถูกต้องได้เฉพาะกลางภาพ ที่ขอบภาพ (รูปที่ 5c) ระยะจากกล้องได้ 1.78 m ขณะที่ LiDAR ในกรอบได้ประมาณ 1.0–1.1 m
+สาเหตุที่น่าจะเป็นคือกรอบ YOLO ไม่คลุมถึงก้นขวด (ส่วนใส) ทำให้ "จุดแตะพื้น" ที่ใช้คำนวณสูงกว่าจริง (ระยะ ground-plane ไวต่อพิกเซลมาก:
+ที่ 1 m ขอบล่างคลาด 10 px ≈ ระยะคลาด 30–40 cm) และ focal length ยังมาจากมุมมองกล้องที่เดา ยังไม่ได้ทำ intrinsic calibration
+— จุดนี้เป็นข้อด้อยสำคัญของการหาระยะด้วยกล้องอย่างเดียว</p>
+<p><b>ขวดใสกับพื้นหลัง:</b> ขวดใสใบเดียวกันที่ระยะใกล้เคียงกัน YOLO ให้ score 0.79–0.90 เมื่อด้านหลังมีของสีเข้ม แต่<b>ไม่เจอเลย</b>เมื่อด้านหลังเป็นผนังขาว
+(ทดสอบซ้ำโดยลดเกณฑ์ score ถึง 0.05 ก็ยังไม่เจอ) — ความสามารถของ fusion กับวัตถุใสจึงขึ้นกับฉากหลัง</p>
 <h2>5. เปรียบเทียบข้อดีข้อด้อย</h2>
 <table width="100%" border="1" cellpadding="3">
 <tr><th>หัวข้อ</th><th>LiDAR อย่างเดียว</th><th>Camera-LiDAR Fusion</th></tr>
-<tr><td class="l">วัตถุใส / เตี้ยกว่าระนาบสแกน</td><td class="l">❌ ไม่เห็น ขวดใสโปร่งต่อ laser (Assignment 10 รอบ 9, sim ทับขวด)</td><td class="l">✅ เห็นได้จากกล้อง + ระยะจากจุดตัดพื้น (sim อ้อมผ่าน +8.7 cm) — แต่บนหุ่นจริง YOLO เห็นขวดใสบนพื้นหลังขาวได้แค่ระยะใกล้ ~0.8 m</td></tr>
+<tr><td class="l">วัตถุใส / เตี้ยกว่าระนาบสแกน</td><td class="l">❌ ไม่เห็น ขวดใสโปร่งต่อ laser (Assignment 10 รอบ 9, sim ทับขวด)</td><td class="l">✅ เห็นได้จากกล้อง + ระยะจากจุดตัดพื้น (sim อ้อมผ่าน +8.7 cm) — แต่บนหุ่นจริง YOLO เห็นขวดใสเฉพาะเมื่อพื้นหลังมีสี/ลวดลาย; หน้าผนังขาวมองไม่เห็นเลย (หัวข้อ 4.7)</td></tr>
 <tr><td class="l">รู้ชนิดวัตถุ</td><td class="l">❌ ทุกอย่างเป็นจุด เว้นระยะเท่ากันหมด</td><td class="l">✅ เว้นระยะจากคนมากกว่า (social margin 0.25 m), ต่อยอดพฤติกรรมตาม class ได้</td></tr>
 <tr><td class="l">ความแม่นของระยะ</td><td class="l">✅ ระดับ cm ไม่ขึ้นกับการติดตั้งกล้อง</td><td class="l">⚠️ ถ้า LiDAR ไม่เห็น ระยะมาจากกล้อง ขึ้นกับ calibration มาก (ค่าเดาให้ระยะครึ่งเดียวของจริง); LiDAR ทะลุขวดใสไปโดนผนังหลังขวดทำให้ได้ระยะผนังแทน</td></tr>
 <tr><td class="l">ความน่าเชื่อถือ / false positive</td><td class="l">✅ ไม่มี "ของผี" จาก classifier; ผลซ้ำได้ (เวลา median 38–39 s)</td><td class="l">❌ YOLO ตรวจจับผิดหรือระยะผิด → สิ่งกีดขวางผี หุ่นหมุน/ค้าง (fusion ขวด 58.7 s vs 35.4 s, ค้าง 80 s)</td></tr>
@@ -177,13 +196,14 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 
 <h2>6. สถานะและงานที่เหลือ</h2>
 <ul>
-<li>✅ เก็บข้อมูลครบ: LiDAR vs Fusion × (ขวด, คน ขวา→ซ้าย, คน ซ้าย→ขวา); Assignment 10 คน ซ้าย→ขวา (DWB, MPPI)</li>
-<li>✅ ปรับปรุง: YOLO บน GPU, calibrate กล้อง</li>
-<li>⏳ ตรวจ "ขวด" ที่ขอบขวาของภาพ แล้วรันรอบปรับปรุง (fusion ขวด, คนเดินตัด) ให้ครบ 5 รอบเพื่อเทียบก่อน/หลัง</li>
-<li>⏳ ปรับตัวกรองพื้นหลังสำหรับขวดใสที่อยู่ใกล้ผนัง</li>
+<li>✅ เก็บข้อมูลครบ: LiDAR vs Fusion × (ขวด, คน ขวา→ซ้าย, คน ซ้าย→ขวา) อย่างละ 5 รอบ; Assignment 10 คน ซ้าย→ขวา (DWB, MPPI)</li>
+<li>✅ ปรับปรุง: YOLO บน GPU (2.4 → 23.5 Hz), calibrate กล้อง, ย้ายกล้องให้ตรงขึ้น (สิ่งกีดขวางผีที่ขอบขวาไม่พบอีกหลังย้าย)</li>
+<li>⚠️ รอบปรับปรุงมีเพียง 1 รอบ (ขวดใส, กล้องตำแหน่งเดิมที่ calibrate แล้ว) — ยังสรุปผลก่อน/หลังเชิงสถิติไม่ได้</li>
+<li>⏳ intrinsic calibration (focal length) ด้วย ArUco/checkerboard และตรวจระยะที่ขอบภาพ</li>
+<li>⏳ ตัวกรองพื้นหลังสำหรับขวดใสที่อยู่ใกล้ผนัง (<code>background_gap</code>)</li>
 </ul>
 
-<h2>7. ปัญหาที่พบระหว่างทดลอง (สรุป; รายละเอียดใน <code>docs/PROBLEMS.md</code> ข้อ 17–30)</h2>
+<h2>7. ปัญหาที่พบระหว่างทดลอง (สรุป; รายละเอียดใน <code>docs/PROBLEMS.md</code> ข้อ 17–33)</h2>
 <table width="100%" border="1" cellpadding="3">
 <tr><th>ปัญหา</th><th>สาเหตุ</th><th>การแก้</th></tr>
 <tr><td class="l">delay ทุก topic เป็นวัน/ชั่วโมง</td><td class="l">Pi ไม่มี RTC, router ไม่มีเน็ต</td><td class="l">ตั้งเวลาผ่าน ssh, check_robot.py วินิจฉัยอัตโนมัติ</td></tr>
@@ -193,7 +213,10 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">หุ่นไม่วิ่ง</td><td class="l">torque OFF; multicast PC→หุ่นหาย (/cmd_vel ไม่ถึง)</td><td class="l">/motor_power; FastDDS unicast ใน env.sh</td></tr>
 <tr><td class="l">fusion ไม่เห็นคน</td><td class="l">YOLO บน CPU 2 Hz</td><td class="l">GPU 23.5 Hz, ภาพ debug 5 fps</td></tr>
 <tr><td class="l">ระยะ/มุมจากกล้องผิด</td><td class="l">ค่าติดตั้งกล้องเดา, กล้องเยื้อง</td><td class="l">วัดจริง + เทียบจุด LiDAR บนผนัง</td></tr>
-<tr><td class="l">สิ่งกีดขวางผีด้านขวา</td><td class="l">YOLO "bottle" ที่ขอบขวาของภาพ</td><td class="l">⏳ กำลังตรวจ</td></tr>
+<tr><td class="l">สิ่งกีดขวางผีด้านขวา</td><td class="l">YOLO "bottle" ที่ขอบขวาของภาพ (กล้องตำแหน่งเดิม)</td><td class="l">หลังย้ายกล้องไม่พบอีก</td></tr>
+<tr><td class="l">ภาพเอียง 7° หลังย้ายกล้อง</td><td class="l">ขายึดกล้องเอียง</td><td class="l"><code>cam_roll</code> −0.125 จากความลาดขอบผนังในภาพ</td></tr>
+<tr><td class="l">YOLO ไม่เห็นขวดใสหน้าผนังขาว</td><td class="l">วัตถุใสไม่มี contrast กับพื้นหลัง</td><td class="l">ข้อจำกัด (บันทึกในรายงาน)</td></tr>
+<tr><td class="l">ระยะจากกล้องคลาดที่ขอบภาพ</td><td class="l">กรอบ YOLO ไม่ถึงก้นขวด, focal length เดา</td><td class="l">⏳ intrinsic calibration</td></tr>
 </table>
 <h2 style="page-break-before:always">ภาคผนวก: ข้อมูลรายรอบ (จาก summary.csv)</h2>
 <h3>ขวดใส — LiDAR</h3><p class="note"><code>results/fusion_20261208_1442/mppi_lidar_static_bottle/summary.csv</code></p>
