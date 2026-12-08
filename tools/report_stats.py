@@ -41,6 +41,9 @@ METRICS = [('t_total', 'Run time (s)'), ('min_front', 'Closest front distance mi
 # English case names for figures (the Thai names stay in the HTML/CSV tables)
 PLOT_NAME = {'ขวดใส': 'Clear bottle', 'คนเดิน ขวา→ซ้าย': 'Person crossing R to L',
              'คนเดิน ซ้าย→ขวา': 'Person crossing L to R'}
+# Thai metric names for the HTML table (figures keep the English METRICS labels)
+TABLE_METRIC = {'t_total': 'เวลาวิ่ง (s)', 'min_front': 'ระยะใกล้สุดด้านหน้า min_front (m)',
+                'recoveries': 'จำนวน recovery ต่อรอบ'}
 PLOT_TICK = {'ขวดใส': 'Clear\nbottle', 'คนเดิน ขวา→ซ้าย': 'Person\nR to L', 'คนเดิน ซ้าย→ขวา': 'Person\nL to R'}
 
 
@@ -70,13 +73,18 @@ def stats_table():
         L, F = load(dl), load(df)
         for k, lab in METRICS:
             a, b = vals(L, k, k == 't_total'), vals(F, k, k == 't_total')
-            p = mannwhitneyu(a, b, alternative='two-sided', method='exact').pvalue
+            # exact p is only valid without ties; recovery counts have many ties (lots of 0)
+            # -> normal approximation with tie correction (+ continuity) in that case
+            ties = len(np.unique(np.concatenate([a, b]))) < len(a) + len(b)
+            p = mannwhitneyu(a, b, alternative='two-sided',
+                             method='asymptotic' if ties else 'exact').pvalue
+            tie_mark = '†' if ties else ''
             fmt = '%.1f' if k == 't_total' else ('%.3f' if k == 'min_front' else '%.1f')
             s = lambda x: f'{fmt % x.mean()} ± {fmt % x.std(ddof=1)}'  # noqa: E731
             m = lambda x: f'{fmt % np.median(x)} [{fmt % x.min()}–{fmt % x.max()}]'  # noqa: E731
             sig = 'ต่างอย่างมีนัยสำคัญ' if p < 0.05 else 'ไม่พบความต่างที่มีนัยสำคัญ'
-            out.append(f'<tr><td>{name}</td><td class="l">{lab}</td><td>{s(a)} (n={len(a)})</td><td>{m(a)}</td>'
-                       f'<td>{s(b)} (n={len(b)})</td><td>{m(b)}</td><td>{p:.3f}</td><td class="l">{sig}</td></tr>')
+            out.append(f'<tr><td>{name}</td><td class="l">{TABLE_METRIC[k]}</td><td>{s(a)} (n={len(a)})</td><td>{m(a)}</td>'
+                       f'<td>{s(b)} (n={len(b)})</td><td>{m(b)}</td><td>{p:.3f}{tie_mark}</td><td class="l">{sig}</td></tr>')
             csv_rows.append([name, k, len(a), a.mean(), a.std(ddof=1), np.median(a),
                              len(b), b.mean(), b.std(ddof=1), np.median(b), p])
     out.append('</table>')

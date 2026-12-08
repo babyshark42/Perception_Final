@@ -4,7 +4,8 @@ body{font-family:"TH Sarabun New",Garuda,sans-serif;font-size:16pt;line-height:1
 h1{font-size:24pt;margin-bottom:0}h2{font-size:20pt;border-bottom:1px solid #888;margin-top:22pt}h3{font-size:17pt}h4{font-size:16pt;margin:10pt 0 4pt 0}
 table{border-collapse:collapse;margin:6pt 0 10pt 0;font-size:14pt}th,td{border:1px solid #777;padding:2pt 6pt;text-align:center}
 th{background:#e8e8e8}td.l{text-align:left}.note{color:#555;font-size:14pt}
-code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:7pt}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
+code,pre{font-family:"DejaVu Sans Mono",monospace}code{font-size:11pt}td code,th code{font-size:10pt}pre code{font-size:inherit}pre{font-size:7pt}
+thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}figure,img{break-inside:avoid}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
 table{max-width:100%}code{overflow-wrap:anywhere}
 .warn{background:#fff4e0;border-left:4px solid #e0a000;padding:4pt 8pt}
 </style></head><body><h1>อธิบายโค้ด: Camera-LiDAR Fusion Navigation (package <code>perception_final</code>)</h1>
@@ -67,7 +68,7 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 <p><img style="width:100%" alt="system architecture" src="../docs/architecture/system_architecture.png" /></p>
 <p>รวม 30 node (หุ่น 4, คอม 26). ตารางหน้าที่ของแต่ละ node และ topic สำคัญอยู่ใน <a href="../README.md#สถาปัตยกรรมระบบ-system-architecture">README</a></p>
 <h2>1. ภาพรวมการไหลของข้อมูล</h2>
-<pre><code>หุ่น (Raspberry Pi)
+<pre style="font-size:7.0pt"><code>หุ่น (Raspberry Pi)
   turtlebot3 bringup  ──► /odom, /tf, /scan (LiDAR 5 Hz)
   v4l2_camera         ──► /image_raw/compressed (JPEG 320x240, 30 fps)
         │  WiFi (FastDDS unicast)
@@ -148,12 +149,12 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 </tbody>
 </table>
 <p><strong>สมการของ <code>ground_point()</code>:</strong></p>
-<pre><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
+<pre style="font-size:7.5pt"><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
 d     = R · d_cam                          หมุนเข้า frame base
 p     = c + s·d,   s = −c_z / d_z          จุดที่รังสีตัดพื้น (c = ตำแหน่งกล้อง, c_z = ความสูงกล้อง)
 </code></pre>
 <p>ถ้า <code>d_z ≥ 0</code> แปลว่ารังสีชี้ขึ้นและไม่ตัดพื้น จึงคืนค่า None
-ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code>ground_max_range</code>)</p>
+ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30–40 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code>ground_max_range</code>)</p>
 <h3>3.2 <code>perception/fusion_node.py</code>: รวมข้อมูลและส่งให้ Nav2</h3>
 <p><strong><code>_on_dets()</code> (บรรทัด 141) ทำงานทุกครั้งที่มี detection ใหม่:</strong></p>
 <ol>
@@ -330,7 +331,7 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 <li><strong>รอ TF สด</strong> (<code>wait_fresh_tf</code>) ก่อนส่ง goal</li>
 <li>ส่ง <code>NavigateToPose</code> แล้วเริ่มจับเวลาตอน Nav2 รับ goal</li>
 <li>ระหว่างวิ่งบันทึกตำแหน่ง, คำสั่งความเร็ว, ระยะ LiDAR ใกล้สุด และ recovery</li>
-<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
+<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m ในขาที่สอง (นับจากหัวมุม, <code>cue_along</code>) จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
 <li>จบรอบ: คำนวณตัวชี้วัดแล้วเขียน <code>run_XX.csv</code> และ <code>summary.csv</code>; ถ้า SUCCEEDED ใน &lt; 5 s จะติดป้าย <code>FAKE_SUCCESS</code></li>
 <li>ขับกลับจุดเริ่มอัตโนมัติ</li>
 </ol>
@@ -373,7 +374,7 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 </tbody>
 </table>
 <p><strong>วิธีรันแบบย่อ</strong></p>
-<pre><code class="language-bash">source ~/Perception_Final/env.sh            # ROS, venv, DDS unicast (ROBOT_IP)
+<pre style="font-size:9.0pt"><code class="language-bash">source ~/Perception_Final/env.sh            # ROS, venv, DDS unicast (ROBOT_IP)
 ~/Perception_Final/tools/check_fusion.sh    # ตรวจกล้อง + LiDAR + calibration
 STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh   # LiDAR vs fusion กับขวดใส
 python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กราฟ

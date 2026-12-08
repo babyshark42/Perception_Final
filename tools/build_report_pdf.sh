@@ -36,6 +36,7 @@ echo "fusion_report.pdf: $N pages, page $P = A3 architecture"
 
 # 3) standalone code explanation + Word versions
 pdf code_explained.html code_explained.pdf
+pdf cheat_sheet.html cheat_sheet.pdf
 for n in fusion_report code_explained; do
   timeout 120 soffice --headless --convert-to "docx:MS Word 2007 XML" "$n.html" >/dev/null 2>&1 || echo "docx $n failed"
 done

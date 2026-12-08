@@ -7,7 +7,8 @@ body{font-family:"TH Sarabun New",Garuda,sans-serif;font-size:16pt;line-height:1
 h1{font-size:24pt;margin-bottom:0}h2{font-size:20pt;border-bottom:1px solid #888;margin-top:22pt}h3{font-size:17pt}h4{font-size:16pt;margin:10pt 0 4pt 0}
 table{border-collapse:collapse;margin:6pt 0 10pt 0;font-size:14pt}th,td{border:1px solid #777;padding:2pt 6pt;text-align:center}
 th{background:#e8e8e8}td.l{text-align:left}.note{color:#555;font-size:14pt}
-code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:7pt}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
+code,pre{font-family:"DejaVu Sans Mono",monospace}code{font-size:11pt}td code,th code{font-size:10pt}pre code{font-size:inherit}pre{font-size:7pt}
+thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}figure,img{break-inside:avoid}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
 table{max-width:100%}code{overflow-wrap:anywhere}
 .warn{background:#fff4e0;border-left:4px solid #e0a000;padding:4pt 8pt}
 </style></head><body>
@@ -25,8 +26,7 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 
 <h2>2. หลักการและการทำงานของโค้ด</h2>
 <h3>2.1 แนวคิด</h3>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>เซนเซอร์</th><th>รู้อะไร</th><th>ไม่รู้อะไร</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>เซนเซอร์</th><th>รู้อะไร</th><th>ไม่รู้อะไร</th></tr></thead>
 <tr><td>Camera + YOLOv8n</td><td class="l">วัตถุ<b>คืออะไร</b> (bottle, person) และอยู่<b>ทิศไหน</b> (ตำแหน่ง pixel)</td><td class="l">ระยะทาง</td></tr>
 <tr><td>LiDAR LDS-01 (2D, สูง ~17 cm)</td><td class="l"><b>ระยะ</b>แม่นระดับ cm</td><td class="l">ไม่รู้ว่าเป็นอะไร, ยิงทะลุวัตถุใส (ขวดน้ำ), ไม่เห็นของที่เตี้ยกว่าระนาบสแกน</td></tr>
 </table>
@@ -34,7 +34,7 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 จากนั้นส่งผลให้ Nav2 ในรูป LaserScan เสมือน เพื่อให้ costmap เห็นวัตถุที่ LiDAR มองไม่เห็น และเว้นระยะจากคนมากกว่าสิ่งของ</p>
 
 <h3>2.2 โครงสร้าง node</h3>
-<pre>
+<pre style="font-size:7.0pt">
 หุ่น (Pi):  turtlebot3 bringup (/odom /scan /tf)   v4l2_camera (/image_raw/compressed 320x240 30 fps)
                │                                     │  WiFi (FastDDS unicast)
 PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► /camera/image_raw + camera_info
@@ -48,8 +48,7 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
                      experiment_runner_node ─► ส่ง goal, วัดผล, summary.csv
 </pre>
 
-<table width="100%" border="1" cellpadding="3">
-<tr><th>ไฟล์</th><th>หน้าที่</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ไฟล์</th><th>หน้าที่</th></tr></thead>
 <tr><td class="l"><code>vision/yolo_tracker_node.py</code></td><td class="l">YOLOv8n + ByteTrack บนภาพกล้อง, ส่ง <code>vision_msgs/Detection2DArray</code> (class, score, bbox, track id)</td></tr>
 <tr><td class="l"><code>perception/fusion_geometry.py</code></td><td class="l">คณิตศาสตร์ล้วน ไม่มี ROS (unit-test ได้): แปลง scan เป็นจุด, transform กล้อง↔base, pinhole projection, หาจุดตัดพื้น, สร้าง virtual scan</td></tr>
 <tr><td class="l"><code>perception/fusion_node.py</code></td><td class="l">รวม detections กับ LiDAR, กำหนดรัศมีตาม class, ส่ง <code>/fusion/scan</code> ที่ 10 Hz</td></tr>
@@ -68,37 +67,35 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 </div>
 <h3>2.2.1 หน้าที่ของแต่ละ node</h3>
 <p>รวม 30 node: บนหุ่น 4, เขียนเอง 9, Nav2 15 (นับจากไฟล์ launch), TF คงที่ 2 — การเชื่อมต่อด้วย topic/service/action ดูได้จากรูปที่ 1</p>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>กลุ่ม</th><th>Node</th><th>หน้าที่</th></tr>
-<tr><td class="l" rowspan="4">บนหุ่น (Raspberry Pi)</td><td class="l"><code>turtlebot3_node</code></td><td class="l">คุยกับบอร์ด OpenCR: รับ /cmd_vel ไปขับมอเตอร์, ส่ง /odom (encoder), /imu, /joint_states, service /motor_power</td></tr>
-<tr><td class="l"><code>robot_state_publisher</code></td><td class="l">ส่ง TF ของชิ้นส่วนหุ่นตาม URDF (base_link → base_scan ฯลฯ)</td></tr>
-<tr><td class="l"><code>hlds_laser_publisher</code></td><td class="l">driver ของ LiDAR LDS-01 → /scan 360° 5 Hz</td></tr>
-<tr><td class="l"><code>v4l2_camera</code></td><td class="l">driver กล้อง USB → /image_raw/compressed (JPEG 320×240) + /camera_info</td></tr>
-<tr><td class="l" rowspan="9">เขียนเอง (perception_final)</td><td class="l"><code>robot_relay</code></td><td class="l">รับ /odom, /tf, /tf_static จากหุ่นครั้งเดียวแล้วแจกในคอมเป็น /odom_pc, /tf_pc (แก้ DDS fan-out)</td></tr>
-<tr><td class="l"><code>scan_fix_node</code></td><td class="l">แก้มุม LiDAR ที่ติดเอียง 1.8° : /scan → /scan_fixed</td></tr>
-<tr><td class="l"><code>ekf_node</code></td><td class="l">EKF รวมความเร็วล้อ + gyro → /ekf/odom (อัตราหมุนที่แม่นกว่า encoder)</td></tr>
-<tr><td class="l"><code>drive_controller</code></td><td class="l">PID แก้อัตราหมุนให้ตรงคำสั่งของ Nav2: /cmd_vel_auto → /cmd_vel</td></tr>
-<tr><td class="l"><code>image_rotate_node</code></td><td class="l">decode JPEG + หมุนภาพ 90° + ปรับ camera_info → /camera/image_raw</td></tr>
-<tr><td class="l"><code>yolo_tracker_node</code></td><td class="l">YOLOv8n + ByteTrack บน GPU → /detections (กรอบ, class, score, track id)</td></tr>
-<tr><td class="l"><code>fusion_node ★</code></td><td class="l">รวมกรอบ YOLO กับจุด LiDAR (หรือ ground-plane) → ตำแหน่งวัตถุ → /fusion/scan ให้ costmap, /fusion/objects, /fusion/markers</td></tr>
-<tr><td class="l"><code>fusion_view_node</code></td><td class="l">วาดภาพตรวจ calibration (เส้นระยะพื้น, จุด LiDAR, กรอบ) → /fusion/debug_image</td></tr>
-<tr><td class="l"><code>experiment_runner</code></td><td class="l">ส่ง goal (action navigate_to_pose), สัญญาณ GO ให้คนเดิน, จับเวลา/วัดระยะ → summary.csv</td></tr>
-<tr><td class="l" rowspan="11">Nav2</td><td class="l"><code>map_server</code></td><td class="l">โหลดแผนที่ maps/l_field → /map</td></tr>
-<tr><td class="l"><code>amcl</code></td><td class="l">particle filter หาตำแหน่งหุ่นบนแผนที่ → TF map→odom</td></tr>
-<tr><td class="l"><code>bt_navigator (+2 node ย่อย)</code></td><td class="l">Behavior Tree รับ goal แล้วสั่งวางทาง → ตามทาง → recovery; node ย่อยคือ navigate_to_pose / navigate_through_poses</td></tr>
-<tr><td class="l"><code>planner_server</code></td><td class="l">NavFn (Dijkstra) วางเส้นทางบน global costmap → /plan</td></tr>
-<tr><td class="l"><code>smoother_server</code></td><td class="l">ทำเส้นทางให้เรียบ</td></tr>
-<tr><td class="l"><code>controller_server</code></td><td class="l">MPPI คำนวณ (v, ω) 20 Hz ตามเส้นทางและหลบสิ่งกีดขวาง → /cmd_vel_nav</td></tr>
-<tr><td class="l"><code>global_costmap / local_costmap</code></td><td class="l">ตารางราคาสิ่งกีดขวาง: static + LiDAR + fusion_layer + inflation (local 3×3 m, 2.5 cm)</td></tr>
-<tr><td class="l"><code>behavior_server</code></td><td class="l">recovery: spin, backup, wait</td></tr>
-<tr><td class="l"><code>velocity_smoother</code></td><td class="l">จำกัดความเร่ง: /cmd_vel_nav → /cmd_vel_auto</td></tr>
-<tr><td class="l"><code>waypoint_follower</code></td><td class="l">วิ่งผ่านหลายจุด (เปิดไว้ตามมาตรฐาน ไม่ได้ใช้ในการทดลอง)</td></tr>
-<tr><td class="l"><code>lifecycle_manager ×2</code></td><td class="l">เปิด node ของ localization และ navigation ตามลำดับ (configure → activate)</td></tr>
-<tr><td class="l" rowspan="2">TF คงที่ของกล้อง</td><td class="l"><code>tf_camera_mount</code></td><td class="l">base_link → camera_link จากค่า cam_* ใน fusion.yaml</td></tr>
-<tr><td class="l"><code>tf_camera_optical</code></td><td class="l">camera_link → camera_optical_frame (หมุนแกนเป็นมาตรฐานกล้อง)</td></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>กลุ่ม</th><th>Node</th><th>หน้าที่</th></tr></thead>
+<tr><td class="l" rowspan="4">บนหุ่น (Raspberry Pi)</td><td class="l" style="white-space:nowrap"><code>turtlebot3_node</code></td><td class="l">คุยกับบอร์ด OpenCR: รับ /cmd_vel ไปขับมอเตอร์, ส่ง /odom (encoder), /imu, /joint_states, service /motor_power</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>robot_state_publisher</code></td><td class="l">ส่ง TF ของชิ้นส่วนหุ่นตาม URDF (base_link → base_scan ฯลฯ)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>hlds_laser_publisher</code></td><td class="l">driver ของ LiDAR LDS-01 → /scan 360° 5 Hz</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>v4l2_camera</code></td><td class="l">driver กล้อง USB → /image_raw/compressed (JPEG 320×240) + /camera_info</td></tr>
+<tr><td class="l" rowspan="9">เขียนเอง (perception_final)</td><td class="l" style="white-space:nowrap"><code>robot_relay</code></td><td class="l">รับ /odom, /tf, /tf_static จากหุ่นครั้งเดียวแล้วแจกในคอมเป็น /odom_pc, /tf_pc (แก้ DDS fan-out)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>scan_fix_node</code></td><td class="l">แก้มุม LiDAR ที่ติดเอียง 1.8° : /scan → /scan_fixed</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>ekf_node</code></td><td class="l">EKF รวมความเร็วล้อ + gyro → /ekf/odom (อัตราหมุนที่แม่นกว่า encoder)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>drive_controller</code></td><td class="l">PID แก้อัตราหมุนให้ตรงคำสั่งของ Nav2: /cmd_vel_auto → /cmd_vel</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>image_rotate_node</code></td><td class="l">decode JPEG + หมุนภาพ 90° + ปรับ camera_info → /camera/image_raw</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>yolo_tracker_node</code></td><td class="l">YOLOv8n + ByteTrack บน GPU → /detections (กรอบ, class, score, track id)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>fusion_node ★</code></td><td class="l">รวมกรอบ YOLO กับจุด LiDAR (หรือ ground-plane) → ตำแหน่งวัตถุ → /fusion/scan ให้ costmap, /fusion/objects, /fusion/markers</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>fusion_view_node</code></td><td class="l">วาดภาพตรวจ calibration (เส้นระยะพื้น, จุด LiDAR, กรอบ) → /fusion/debug_image</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>experiment_runner</code></td><td class="l">ส่ง goal (action navigate_to_pose), สัญญาณ GO ให้คนเดิน, จับเวลา/วัดระยะ → summary.csv</td></tr>
+<tr><td class="l" rowspan="11">Nav2</td><td class="l" style="white-space:nowrap"><code>map_server</code></td><td class="l">โหลดแผนที่ maps/l_field → /map</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>amcl</code></td><td class="l">particle filter หาตำแหน่งหุ่นบนแผนที่ → TF map→odom</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>bt_navigator (+2 node ย่อย)</code></td><td class="l">Behavior Tree รับ goal แล้วสั่งวางทาง → ตามทาง → recovery; node ย่อยคือ navigate_to_pose / navigate_through_poses</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>planner_server</code></td><td class="l">NavFn (Dijkstra) วางเส้นทางบน global costmap → /plan</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>smoother_server</code></td><td class="l">ทำเส้นทางให้เรียบ</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>controller_server</code></td><td class="l">MPPI คำนวณ (v, ω) 20 Hz ตามเส้นทางและหลบสิ่งกีดขวาง → /cmd_vel_nav</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>global_costmap / local_costmap</code></td><td class="l">ตารางราคาสิ่งกีดขวาง: static + LiDAR + fusion_layer + inflation (local 3×3 m, 2.5 cm)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>behavior_server</code></td><td class="l">recovery: spin, backup, wait</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>velocity_smoother</code></td><td class="l">จำกัดความเร่ง: /cmd_vel_nav → /cmd_vel_auto</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>waypoint_follower</code></td><td class="l">วิ่งผ่านหลายจุด (เปิดไว้ตามมาตรฐาน ไม่ได้ใช้ในการทดลอง)</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>lifecycle_manager ×2</code></td><td class="l">เปิด node ของ localization และ navigation ตามลำดับ (configure → activate)</td></tr>
+<tr><td class="l" rowspan="2">TF คงที่ของกล้อง</td><td class="l" style="white-space:nowrap"><code>tf_camera_mount</code></td><td class="l">base_link → camera_link จากค่า cam_* ใน fusion.yaml</td></tr>
+<tr><td class="l" style="white-space:nowrap"><code>tf_camera_optical</code></td><td class="l">camera_link → camera_optical_frame (หมุนแกนเป็นมาตรฐานกล้อง)</td></tr>
 </table>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>Topic สำคัญของ fusion</th><th>ชนิด</th><th>จาก → ไป</th><th>ความถี่</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>Topic สำคัญของ fusion</th><th>ชนิด</th><th>จาก → ไป</th><th>ความถี่</th></tr></thead>
 <tr><td class="l"><code>/image_raw/compressed</code></td><td>CompressedImage</td><td class="l">หุ่น → image_rotate_node</td><td>~30 Hz</td></tr>
 <tr><td class="l"><code>/camera/image_raw</code>, <code>/camera/camera_info</code></td><td>Image, CameraInfo</td><td class="l">image_rotate_node → yolo, fusion, view</td><td>~30 Hz</td></tr>
 <tr><td class="l"><code>/scan</code> → <code>/scan_fixed</code></td><td>LaserScan</td><td class="l">หุ่น → scan_fix_node → fusion, amcl, costmap</td><td>5 Hz</td></tr>
@@ -129,19 +126,18 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 
 <h2>3. การทดลอง</h2>
 <ul>
-<li>สนามทางเดินกว้าง ~77 cm, ระยะวิ่ง ~2.7 m ไปจุดหมายแล้วเลี้ยว (สนามเดียวกับ Assignment 10), 5 รอบต่อกรณี</li>
+<li>สนามรูปตัว L ทางเดินกว้าง ~77 cm: ขาแรกตรง ~2.65 m แล้วเลี้ยวขวา ขาที่สอง ~2.3 m (ระยะวิ่งรวม ~4.8–4.9 m) (สนามเดียวกับ Assignment 10), 5 รอบต่อกรณี</li>
 <li>Controller: Nav2 MPPI (<code>mppi_narrow.yaml</code>), costmap 2.5 cm, relay mode, DDS unicast — เหมือนกันทุกกรณี
 ต่างกันแค่มี/ไม่มี fusion</li>
 <li><b>static_bottle:</b> ขวดน้ำใสห่างจุดเริ่ม 1.20 m (รอบแรก: ห่างผนังขวา ~30 cm; รอบปรับปรุง: กึ่งกลางทาง)</li>
-<li><b>cross_rl / cross_lr:</b> คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา เมื่อหุ่นวิ่งถึง 1.3 m (สคริปต์บอก GO)</li>
+<li><b>cross_rl / cross_lr:</b> คนเดินตัดหน้า ขวา→ซ้าย / ซ้าย→ขวา เมื่อหุ่นวิ่งถึง 1.3 m ในขาที่สอง (นับจากหัวมุม; สคริปต์บอก GO)</li>
 <li>ตัวชี้วัด: สถานะ, เวลา, <code>min_front</code>/<code>min_all</code> (ระยะ LiDAR ใกล้สุดด้านหน้า/รอบตัว), จำนวนครั้งที่หยุด, recovery,
 การชนจากการสังเกตของผู้ทดลอง</li>
 </ul>
 
 <h2>4. ผลการทดลอง</h2>
 <h3>4.1 ตารางรวม (MPPI, 8 ธ.ค.)</h3>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>กรณี</th><th>โหมด</th><th>สำเร็จ</th><th>เวลาเฉลี่ย (s)</th><th>median (s)</th><th>min_front เฉลี่ย (m)</th><th>min_all เฉลี่ย (m)</th><th>หยุด รวม</th><th>recovery รวม</th><th>YOLO</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>กรณี</th><th>โหมด</th><th>สำเร็จ</th><th>เวลาเฉลี่ย (s)</th><th>median (s)</th><th>min_front เฉลี่ย (m)</th><th>min_all เฉลี่ย (m)</th><th>หยุด รวม</th><th>recovery รวม</th><th>YOLO</th></tr></thead>
 <tr><td>ขวดใส</td><td>LiDAR</td><td>4/5</td><td>35.4</td><td>35.5</td><td>0.265</td><td>0.145</td><td>0</td><td>16</td><td>—</td></tr>
 <tr><td>ขวดใส</td><td>Fusion</td><td>5/5</td><td>58.7</td><td>50.9</td><td>0.291</td><td>0.164</td><td>5</td><td>14</td><td>CPU ~2 Hz</td></tr>
 <tr><td>คน ขวา→ซ้าย</td><td>LiDAR</td><td>5/5</td><td>39.7</td><td>39.2</td><td>0.206</td><td>0.152</td><td>7</td><td>6</td><td>—</td></tr>
@@ -160,17 +156,18 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 3 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะสิ่งกีดขวางผี แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 4 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
 <h3>4.3 สถิติ: LiDAR กับ Fusion ต่างกันจริงไหม</h3>
-<p>ใช้ <b>Mann-Whitney U test</b> (two-sided, exact) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ)</p>
-<table width="100%" border="1" cellpadding="3"><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (α = 0.05)</th></tr>
+<p>ใช้ <b>Mann-Whitney U test</b> (two-sided) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ); p คำนวณแบบ exact เมื่อไม่มีค่าซ้ำ ส่วน † = มีค่าซ้ำ (เช่น recovery = 0 หลายรอบ) จึงใช้ normal approximation ที่แก้ค่าซ้ำ (tie correction)</p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (α = 0.05)</th></tr></thead>
 <tr><td>ขวดใส</td><td class="l">เวลาวิ่ง (s)</td><td>35.4 ± 0.6 (n=4)</td><td>35.5 [34.8–36.0]</td><td>58.7 ± 19.9 (n=5)</td><td>50.9 [39.2–90.9]</td><td>0.016</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
 <tr><td>ขวดใส</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.265 ± 0.119 (n=5)</td><td>0.262 [0.150–0.433]</td><td>0.291 ± 0.018 (n=5)</td><td>0.299 [0.261–0.306]</td><td>0.841</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
-<tr><td>ขวดใส</td><td class="l">จำนวน recovery ต่อรอบ</td><td>3.2 ± 7.2 (n=5)</td><td>0.0 [0.0–16.0]</td><td>2.8 ± 4.1 (n=5)</td><td>1.0 [0.0–10.0]</td><td>0.310</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>ขวดใส</td><td class="l">จำนวน recovery ต่อรอบ</td><td>3.2 ± 7.2 (n=5)</td><td>0.0 [0.0–16.0]</td><td>2.8 ± 4.1 (n=5)</td><td>1.0 [0.0–10.0]</td><td>0.264†</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
 <tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">เวลาวิ่ง (s)</td><td>39.7 ± 1.5 (n=5)</td><td>39.2 [37.9–41.4]</td><td>52.9 ± 6.5 (n=5)</td><td>52.4 [43.2–60.1]</td><td>0.008</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
 <tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.206 ± 0.062 (n=5)</td><td>0.176 [0.144–0.280]</td><td>0.227 ± 0.043 (n=5)</td><td>0.218 [0.187–0.298]</td><td>0.421</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
-<tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.2 ± 1.6 (n=5)</td><td>0.0 [0.0–3.0]</td><td>3.0 ± 2.5 (n=5)</td><td>2.0 [1.0–7.0]</td><td>0.222</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.2 ± 1.6 (n=5)</td><td>0.0 [0.0–3.0]</td><td>3.0 ± 2.5 (n=5)</td><td>2.0 [1.0–7.0]</td><td>0.202†</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
 <tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">เวลาวิ่ง (s)</td><td>50.6 ± 29.0 (n=5)</td><td>38.4 [36.0–102.4]</td><td>45.5 ± 7.4 (n=5)</td><td>41.6 [39.2–53.6]</td><td>0.151</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
 <tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.224 ± 0.020 (n=5)</td><td>0.219 [0.203–0.257]</td><td>0.169 ± 0.028 (n=5)</td><td>0.165 [0.133–0.198]</td><td>0.008</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
-<tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.0 ± 2.2 (n=5)</td><td>0.0 [0.0–5.0]</td><td>2.4 ± 1.7 (n=5)</td><td>2.0 [1.0–5.0]</td><td>0.151</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.0 ± 2.2 (n=5)</td><td>0.0 [0.0–5.0]</td><td>2.4 ± 1.7 (n=5)</td><td>2.0 [1.0–5.0]</td><td>0.104†</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+</table>
 </table><p><b>อ่านผลแบบง่าย:</b></p><ul><li><b>เวลา:</b> fusion ช้ากว่าอย่างมีนัยสำคัญในกรณีขวดใส (p = 0.016) และคนเดินขวาไปซ้าย (p = 0.008) กรณีคนเดินซ้ายไปขวาไม่ต่างอย่างมีนัยสำคัญ (p = 0.151)</li><li><b>ระยะใกล้สุดด้านหน้า:</b> ไม่ต่างกันในกรณีขวดและคนเดินขวาไปซ้าย; คนเดินซ้ายไปขวา fusion เข้าใกล้มากกว่า (0.169 vs 0.224 m, p = 0.008) ทั้งที่ fusion ควรเว้นระยะจากคนมากกว่า — สอดคล้องกับที่ YOLO ทำงานแค่ 2.4 Hz จน fusion แทบไม่เห็นคน</li><li><b>recovery:</b> fusion มีแนวโน้มมากกว่า แต่ไม่ถึงระดับนัยสำคัญ</li><li><b>ข้อจำกัด:</b> n = 5 ต่อกลุ่ม ค่า p ต่ำสุดที่เป็นไปได้คือ 0.008 การ "ไม่พบความต่าง" จึงไม่ได้แปลว่า "เหมือนกัน" อาจเพราะข้อมูลน้อยเกินจะเห็นความต่าง และทดสอบหลายคู่ (9 คู่) จึงอาจมีผลบวกลวงได้บ้าง</li></ul>
 <h3>4.4 สิ่งที่ข้อมูลบอก</h3>
 <ol>
@@ -181,7 +178,7 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 ผลของ "fusion" ในชุดคนเดินจึงแทบเป็น LiDAR อย่างเดียวที่ทำงานพร้อมภาระเพิ่ม
 ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_yolo_rate.png" style="width:100%"><figcaption class="note">รูปที่ 5 ความเร็ว YOLO: บน CPU ระหว่างวิ่งเหลือ 2.4 Hz เพราะแย่ง CPU กับ Nav2, ย้ายไป GPU ได้ 23.5 Hz</figcaption></figure>
 </li>
-<li><b>สิ่งกีดขวางผีทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.16–0.20 m ใน 15 s แรกและหมุนถึง 79°
+<li><b>สิ่งกีดขวางผีทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.17–0.21 m ใน 15 s แรกและหมุนถึง 78°
 (LiDAR อย่างเดียวขยับ ~2 m) รอบปรับปรุงหุ่นค้างที่จุดเริ่ม ~80 s ระหว่างนั้น YOLO ตรวจจับ "bottle" ~240 ครั้ง
 แต่<b>ทุกกรอบชิดขอบขวาของภาพ</b> ไม่ใช่ขวดใสกลางทาง ขวดใสจริงตรวจจับได้เพียงครั้งเดียวที่ระยะ ~0.8 m
 — หลังย้ายกล้องไม่พบกรอบที่ขอบขวาอีก (หัวข้อ 4.7)</li>
@@ -197,8 +194,7 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>หลักการ</b> fusion แก้ปัญหาขวดใสได้เมื่อการตรวจจับและ calibration ถูกต้อง</p>
 
 <h3>4.6 เทียบกับ controller ของ Assignment 10 (LiDAR อย่างเดียว, คนเดินตัด ซ้าย→ขวา)</h3>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>Controller</th><th>สำเร็จ</th><th>เวลาเฉลี่ย (s)</th><th>min_front (m)</th><th>recovery รวม</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>Controller</th><th>สำเร็จ</th><th>เวลาเฉลี่ย (s)</th><th>min_front (m)</th><th>recovery รวม</th></tr></thead>
 <tr><td>DWB</td><td>5/5</td><td>39.2</td><td>0.221</td><td>1</td></tr>
 <tr><td>MPPI</td><td>4/5 (รอบ 5 TIMEOUT แต่หุ่นถึงจุดหมายจริงตามบันทึก)</td><td>39.8</td><td>0.175</td><td>16</td></tr>
 </table>
@@ -210,8 +206,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 (b) กล้องตำแหน่งใหม่ + ค่าที่ calibrate แล้ว: ขวดใสที่ 1.20 m กลางทางวัดได้ 1.23 m จากกล้อง (LiDAR ยิงทะลุ จุดสีน้ำเงินคือผนังปลายทาง)
 เส้นบนพื้นเอียงตามภาพที่เอียง 7° (roll)
 (c) ขวดทึบเยื้องซ้าย: LiDAR ยิงโดน (จุดบนตัวขวด) แต่ YOLO ระบุเป็น <code>person</code> และกรอบสิ้นสุดที่ขอบล่างของฉลาก ไม่ถึงก้นขวดใส</figcaption></figure>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>ขั้น</th><th>ค่ากล้อง</th><th>วิธีหา</th><th>ผล (ขวดกลางทาง)</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ขั้น</th><th>ค่ากล้อง</th><th>วิธีหา</th><th>ผล (ขวดกลางทาง)</th></tr></thead>
 <tr><td class="l">ค่าเดา (ข้อมูลหลัก 8 ธ.ค.)</td><td class="l">สูง 0.20 m, ตรงกลาง, ไม่ก้ม/หัน</td><td class="l">เดา</td><td class="l">1.20 m → 0.61 m, มุมคลาด −12..−19°</td></tr>
 <tr><td class="l">calibrate ตำแหน่งเดิม (รอบปรับปรุง)</td><td class="l">x 0.068, y +0.04, z 0.12 (วัด), pitch −8° (เงย), yaw +8° (หันซ้าย)</td><td class="l">ไม้บรรทัด + เทียบจุด LiDAR บนผนังกับภาพ</td><td class="l">มุม −1.5..−2.7°</td></tr>
 <tr><td class="l">ย้ายกล้องให้ตรงขึ้น (ค่าปัจจุบัน)</td><td class="l">pitch +2° (ก้ม), yaw −1.5°, roll −7°</td><td class="l">ขวดที่ 1.20 m กลางทาง + ความลาดของขอบผนังปลายทางในภาพ</td><td class="l"><b>1.20–1.26 m, มุม 0.0°</b></td></tr>
@@ -223,12 +218,11 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <p><b>ขวดใสกับพื้นหลัง:</b> ขวดใสใบเดียวกันที่ระยะใกล้เคียงกัน YOLO ให้ score 0.79–0.90 เมื่อด้านหลังมีของสีเข้ม แต่<b>ไม่เจอเลย</b>เมื่อด้านหลังเป็นผนังขาว
 (ทดสอบซ้ำโดยลดเกณฑ์ score ถึง 0.05 ก็ยังไม่เจอ) — ความสามารถของ fusion กับวัตถุใสจึงขึ้นกับฉากหลัง</p>
 <h2>5. เปรียบเทียบข้อดีข้อด้อย</h2>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>หัวข้อ</th><th>LiDAR อย่างเดียว</th><th>Camera-LiDAR Fusion</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>หัวข้อ</th><th>LiDAR อย่างเดียว</th><th>Camera-LiDAR Fusion</th></tr></thead>
 <tr><td class="l">วัตถุใส / เตี้ยกว่าระนาบสแกน</td><td class="l">❌ ไม่เห็น ขวดใสโปร่งต่อ laser (Assignment 10 รอบ 9, sim ทับขวด)</td><td class="l">✅ เห็นได้จากกล้อง + ระยะจากจุดตัดพื้น (sim อ้อมผ่าน +8.7 cm) — แต่บนหุ่นจริง YOLO เห็นขวดใสเฉพาะเมื่อพื้นหลังมีสี/ลวดลาย; หน้าผนังขาวมองไม่เห็นเลย (หัวข้อ 4.7)</td></tr>
 <tr><td class="l">รู้ชนิดวัตถุ</td><td class="l">❌ ทุกอย่างเป็นจุด เว้นระยะเท่ากันหมด</td><td class="l">✅ เว้นระยะจากคนมากกว่า (social margin 0.25 m), ต่อยอดพฤติกรรมตาม class ได้</td></tr>
 <tr><td class="l">ความแม่นของระยะ</td><td class="l">✅ ระดับ cm ไม่ขึ้นกับการติดตั้งกล้อง</td><td class="l">⚠️ ถ้า LiDAR ไม่เห็น ระยะมาจากกล้อง ขึ้นกับ calibration มาก (ค่าเดาให้ระยะครึ่งเดียวของจริง); LiDAR ทะลุขวดใสไปโดนผนังหลังขวดทำให้ได้ระยะผนังแทน</td></tr>
-<tr><td class="l">ความน่าเชื่อถือ / false positive</td><td class="l">✅ ไม่มี "ของผี" จาก classifier; ผลซ้ำได้ (เวลา median 38–39 s)</td><td class="l">❌ YOLO ตรวจจับผิดหรือระยะผิด → สิ่งกีดขวางผี หุ่นหมุน/ค้าง (fusion ขวด 58.7 s vs 35.4 s, ค้าง 80 s)</td></tr>
+<tr><td class="l">ความน่าเชื่อถือ / false positive</td><td class="l">✅ ไม่มี "ของผี" จาก classifier; ผลซ้ำได้ (เวลา median 35–39 s)</td><td class="l">❌ YOLO ตรวจจับผิดหรือระยะผิด → สิ่งกีดขวางผี หุ่นหมุน/ค้าง (fusion ขวด 58.7 s vs 35.4 s, ค้าง 80 s)</td></tr>
 <tr><td class="l">มุมมอง</td><td class="l">✅ 360°</td><td class="l">⚠️ กล้อง ~48° ด้านหน้าเท่านั้น คนที่เดินตัดอยู่ในภาพไม่ถึง 1 s</td></tr>
 <tr><td class="l">ทรัพยากร</td><td class="l">✅ เบา: scan 5 Hz</td><td class="l">❌ ภาพ 30 fps ผ่าน WiFi (ping ถึง 345 ms), YOLO ต้องใช้ GPU (CPU ได้ 2 Hz ระหว่างวิ่ง)</td></tr>
 <tr><td class="l">การติดตั้ง / ดูแล</td><td class="l">✅ ใช้ได้ทันที (แก้มุม LiDAR 1.8°)</td><td class="l">❌ ต้อง calibrate ตำแหน่ง/มุมกล้อง, ต้องจูน score, ตัวกรองพื้นหลัง, hold time</td></tr>
@@ -252,8 +246,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 </ul>
 
 <h2>7. ปัญหาที่พบระหว่างทดลอง (สรุป; รายละเอียดใน <code>docs/PROBLEMS.md</code> ข้อ 17–33)</h2>
-<table width="100%" border="1" cellpadding="3">
-<tr><th>ปัญหา</th><th>สาเหตุ</th><th>การแก้</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ปัญหา</th><th>สาเหตุ</th><th>การแก้</th></tr></thead>
 <tr><td class="l">delay ทุก topic เป็นวัน/ชั่วโมง</td><td class="l">Pi ไม่มี RTC, router ไม่มีเน็ต</td><td class="l">ตั้งเวลาผ่าน ssh, check_robot.py วินิจฉัยอัตโนมัติ</td></tr>
 <tr><td class="l">Pi ไฟตก 0x50005, 600 MHz</td><td class="l">จ่ายไฟจาก OpenCR</td><td class="l">ลดโหลด (relay, ปิดกล้องเมื่อไม่ใช้)</td></tr>
 <tr><td class="l">Nav2 ไม่พร้อม, /odom ช้า 2.3 s</td><td class="l">DDS fan-out บน Pi ช้า</td><td class="l">robot_relay → /odom_pc /tf_pc</td></tr>
@@ -323,7 +316,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 </table>
 
 <h3>ก.1 ภาพรวมการไหลของข้อมูล</h3>
-<pre><code>หุ่น (Raspberry Pi)
+<pre style="font-size:7.0pt"><code>หุ่น (Raspberry Pi)
   turtlebot3 bringup  ──► /odom, /tf, /scan (LiDAR 5 Hz)
   v4l2_camera         ──► /image_raw/compressed (JPEG 320x240, 30 fps)
         │  WiFi (FastDDS unicast)
@@ -404,12 +397,12 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 </tbody>
 </table>
 <p><strong>สมการของ <code>ground_point()</code>:</strong></p>
-<pre><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
+<pre style="font-size:7.5pt"><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
 d     = R · d_cam                          หมุนเข้า frame base
 p     = c + s·d,   s = −c_z / d_z          จุดที่รังสีตัดพื้น (c = ตำแหน่งกล้อง, c_z = ความสูงกล้อง)
 </code></pre>
 <p>ถ้า <code>d_z ≥ 0</code> แปลว่ารังสีชี้ขึ้นและไม่ตัดพื้น จึงคืนค่า None
-ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code>ground_max_range</code>)</p>
+ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30–40 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code>ground_max_range</code>)</p>
 <h4>ก.3.2 <code>perception/fusion_node.py</code>: รวมข้อมูลและส่งให้ Nav2</h4>
 <p><strong><code>_on_dets()</code> (บรรทัด 141) ทำงานทุกครั้งที่มี detection ใหม่:</strong></p>
 <ol>
@@ -586,7 +579,7 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 <li><strong>รอ TF สด</strong> (<code>wait_fresh_tf</code>) ก่อนส่ง goal</li>
 <li>ส่ง <code>NavigateToPose</code> แล้วเริ่มจับเวลาตอน Nav2 รับ goal</li>
 <li>ระหว่างวิ่งบันทึกตำแหน่ง, คำสั่งความเร็ว, ระยะ LiDAR ใกล้สุด และ recovery</li>
-<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
+<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m ในขาที่สอง (นับจากหัวมุม, <code>cue_along</code>) จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
 <li>จบรอบ: คำนวณตัวชี้วัดแล้วเขียน <code>run_XX.csv</code> และ <code>summary.csv</code>; ถ้า SUCCEEDED ใน &lt; 5 s จะติดป้าย <code>FAKE_SUCCESS</code></li>
 <li>ขับกลับจุดเริ่มอัตโนมัติ</li>
 </ol>
@@ -629,7 +622,7 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 </tbody>
 </table>
 <p><strong>วิธีรันแบบย่อ</strong></p>
-<pre><code class="language-bash">source ~/Perception_Final/env.sh            # ROS, venv, DDS unicast (ROBOT_IP)
+<pre style="font-size:9.0pt"><code class="language-bash">source ~/Perception_Final/env.sh            # ROS, venv, DDS unicast (ROBOT_IP)
 ~/Perception_Final/tools/check_fusion.sh    # ตรวจกล้อง + LiDAR + calibration
 STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh   # LiDAR vs fusion กับขวดใส
 python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กราฟ
@@ -637,7 +630,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 
 <h2 style="page-break-before:always">ภาคผนวก ข: ข้อมูลรายรอบ (จาก summary.csv)</h2>
 <h3>ขวดใส — LiDAR</h3><p class="note"><code>results/fusion_20261208_1442/mppi_lidar_static_bottle/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>35.92</td><td>17.25</td><td>0.236</td><td>0.322</td><td>0.164</td><td>0</td><td>0</td><td class="l"></td></tr>
 <tr><td>2</td><td>ABORTED</td><td>17.07</td><td>0.0</td><td></td><td>0.262</td><td>0.121</td><td>0</td><td>16</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>35.99</td><td>17.35</td><td>0.218</td><td>0.433</td><td>0.168</td><td>0</td><td>0</td><td class="l">1</td></tr>
@@ -645,7 +638,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>34.78</td><td>16.85</td><td>0.18</td><td>0.15</td><td>0.131</td><td>0</td><td>0</td><td class="l">3</td></tr>
 </table>
 <h3>ขวดใส — Fusion</h3><p class="note"><code>results/fusion_20261208_1442/mppi_fusion_static_bottle/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>39.2</td><td>19.2</td><td>0.202</td><td>0.286</td><td>0.169</td><td>0</td><td>0</td><td class="l">first round ok</td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>50.88</td><td>16.9</td><td>0.201</td><td>0.261</td><td>0.174</td><td>0</td><td>1</td><td class="l">round2</td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>90.9</td><td>32.05</td><td>0.234</td><td>0.299</td><td>0.142</td><td>5</td><td>10</td><td class="l">wall error</td></tr>
@@ -653,7 +646,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>63.09</td><td>16.8</td><td>0.201</td><td>0.306</td><td>0.165</td><td>0</td><td>2</td><td class="l"></td></tr>
 </table>
 <h3>คน ขวา→ซ้าย — LiDAR</h3><p class="note"><code>results/fusion_20261208_1442/mppi_lidar_cross_rl/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>41.02</td><td>22.3</td><td>0.206</td><td>0.266</td><td>0.157</td><td>2</td><td>0</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>37.88</td><td>18.9</td><td>0.203</td><td>0.164</td><td>0.146</td><td>0</td><td>3</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>41.44</td><td>22.2</td><td>0.196</td><td>0.28</td><td>0.166</td><td>2</td><td>0</td><td class="l"></td></tr>
@@ -661,7 +654,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>39.25</td><td>21.45</td><td>0.235</td><td>0.144</td><td>0.121</td><td>2</td><td>0</td><td class="l"></td></tr>
 </table>
 <h3>คน ขวา→ซ้าย — Fusion</h3><p class="note"><code>results/fusion_20261208_1442/mppi_fusion_cross_rl/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>50.99</td><td>32.6</td><td>0.204</td><td>0.229</td><td>0.168</td><td>6</td><td>4</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>43.25</td><td>19.15</td><td>0.195</td><td>0.298</td><td>0.174</td><td>1</td><td>7</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>60.09</td><td>22.25</td><td>0.209</td><td>0.218</td><td>0.168</td><td>2</td><td>2</td><td class="l"></td></tr>
@@ -669,7 +662,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>52.44</td><td>20.25</td><td>0.211</td><td>0.201</td><td>0.178</td><td>1</td><td>1</td><td class="l"></td></tr>
 </table>
 <h3>คน ซ้าย→ขวา — LiDAR</h3><p class="note"><code>results/fusion_20261208_1603/mppi_lidar_cross_lr/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>37.53</td><td>19.2</td><td>0.225</td><td>0.219</td><td>0.174</td><td>1</td><td>0</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>102.37</td><td>22.6</td><td>0.226</td><td>0.203</td><td>0.138</td><td>2</td><td>5</td><td class="l">ถึงจุดแล้วไ คำสั่งไม่หยุดน่าจะเกิดจาก odom delay</td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>36.02</td><td>17.9</td><td>0.197</td><td>0.213</td><td>0.177</td><td>1</td><td>0</td><td class="l"></td></tr>
@@ -677,7 +670,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>38.56</td><td>20.0</td><td>0.195</td><td>0.257</td><td>0.169</td><td>1</td><td>0</td><td class="l"></td></tr>
 </table>
 <h3>คน ซ้าย→ขวา — Fusion</h3><p class="note"><code>results/fusion_20261208_1612/mppi_fusion_cross_lr/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>41.57</td><td>22.25</td><td>0.204</td><td>0.198</td><td>0.178</td><td>2</td><td>3</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>53.51</td><td>20.25</td><td>0.184</td><td>0.133</td><td>0.133</td><td>1</td><td>1</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>39.45</td><td>21.4</td><td>0.221</td><td>0.165</td><td>0.138</td><td>1</td><td>2</td><td class="l"></td></tr>
@@ -685,11 +678,11 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>39.21</td><td>19.85</td><td>0.202</td><td>0.155</td><td>0.155</td><td>1</td><td>5</td><td class="l"></td></tr>
 </table>
 <h3>ขวดใส — Fusion หลังปรับปรุง (GPU + calibrate)</h3><p class="note"><code>results/fusion_20261208_1643/mppi_fusion_static_bottle/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>83.33</td><td>17.1</td><td>0.264</td><td>0.237</td><td>0.123</td><td>0</td><td>3</td><td class="l">1 round</td></tr>
 </table>
 <h3>Assignment 10: คน ซ้าย→ขวา — DWB</h3><p class="note"><code>results/final_20261208_1550/dwb_cross_lr/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>39.11</td><td>18.9</td><td>0.221</td><td>0.222</td><td>0.176</td><td>1</td><td>0</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>39.77</td><td>20.3</td><td>0.189</td><td>0.248</td><td>0.178</td><td>1</td><td>1</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>39.0</td><td>18.75</td><td>0.19</td><td>0.227</td><td>0.178</td><td>1</td><td>0</td><td class="l"></td></tr>
@@ -697,7 +690,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <tr><td>5</td><td>SUCCEEDED</td><td>39.56</td><td>19.9</td><td>0.202</td><td>0.231</td><td>0.179</td><td>0</td><td>0</td><td class="l"></td></tr>
 </table>
 <h3>Assignment 10: คน ซ้าย→ขวา — MPPI</h3><p class="note"><code>results/final_20261208_1540/mppi_cross_lr/summary.csv</code></p>
-<table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>46.94</td><td>28.25</td><td>0.216</td><td>0.16</td><td>0.16</td><td>3</td><td>4</td><td class="l"></td></tr>
 <tr><td>2</td><td>SUCCEEDED</td><td>37.83</td><td>20.05</td><td>0.204</td><td>0.239</td><td>0.177</td><td>1</td><td>0</td><td class="l"></td></tr>
 <tr><td>3</td><td>SUCCEEDED</td><td>37.15</td><td>19.3</td><td>0.21</td><td>0.149</td><td>0.149</td><td>1</td><td>4</td><td class="l"></td></tr>
@@ -707,7 +700,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <h2 style="page-break-before:always">ภาคผนวก ค: ติดตั้งและวิธีรัน</h2>
 <h3>ค.1 ติดตั้ง</h3>
 <p>ต้องมี: Ubuntu 22.04, ROS 2 Humble, Nav2, <code>turtlebot3_msgs</code>, GPU (NVIDIA) แนะนำสำหรับ YOLO</p>
-<pre><code class="language-bash">git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
+<pre style="font-size:8.5pt"><code class="language-bash">git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
 cd ~/Perception_Final
 # venv ที่มี ultralytics (YOLOv8) — ค่าเริ่มต้นใน env.sh ชี้ไปที่ ~/Perception_Week10/.venv
 #   และโมเดล yolov8n.pt (แก้ path ได้ที่ config/fusion.yaml: yolo_tracker_node.model)
@@ -718,7 +711,7 @@ cd ~/Perception_Final
 
 <h3>ค.2 วิธีรัน</h3>
 <h4>1. ฝั่งหุ่น (ssh เข้า Raspberry Pi)</h4>
-<pre><code class="language-bash">ssh ubuntu@&lt;ROBOT_IP&gt;
+<pre style="font-size:7.5pt"><code class="language-bash">ssh ubuntu@&lt;ROBOT_IP&gt;
 # นาฬิกา Pi ไม่มี RTC: ถ้า router ไม่มีเน็ต ให้ตั้งเวลาจากคอมก่อน (รันบนคอม)
 #   ssh -t ubuntu@&lt;ROBOT_IP&gt; &quot;sudo date -s @$(date +%s)&quot;
 export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
@@ -728,19 +721,19 @@ ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0 \
   -p image_size:=&quot;[320,240]&quot; -p time_per_frame:=&quot;[1,10]&quot; -p image_raw.jpeg_quality:=60
 </code></pre>
 <h4>2. ฝั่งคอม: ทุก terminal</h4>
-<pre><code class="language-bash">export ROBOT_IP=&lt;ROBOT_IP&gt;          # เช่น 192.168.0.100
+<pre style="font-size:9.0pt"><code class="language-bash">export ROBOT_IP=&lt;ROBOT_IP&gt;          # เช่น 192.168.0.100
 source ~/Perception_Final/env.sh
 # ต้องได้ ROBOT OK (odom ~20 Hz, scan ~5 Hz, delay &lt; 0.5 s, torque ON)
 python3 ~/Perception_Final/tools/check_robot.py --camera
 </code></pre>
 <h4>3. ตรวจกล้องและ calibration (หุ่นไม่วิ่ง)</h4>
-<pre><code class="language-bash">~/Perception_Final/tools/check_fusion.sh
+<pre style="font-size:9.0pt"><code class="language-bash">~/Perception_Final/tools/check_fusion.sh
 </code></pre>
 <p>หน้าต่างแสดงเส้นระยะบนพื้น (0.5–2 m), จุด LiDAR และกรอบ YOLO พร้อมระยะ — วางขวดที่ระยะที่รู้ค่า แล้วดูว่า
 <code>/fusion/objects</code> ได้ระยะถูก จุด LiDAR ต้องพาดผ่านวัตถุที่สูงประมาณ 17 cm; ปรับค่า <code>cam_*</code> ใน
 <code>config/fusion.yaml</code> (ไม่ต้อง build ใหม่)</p>
 <h4>4. การทดลองตามแผน (LiDAR vs Fusion)</h4>
-<pre><code class="language-bash">STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
+<pre style="font-size:9.0pt"><code class="language-bash">STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
 STEPS=&quot;3 4&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ขวา→ซ้าย
 STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ้าย→ขวา
 </code></pre>
@@ -748,12 +741,12 @@ STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเด�
 + RViz + อัด bag เอง; ผลอยู่ที่ <code>results/fusion_&lt;วันเวลา&gt;/</code> และ <code>bags/fusion_&lt;วันเวลา&gt;/</code>
 ตัวเลือก: <code>RVIZ=false</code>, <code>RELAY=false</code></p>
 <p><strong>สาธิตด้วยคำสั่งเดียว (ไม่ผ่านสคริปต์ทดลอง)</strong> — ใช้ค่าเดียวกับการทดลอง แล้วส่ง goal เองใน RViz ("2D Goal Pose"):</p>
-<pre><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
+<pre style="font-size:8.0pt"><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
 ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่างเดียว (ไว้เปรียบเทียบ)
 </code></pre>
 <p>ตรวจกล้อง/fusion โดยหุ่นไม่วิ่ง: <code>ros2 launch perception_final check_fusion.launch.py</code> (หรือ <code>tools/check_fusion.sh</code>)</p>
 <h4>5. วิเคราะห์ผล</h4>
-<pre><code class="language-bash">cd ~/Perception_Final
+<pre style="font-size:9.0pt"><code class="language-bash">cd ~/Perception_Final
 python3 tools/analyze_fusion.py bags/fusion_&lt;วันเวลา&gt;   # วิเคราะห์จาก bag
 python3 tools/report_stats.py         # สถิติ + กราฟในรายงาน
 python3 tools/arch_diagram.py         # แผนภาพ architecture (SVG/PNG)
@@ -769,40 +762,101 @@ tools/build_report_pdf.sh             # รายงาน PDF/DOCX (หน้�
 </ol>
 
 <h2 style="page-break-before:always">อภิธานศัพท์</h2>
-<table width="100%" border="1" cellpadding="3"><tr><th>คำศัพท์</th><th>ความหมาย</th></tr>
+<h3>ก. คำและค่าทางสถิติ</h3>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>คำศัพท์</th><th>ความหมาย</th></tr></thead>
+<tr><td class="l"><b>Mann-Whitney U test</b></td><td class="l">การทดสอบทางสถิติว่าสองกลุ่มต่างกันไหม โดยใช้ลำดับของข้อมูล (rank) ไม่ต้องสมมติว่าข้อมูลกระจายแบบปกติ เหมาะกับข้อมูลน้อย</td></tr>
+<tr><td class="l"><b>median</b></td><td class="l">ค่ากลางเมื่อเรียงข้อมูล ทนต่อค่าผิดปกติ (outlier) ดีกว่าค่าเฉลี่ย</td></tr>
+<tr><td class="l"><b>p-value</b></td><td class="l">ความน่าจะเป็นที่จะเห็นความต่างขนาดนี้หรือมากกว่า หากจริง ๆ แล้วสองกลุ่มไม่ต่างกัน; p &lt; 0.05 ถือว่าต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td class="l"><b>SD (standard deviation)</b></td><td class="l">ส่วนเบี่ยงเบนมาตรฐาน: ข้อมูลกระจายห่างจากค่าเฉลี่ยมากแค่ไหน</td></tr>
+<tr><td class="l"><b>tie correction</b></td><td class="l">การปรับสูตรสถิติเมื่อข้อมูลมีค่าซ้ำกัน (เช่น recovery = 0 หลายรอบ) เพราะ exact p-value ใช้ได้เฉพาะเมื่อไม่มีค่าซ้ำ</td></tr>
+<tr><td class="l"><b>mean (ค่าเฉลี่ย)</b></td><td class="l">ผลรวมหารด้วยจำนวน; ไวต่อค่าผิดปกติ เช่น รอบ 102 s ทำให้ค่าเฉลี่ย LiDAR ซ้าย→ขวาเป็น 50.6 s ทั้งที่ median 38.4 s</td></tr>
+<tr><td class="l"><b>mean ± SD</b></td><td class="l">รูปแบบในตาราง: ค่าเฉลี่ย ± ส่วนเบี่ยงเบนมาตรฐาน เช่น 35.4 ± 0.6 s = ส่วนใหญ่อยู่ราว 34.8–36.0 s</td></tr>
+<tr><td class="l"><b>median [min–max]</b></td><td class="l">รูปแบบในตาราง: ค่ากลาง [ค่าต่ำสุด–ค่าสูงสุด] บอกทั้งค่ากลางและช่วงของข้อมูล</td></tr>
+<tr><td class="l"><b>n</b></td><td class="l">จำนวนข้อมูลในกลุ่ม เช่น n = 5 คือ 5 รอบ; n = 4 เมื่อมีรอบไม่สำเร็จ 1 รอบ (เวลาใช้เฉพาะรอบที่สำเร็จ)</td></tr>
+<tr><td class="l"><b>outlier (ค่าผิดปกติ)</b></td><td class="l">ค่าที่ต่างจากกลุ่มมาก เช่น รอบ 102 s ที่หุ่นถึงแล้วแต่ไม่หยุด</td></tr>
+<tr><td class="l"><b>normal distribution (การกระจายแบบปกติ)</b></td><td class="l">การกระจายรูประฆัง ที่ t-test สมมติไว้; ข้อมูล 5 รอบน้อยเกินจะตรวจได้ จึงไม่ใช้ t-test</td></tr>
+<tr><td class="l"><b>rank (ลำดับ)</b></td><td class="l">เรียงข้อมูลทั้งสองกลุ่มรวมกันแล้วให้เลขลำดับ 1, 2, 3, …; Mann-Whitney ใช้ลำดับแทนค่าจริง ค่าผิดปกติจึงมีผลน้อย</td></tr>
+<tr><td class="l"><b>U (ค่าสถิติ U)</b></td><td class="l">ค่าที่ Mann-Whitney คำนวณจากผลรวมลำดับ: U = R₁ − n₁(n₁+1)/2; U ใกล้ 0 หรือใกล้ n₁·n₂ = สองกลุ่มแยกกันชัด</td></tr>
+<tr><td class="l"><b>two-sided (สองทาง)</b></td><td class="l">ทดสอบว่า "ต่างกัน" โดยไม่กำหนดล่วงหน้าว่ากลุ่มไหนมากกว่า</td></tr>
+<tr><td class="l"><b>α (ระดับนัยสำคัญ)</b></td><td class="l">เกณฑ์ตัดสิน ใช้ 0.05: ถ้า p < 0.05 สรุปว่า "ต่างอย่างมีนัยสำคัญ" (โอกาสสรุปผิดว่าต่าง ไม่เกิน 5%)</td></tr>
+<tr><td class="l"><b>มีนัยสำคัญ / ไม่พบความต่าง</b></td><td class="l">p < α = ต่างจริงอย่างน่าเชื่อ; p ≥ α = ข้อมูลยังไม่พอจะบอกว่าต่าง (ไม่ได้แปลว่าเหมือนกัน)</td></tr>
+<tr><td class="l"><b>exact p-value</b></td><td class="l">คำนวณ p จากทุกวิธีที่สามารถจัดลำดับได้ ใช้ได้เมื่อไม่มีค่าซ้ำ; n = 5 กับ 5 ได้ p ต่ำสุด 2/252 = 0.008</td></tr>
+<tr><td class="l"><b>ผลบวกลวง (multiple testing)</b></td><td class="l">ทดสอบหลายคู่ (ในรายงาน 9 คู่) ยิ่งมากยิ่งมีโอกาสเจอ "ต่าง" โดยบังเอิญ</td></tr>
+<tr><td class="l"><b>percentile</b></td><td class="l">ค่าที่มีข้อมูลน้อยกว่ามันตามสัดส่วนที่ระบุ เช่น percentile 20 ของระยะ = ระยะที่ 20% ของจุดใกล้กว่า (fusion ใช้หาผิวหน้าวัตถุ)</td></tr>
+</table>
+<h3>ข. ตัวชี้วัดในการทดลอง (คอลัมน์ในตาราง)</h3>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>คำศัพท์</th><th>ความหมาย</th></tr></thead>
+<tr><td class="l"><b>t_total (เวลาวิ่ง)</b></td><td class="l">วินาทีตั้งแต่ Nav2 รับ goal จนจบ</td></tr>
+<tr><td class="l"><b>min_front</b></td><td class="l">ระยะ LiDAR ที่ใกล้ที่สุดในแนวหน้า ±30° ระหว่างวิ่ง (m) — ยิ่งน้อย ยิ่งเข้าใกล้สิ่งกีดขวาง; ไม่เห็นขวดใส</td></tr>
+<tr><td class="l"><b>min_all</b></td><td class="l">ระยะ LiDAR ที่ใกล้ที่สุดรอบตัว 360° (m) รวมผนังด้านข้าง</td></tr>
+<tr><td class="l"><b>หยุด (n_stops)</b></td><td class="l">จำนวนครั้งที่หุ่นความเร็ว < 0.01 m/s นานเกิน 0.5 s</td></tr>
+<tr><td class="l"><b>recovery</b></td><td class="l">จำนวนครั้งที่ Nav2 ใช้พฤติกรรมกู้สถานการณ์ในรอบนั้น</td></tr>
+<tr><td class="l"><b>SUCCEEDED / ABORTED / TIMEOUT</b></td><td class="l">Nav2 ถึงจุดหมาย / Nav2 ยกเลิกเอง (หาทางไม่ได้) / เกิน 120 s สคริปต์ยกเลิก</td></tr>
+<tr><td class="l"><b>FAKE_SUCCESS</b></td><td class="l">Nav2 บอกสำเร็จภายใน < 5 s ซึ่งเป็นไปไม่ได้ (เกิดจาก TF เก่า) สคริปต์ติดป้ายนี้แทน</td></tr>
+<tr><td class="l"><b>การชน</b></td><td class="l">ตัดสินจากการสังเกตของผู้ทดลอง ไม่ได้วัดด้วยเซนเซอร์</td></tr>
+</table>
+<h3>ค. คำทางเทคนิค</h3>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>คำศัพท์</th><th>ความหมาย</th></tr></thead>
+<tr><td class="l"><b>action (ROS 2)</b></td><td class="l">การสั่งงานยาวที่มี feedback และยกเลิกได้ เช่น navigate_to_pose</td></tr>
 <tr><td class="l"><b>AMCL</b></td><td class="l">Adaptive Monte Carlo Localization: หาตำแหน่งหุ่นบนแผนที่ด้วยการสุ่มจุดเดาจำนวนมาก (particle) แล้วเทียบกับ LiDAR</td></tr>
 <tr><td class="l"><b>bbox (bounding box)</b></td><td class="l">กรอบสี่เหลี่ยมรอบวัตถุที่ YOLO ตรวจจับได้</td></tr>
+<tr><td class="l"><b>Behavior Tree (bt_navigator)</b></td><td class="l">ผังการตัดสินใจของ Nav2: วางทาง → ตามทาง → ถ้าติดทำ recovery</td></tr>
 <tr><td class="l"><b>ByteTrack</b></td><td class="l">อัลกอริทึมติดตามวัตถุข้ามเฟรม ให้ id เดิมกับวัตถุเดิม</td></tr>
 <tr><td class="l"><b>calibration</b></td><td class="l">การหาค่าตำแหน่งและมุมจริงของเซนเซอร์</td></tr>
 <tr><td class="l"><b>camera_info / intrinsic (K)</b></td><td class="l">ค่าภายในของกล้อง: fx, fy (focal length เป็นพิกเซล), cx, cy (จุดกึ่งกลางภาพ)</td></tr>
+<tr><td class="l"><b>COCO</b></td><td class="l">ชุดข้อมูลภาพ 80 class ที่ใช้ฝึก YOLOv8n (มี person, bottle, cup, chair ฯลฯ)</td></tr>
+<tr><td class="l"><b>contrast</b></td><td class="l">ความต่างของสี/ความสว่างระหว่างวัตถุกับพื้นหลัง; ขวดใสหน้าผนังขาวมี contrast ต่ำ YOLO จึงไม่เห็น</td></tr>
+<tr><td class="l"><b>controller / planner</b></td><td class="l">planner วางเส้นทางทั้งหมดบนแผนที่ (global); controller คำนวณความเร็วทีละรอบให้ตามทางและหลบ (local)</td></tr>
 <tr><td class="l"><b>costmap</b></td><td class="l">แผนที่ตาราง (grid) ที่แต่ละช่องมี "ราคา" สูงถ้าใกล้สิ่งกีดขวาง Nav2 ใช้วางเส้นทาง</td></tr>
+<tr><td class="l"><b>CPU / GPU</b></td><td class="l">หน่วยประมวลผลหลัก / การ์ดจอ ซึ่งคำนวณ neural network อย่าง YOLO ได้เร็วกว่ามาก</td></tr>
+<tr><td class="l"><b>DDS fan-out</b></td><td class="l">subscriber บนเครื่องอื่นแต่ละตัวได้สำเนาแยก ผู้ส่ง (Pi) จึงต้องส่งซ้ำหลายครั้ง</td></tr>
 <tr><td class="l"><b>DDS / FastDDS</b></td><td class="l">ระบบสื่อสารที่ ROS 2 ใช้ส่งข้อมูลระหว่างเครื่อง</td></tr>
+<tr><td class="l"><b>Dijkstra / NavFn</b></td><td class="l">อัลกอริทึมหาทางที่ต้นทุนรวมต่ำสุดบนตาราง; NavFn คือ planner ของ Nav2 ที่ใช้วิธีนี้</td></tr>
 <tr><td class="l"><b>discovery (multicast / unicast)</b></td><td class="l">วิธีที่ node ค้นหากัน: multicast = ประกาศหาทุกเครื่อง, unicast = ระบุ IP ปลายทางตรง ๆ</td></tr>
 <tr><td class="l"><b>EKF</b></td><td class="l">Extended Kalman Filter: รวมข้อมูลหลายเซนเซอร์ที่มีสัญญาณรบกวนให้ได้ค่าประมาณที่ดีกว่า</td></tr>
+<tr><td class="l"><b>encoder</b></td><td class="l">เซนเซอร์นับรอบล้อ ใช้คำนวณ odometry</td></tr>
 <tr><td class="l"><b>false positive</b></td><td class="l">ระบบตรวจจับว่ามีวัตถุ ทั้งที่ไม่มี หรือระบุชนิดผิด</td></tr>
+<tr><td class="l"><b>focal length (fx, fy)</b></td><td class="l">ระยะโฟกัสในหน่วยพิกเซล ใช้แปลงมุมเป็นตำแหน่งในภาพ</td></tr>
 <tr><td class="l"><b>frame</b></td><td class="l">ระบบพิกัด เช่น map, odom, base_link, camera</td></tr>
 <tr><td class="l"><b>fusion</b></td><td class="l">การรวมข้อมูลจากหลายเซนเซอร์ให้ได้ข้อมูลที่ดีกว่าเซนเซอร์เดี่ยว</td></tr>
+<tr><td class="l"><b>Gazebo / simulation</b></td><td class="l">โปรแกรมจำลองหุ่นและฟิสิกส์ ใช้ทดสอบหลักการก่อนลองบนหุ่นจริง</td></tr>
+<tr><td class="l"><b>goal / waypoint</b></td><td class="l">จุดหมายที่สั่งให้หุ่นไป / จุดผ่านระหว่างทาง</td></tr>
 <tr><td class="l"><b>ground-plane ranging</b></td><td class="l">หาระยะวัตถุจากตำแหน่งที่วัตถุแตะพื้นในภาพ โดยรู้ความสูงและมุมของกล้อง</td></tr>
+<tr><td class="l"><b>Hz / fps</b></td><td class="l">ครั้งต่อวินาที / ภาพต่อวินาที</td></tr>
+<tr><td class="l"><b>IMU / gyro</b></td><td class="l">เซนเซอร์วัดความเร่งและอัตราการหมุน (gyro) บนบอร์ด OpenCR</td></tr>
 <tr><td class="l"><b>inflation</b></td><td class="l">การขยายขอบสิ่งกีดขวางใน costmap ให้หุ่นเว้นระยะ</td></tr>
+<tr><td class="l"><b>JPEG</b></td><td class="l">การบีบอัดภาพ ลดขนาดข้อมูลที่ส่งผ่าน WiFi</td></tr>
 <tr><td class="l"><b>LaserScan</b></td><td class="l">ข้อความ ROS ของ LiDAR: ระยะทางที่แต่ละมุม</td></tr>
 <tr><td class="l"><b>LiDAR</b></td><td class="l">เซนเซอร์ยิงเลเซอร์วัดระยะรอบตัว (ของหุ่นนี้เป็น 2D ระนาบเดียว สูงประมาณ 17 cm)</td></tr>
-<tr><td class="l"><b>Mann-Whitney U test</b></td><td class="l">การทดสอบทางสถิติว่าสองกลุ่มต่างกันไหม โดยใช้ลำดับของข้อมูล (rank) ไม่ต้องสมมติว่าข้อมูลกระจายแบบปกติ เหมาะกับข้อมูลน้อย</td></tr>
-<tr><td class="l"><b>median</b></td><td class="l">ค่ากลางเมื่อเรียงข้อมูล ทนต่อค่าผิดปกติ (outlier) ดีกว่าค่าเฉลี่ย</td></tr>
+<tr><td class="l"><b>lifecycle node</b></td><td class="l">node ของ Nav2 ที่ต้องสั่ง configure → activate ก่อนทำงาน</td></tr>
 <tr><td class="l"><b>MPPI</b></td><td class="l">Model Predictive Path Integral: controller ที่สุ่ม trajectory จำนวนมากแล้วเลือกคำสั่งจากต้นทุนรวม</td></tr>
 <tr><td class="l"><b>Nav2</b></td><td class="l">ชุดซอฟต์แวร์นำทางของ ROS 2 (localization, planner, controller, recovery)</td></tr>
+<tr><td class="l"><b>obstacle_layer / fusion_layer</b></td><td class="l">ชั้นใน costmap: สิ่งกีดขวางจาก LiDAR / จาก fusion (แยกกันเพื่อไม่ให้ LiDAR ลบสิ่งที่ fusion เห็น)</td></tr>
 <tr><td class="l"><b>odom / odometry</b></td><td class="l">การประมาณการเคลื่อนที่จากล้อ (encoder)</td></tr>
-<tr><td class="l"><b>p-value</b></td><td class="l">ความน่าจะเป็นที่จะเห็นความต่างขนาดนี้ หากจริง ๆ แล้วสองกลุ่มไม่ต่างกัน; p &lt; 0.05 ถือว่าต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td class="l"><b>OpenCR</b></td><td class="l">บอร์ดควบคุมมอเตอร์และ IMU ของ TurtleBot3</td></tr>
+<tr><td class="l"><b>particle filter</b></td><td class="l">การประมาณตำแหน่งด้วยจุดเดาจำนวนมาก ให้น้ำหนักตามความเข้ากับข้อมูลเซนเซอร์ (หลักการของ AMCL)</td></tr>
 <tr><td class="l"><b>phantom obstacle</b></td><td class="l">สิ่งกีดขวางผี: ระบบคิดว่ามีสิ่งกีดขวาง แต่จริง ๆ ไม่มี</td></tr>
+<tr><td class="l"><b>PID</b></td><td class="l">controller แบบ Proportional-Integral-Derivative แก้ค่าผิดพลาดจากปัจจุบัน สะสม และอัตราการเปลี่ยน</td></tr>
+<tr><td class="l"><b>ping</b></td><td class="l">เวลาที่ข้อมูลไป-กลับระหว่างคอมกับหุ่น (ms) ใช้ดูความหน่วงของ WiFi</td></tr>
 <tr><td class="l"><b>pinhole model</b></td><td class="l">แบบจำลองกล้องรูเข็ม ใช้แปลงจุด 3D เป็นพิกเซล</td></tr>
 <tr><td class="l"><b>pitch / yaw / roll</b></td><td class="l">มุมก้ม-เงย / มุมหันซ้าย-ขวา / มุมเอียงข้าง</td></tr>
+<tr><td class="l"><b>Raspberry Pi</b></td><td class="l">คอมพิวเตอร์เล็กบนหุ่น รัน driver ของเซนเซอร์และส่งข้อมูลผ่าน WiFi</td></tr>
 <tr><td class="l"><b>raytrace / clearing</b></td><td class="l">ไล่ตามแนวลำแสง แล้วลบสิ่งกีดขวางเก่าในช่องที่ลำแสงผ่าน</td></tr>
 <tr><td class="l"><b>recovery</b></td><td class="l">พฤติกรรมกู้สถานการณ์ของ Nav2 เมื่อติด เช่น หมุนตัว ถอยหลัง หรือล้าง costmap</td></tr>
 <tr><td class="l"><b>relay</b></td><td class="l">node ที่รับข้อมูลครั้งเดียวแล้วส่งต่อในเครื่อง</td></tr>
 <tr><td class="l"><b>ROS 2 / topic / node</b></td><td class="l">ระบบซอฟต์แวร์หุ่นยนต์ / ช่องข้อมูล / โปรแกรมย่อย</td></tr>
 <tr><td class="l"><b>rosbag</b></td><td class="l">ไฟล์บันทึกข้อความ ROS ระหว่างการทดลอง ใช้วิเคราะห์ย้อนหลัง</td></tr>
-<tr><td class="l"><b>SD (standard deviation)</b></td><td class="l">ส่วนเบี่ยงเบนมาตรฐาน: ข้อมูลกระจายห่างจากค่าเฉลี่ยมากแค่ไหน</td></tr>
+<tr><td class="l"><b>RTC</b></td><td class="l">นาฬิกาที่มีแบตเตอรี่ของตัวเอง; Pi ไม่มี จึงเวลาผิดเมื่อไม่มีอินเทอร์เน็ต</td></tr>
+<tr><td class="l"><b>score (confidence)</b></td><td class="l">ความมั่นใจของ YOLO ว่าเป็น class นั้น (0–1); ใช้เกณฑ์ 0.35</td></tr>
+<tr><td class="l"><b>service (ROS 2)</b></td><td class="l">การถาม-ตอบครั้งเดียว เช่น /motor_power</td></tr>
+<tr><td class="l"><b>SLAM</b></td><td class="l">การสร้างแผนที่พร้อมหาตำแหน่งตัวเอง (ใช้ slam_toolbox ทำแผนที่สนาม)</td></tr>
+<tr><td class="l"><b>smoother</b></td><td class="l">ส่วนของ Nav2 ที่ทำให้เส้นทางหรือความเร็วเรียบขึ้น</td></tr>
+<tr><td class="l"><b>social margin</b></td><td class="l">ระยะเผื่อเพิ่มรอบคน (0.25 m) ให้หุ่นเว้นระยะจากคนมากกว่าสิ่งของ</td></tr>
 <tr><td class="l"><b>TF / transform</b></td><td class="l">ความสัมพันธ์ตำแหน่งและมุมระหว่าง frame</td></tr>
 <tr><td class="l"><b>throttled / under-voltage</b></td><td class="l">Raspberry Pi ลดความเร็ว CPU เพราะไฟเลี้ยงไม่พอ</td></tr>
+<tr><td class="l"><b>track id</b></td><td class="l">หมายเลขที่ ByteTrack ให้กับวัตถุเดิมข้ามเฟรม</td></tr>
+<tr><td class="l"><b>trajectory</b></td><td class="l">ลำดับตำแหน่งที่หุ่นจะเคลื่อนที่ไปในช่วงเวลาข้างหน้า</td></tr>
+<tr><td class="l"><b>URDF</b></td><td class="l">ไฟล์บรรยายรูปร่างและตำแหน่งชิ้นส่วนของหุ่น</td></tr>
 <tr><td class="l"><b>virtual scan</b></td><td class="l">LaserScan ที่สร้างขึ้นจากผล fusion (ไม่ได้มาจากเซนเซอร์จริง)</td></tr>
 <tr><td class="l"><b>YOLO (YOLOv8n)</b></td><td class="l">You Only Look Once: โมเดล deep learning ตรวจจับวัตถุในภาพครั้งเดียว; n = nano (เล็กสุด เร็วสุด)</td></tr>
 </table>

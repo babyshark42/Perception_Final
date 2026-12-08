@@ -2,6 +2,7 @@
 """Rebuild 'Appendix A: code explanation' (from docs/CODE_EXPLAINED.md) and 'Appendix C: install + run'
 (from README.md) inside report/fusion_report.html,
 and regenerate report/code_explained.html. Needs the `markdown` package."""
+import html
 import re
 import markdown
 from pathlib import Path
@@ -34,6 +35,24 @@ def to_html(md):
     return body.replace('<table>', '<table width="100%" border="1" cellpadding="3">').replace('<td>', '<td class="l">')
 
 
+def layout(doc):
+    """Print layout fixes applied to every generated HTML document.
+
+    - each <pre> gets its own font size: as large as possible (max 9 pt) while its longest
+      line still fits the A4 text width (Chrome shrinks the WHOLE page if anything is wider;
+      measured: 112 monospace chars fit at 7 pt)
+    - the first header row of every table goes into <thead> so Chrome repeats it on each page
+    """
+    def pre(m):
+        text = html.unescape(re.sub(r'<[^>]+>', '', m.group(2)))
+        longest = max((len(x) for x in text.split('\n')), default=1)
+        pt = max(7.0, min(9.0, int(112 * 7 / max(longest, 1) * 2) / 2))
+        return f'<pre style="font-size:{pt}pt"{m.group(1)}>{m.group(2)}</pre>'
+    doc = re.sub(r'<pre(?: style="font-size:[\d.]+pt")?([^>]*)>(.*?)</pre>', pre, doc, flags=re.S)
+    doc = re.sub(r'(<table[^>]*>)\s*(<tr>(?:(?!</tr>).)*?<th.*?</tr>)', r'\1<thead>\2</thead>', doc, flags=re.S)
+    return doc
+
+
 def main():
     md = MD.read_text()
     report = REPORT.read_text()
@@ -44,7 +63,13 @@ def main():
     full = full.replace('<h2>อภิธานศัพท์</h2>', '<h2 style="page-break-before:always">อภิธานศัพท์</h2>')
     full = full.replace('<img ', '<img style="width:100%" ')
     (ROOT / 'report/code_explained.html').write_text(
-        f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>อธิบายโค้ด</title>{css}</head><body>{full}</body></html>')
+        layout(f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>อธิบายโค้ด</title>{css}</head><body>{full}</body></html>'))
+
+    # exam cheat sheet (docs/CHEAT_SHEET.md) with the same style
+    cs = to_html((ROOT / 'docs/CHEAT_SHEET.md').read_text())
+    (ROOT / 'report/cheat_sheet.html').write_text(layout(
+        f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Cheat Sheet</title>{css}'
+        f'<style>body{{font-size:15pt}}</style></head><body>{cs}</body></html>'))
 
     # appendix: drop title, architecture section and glossary (already in the report)
     a = md[:md.index('## สถาปัตยกรรมระบบ')] + md[md.index('## 1. ภาพรวม'):md.index('## อภิธานศัพท์')]
@@ -71,7 +96,7 @@ def main():
         report = report[:k] + report[report.index(gl):]
     k = report.index(gl)
     report = report[:k] + START_C + '\n' + cbody + '\n' + report[k:]
-    REPORT.write_text(report)
+    REPORT.write_text(layout(report))
     print('appendix A and C rebuilt')
 
 
