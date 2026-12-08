@@ -7,7 +7,8 @@ body{font-family:"TH Sarabun New",Garuda,sans-serif;font-size:16pt;line-height:1
 h1{font-size:24pt;margin-bottom:0}h2{font-size:20pt;border-bottom:1px solid #888;margin-top:22pt}h3{font-size:17pt}h4{font-size:16pt;margin:10pt 0 4pt 0}
 table{border-collapse:collapse;margin:6pt 0 10pt 0;font-size:14pt}th,td{border:1px solid #777;padding:2pt 6pt;text-align:center}
 th{background:#e8e8e8}td.l{text-align:left}.note{color:#555;font-size:14pt}
-code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:10.5pt}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd}
+code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:7pt}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
+table{max-width:100%}code{overflow-wrap:anywhere}
 .warn{background:#fff4e0;border-left:4px solid #e0a000;padding:4pt 8pt}
 </style></head><body>
 
@@ -61,7 +62,7 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 <p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด (สมการ, เลขบรรทัด, parameter): <b>ภาคผนวก ก</b> ท้ายรายงาน</p>
 <div style="page-break-before:always;page-break-after:always;text-align:center">
 <img src="figures/system_architecture_rot.png" style="height:24.2cm">
-<p class="note" style="margin:2pt 0">รูปที่ 1 System architecture (หมุนหน้ากระดาษตามเข็มนาฬิกาเพื่ออ่าน): กล่อง = node, ลูกศร = topic [ชนิด message], เส้นประ = action, สีส้ม = เส้นทางข้อมูล fusion</p>
+<p class="note" style="margin:2pt 0">รูปที่ 1 System architecture (หมุนกระดาษตามเข็มนาฬิกาเพื่ออ่าน): เรียงจากเซนเซอร์บนหุ่น (บน) ถึงมอเตอร์ (ล่าง); สีกล่อง = โมดูล, ลูกศร = topic (ชนิด message ดูตาราง 2.2.1), เส้นประ = action, สีส้ม = เส้นทางข้อมูล fusion</p>
 </div>
 <h3>2.2.1 จำนวน node และ topic</h3>
 <p>นับจาก <code>ros2 node list</code> / <code>ros2 topic list</code> ขณะรันโหมด fusion ครบ (navigation + fusion + experiment_runner); node บนหุ่นนับจากคำสั่ง launch ฝั่งหุ่น</p>
