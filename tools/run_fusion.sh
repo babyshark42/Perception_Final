@@ -62,7 +62,8 @@ run_step() {   # step mode(lidar|fusion) case n field-text
   echo -e "$field"
   read -r -p "Field ready? Enter = start this step, s = skip: " ans
   [ "$ans" = "s" ] && return
-  while ! python3 "$ROOT/tools/check_robot.py" --camera; do
+  local cam=""; [ "$mode" = fusion ] && cam="--camera"   # LiDAR-only steps: camera OFF (8 Dec: Pi + WiFi overload)
+  while ! python3 "$ROOT/tools/check_robot.py" $cam; do
     read -r -p "!! robot data missing or late - Enter to check again: " _; done
   local fus=false; [ "$mode" = fusion ] && fus=true
   setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=$RVIZ \
