@@ -58,6 +58,7 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 <tr><td class="l"><code>tools/check_fusion.sh</code>, <code>tools/run_fusion.sh</code>, <code>tools/analyze_fusion.py</code></td><td class="l">ตรวจหุ่น/กล้องก่อนวิ่ง, รันแผนการทดลอง 6 step, วิเคราะห์ bag</td></tr>
 </table>
 
+<p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด: <code>docs/CODE_EXPLAINED.md</code> (และ <code>report/code_explained.pdf</code>)</p>
 <h3>2.3 ขั้นตอนใน fusion_node (ต่อ 1 detection)</h3>
 <ol>
 <li><b>กรอง:</b> ใช้เฉพาะ class ที่สนใจ (bottle, person, cup, chair, ...) และ score ≥ 0.35</li>
@@ -106,14 +107,32 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 LiDAR ขวดใส รอบ 2 ABORTED (ไม่ทราบสาเหตุ) &nbsp;|&nbsp; Fusion ขวดใส รอบ 3 มีคนเดินชนหุ่นระหว่างวิ่ง (บันทึกว่า "wall error")<br>
 <b>การชน:</b> ผู้ทดลองไม่เห็นหุ่นชนขวดหรือคนในทุกชุดของวันที่ 8 ธ.ค. (รอบปรับปรุงรอบเดียวยังไม่ได้ยืนยัน)</p>
 
-<h3>4.2 สิ่งที่ข้อมูลบอก</h3>
+<h3>4.2 ดูด้วยกราฟ</h3>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_metrics.png" style="width:100%"><figcaption class="note">รูปที่ 1 ผลทุกรอบ: จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = รอบที่ไม่สำเร็จ — fusion (ส้ม) ใช้เวลานานกว่าในกรณีขวดและคนเดินขวาไปซ้าย และมี recovery มากกว่า ส่วนระยะใกล้สุดด้านหน้าใกล้เคียงกัน</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 2 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะสิ่งกีดขวางผี แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 3 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
+<h3>4.3 สถิติ: LiDAR กับ Fusion ต่างกันจริงไหม</h3>
+<p>ใช้ <b>Mann-Whitney U test</b> (two-sided, exact) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ)</p>
+<table width="100%" border="1" cellpadding="3"><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (α = 0.05)</th></tr>
+<tr><td>ขวดใส</td><td class="l">เวลาวิ่ง (s)</td><td>35.4 ± 0.6 (n=4)</td><td>35.5 [34.8–36.0]</td><td>58.7 ± 19.9 (n=5)</td><td>50.9 [39.2–90.9]</td><td>0.016</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td>ขวดใส</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.265 ± 0.119 (n=5)</td><td>0.262 [0.150–0.433]</td><td>0.291 ± 0.018 (n=5)</td><td>0.299 [0.261–0.306]</td><td>0.841</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>ขวดใส</td><td class="l">จำนวน recovery ต่อรอบ</td><td>3.2 ± 7.2 (n=5)</td><td>0.0 [0.0–16.0]</td><td>2.8 ± 4.1 (n=5)</td><td>1.0 [0.0–10.0]</td><td>0.310</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">เวลาวิ่ง (s)</td><td>39.7 ± 1.5 (n=5)</td><td>39.2 [37.9–41.4]</td><td>52.9 ± 6.5 (n=5)</td><td>52.4 [43.2–60.1]</td><td>0.008</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.206 ± 0.062 (n=5)</td><td>0.176 [0.144–0.280]</td><td>0.227 ± 0.043 (n=5)</td><td>0.218 [0.187–0.298]</td><td>0.421</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ขวา→ซ้าย</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.2 ± 1.6 (n=5)</td><td>0.0 [0.0–3.0]</td><td>3.0 ± 2.5 (n=5)</td><td>2.0 [1.0–7.0]</td><td>0.222</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">เวลาวิ่ง (s)</td><td>50.6 ± 29.0 (n=5)</td><td>38.4 [36.0–102.4]</td><td>45.5 ± 7.4 (n=5)</td><td>41.6 [39.2–53.6]</td><td>0.151</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.224 ± 0.020 (n=5)</td><td>0.219 [0.203–0.257]</td><td>0.169 ± 0.028 (n=5)</td><td>0.165 [0.133–0.198]</td><td>0.008</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td>คนเดิน ซ้าย→ขวา</td><td class="l">จำนวน recovery ต่อรอบ</td><td>1.0 ± 2.2 (n=5)</td><td>0.0 [0.0–5.0]</td><td>2.4 ± 1.7 (n=5)</td><td>2.0 [1.0–5.0]</td><td>0.151</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+</table><p><b>อ่านผลแบบง่าย:</b></p><ul><li><b>เวลา:</b> fusion ช้ากว่าอย่างมีนัยสำคัญในกรณีขวดใส (p = 0.016) และคนเดินขวาไปซ้าย (p = 0.008) กรณีคนเดินซ้ายไปขวาไม่ต่างอย่างมีนัยสำคัญ (p = 0.151)</li><li><b>ระยะใกล้สุดด้านหน้า:</b> ไม่ต่างกันในกรณีขวดและคนเดินขวาไปซ้าย; คนเดินซ้ายไปขวา fusion เข้าใกล้มากกว่า (0.169 vs 0.224 m, p = 0.008) ทั้งที่ fusion ควรเว้นระยะจากคนมากกว่า — สอดคล้องกับที่ YOLO ทำงานแค่ 2.4 Hz จน fusion แทบไม่เห็นคน</li><li><b>recovery:</b> fusion มีแนวโน้มมากกว่า แต่ไม่ถึงระดับนัยสำคัญ</li><li><b>ข้อจำกัด:</b> n = 5 ต่อกลุ่ม ค่า p ต่ำสุดที่เป็นไปได้คือ 0.008 การ "ไม่พบความต่าง" จึงไม่ได้แปลว่า "เหมือนกัน" อาจเพราะข้อมูลน้อยเกินจะเห็นความต่าง และทดสอบหลายคู่ (9 คู่) จึงอาจมีผลบวกลวงได้บ้าง</li></ul>
+<h3>4.4 สิ่งที่ข้อมูลบอก</h3>
 <ol>
 <li><b>Fusion ช้ากว่า LiDAR ชัดเจน</b> (ขวด +23 s, คน ขวา→ซ้าย +13 s) และมี recovery มากกว่า
 ส่วนใหญ่ไม่ได้มาจากการหลบขวดจริง แต่มาจาก "สิ่งกีดขวางผี" (ข้อ 3)</li>
 <li><b>Fusion แทบไม่เห็นคนในชุดเก็บข้อมูลหลัก:</b> YOLO รันบน CPU ได้เพียง ~2 Hz ระหว่างวิ่ง (CPU ถูก Nav2, RViz, EKF ใช้)
 ชุดคนเดิน ซ้าย→ขวา 3 ใน 5 รอบ fusion ไม่ได้รับ detection ของคนเลย คนเดินผ่านมุมกล้อง ~48° ในเวลาไม่ถึง 1 s
 ผลของ "fusion" ในชุดคนเดินจึงแทบเป็น LiDAR อย่างเดียวที่ทำงานพร้อมภาระเพิ่ม
-ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง</li>
+ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_yolo_rate.png" style="width:100%"><figcaption class="note">รูปที่ 4 ความเร็ว YOLO: บน CPU ระหว่างวิ่งเหลือ 2.4 Hz เพราะแย่ง CPU กับ Nav2, ย้ายไป GPU ได้ 23.5 Hz</figcaption></figure>
+</li>
 <li><b>สิ่งกีดขวางผีทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.16–0.20 m ใน 15 s แรกและหมุนถึง 79°
 (LiDAR อย่างเดียวขยับ ~2 m) รอบปรับปรุงหุ่นค้างที่จุดเริ่ม ~80 s ระหว่างนั้น YOLO ตรวจจับ "bottle" ~240 ครั้ง
 แต่<b>ทุกกรอบชิดขอบขวาของภาพ</b> ไม่ใช่ขวดใสกลางทาง ขวดใสจริงตรวจจับได้เพียงครั้งเดียวที่ระยะ ~0.8 m
@@ -125,11 +144,11 @@ LiDAR ขวดใส รอบ 2 ABORTED (ไม่ทราบสาเหต�
 ชุด LiDAR อย่างเดียวจึงปิดกล้อง</li>
 </ol>
 
-<h3>4.3 ผลจาก simulation (อ้างอิง)</h3>
+<h3>4.5 ผลจาก simulation (อ้างอิง)</h3>
 <p>Gazebo, MPPI, ขวดใสเยื้องกลางทาง 12 cm: LiDAR อย่างเดียวผ่านโดยเส้นทางทับตำแหน่งขวด (ระยะด้านข้าง −13 cm = ชน),
 Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>หลักการ</b> fusion แก้ปัญหาขวดใสได้เมื่อการตรวจจับและ calibration ถูกต้อง</p>
 
-<h3>4.4 เทียบกับ controller ของ Assignment 10 (LiDAR อย่างเดียว, คนเดินตัด ซ้าย→ขวา)</h3>
+<h3>4.6 เทียบกับ controller ของ Assignment 10 (LiDAR อย่างเดียว, คนเดินตัด ซ้าย→ขวา)</h3>
 <table width="100%" border="1" cellpadding="3">
 <tr><th>Controller</th><th>สำเร็จ</th><th>เวลาเฉลี่ย (s)</th><th>min_front (m)</th><th>recovery รวม</th></tr>
 <tr><td>DWB</td><td>5/5</td><td>39.2</td><td>0.221</td><td>1</td></tr>
@@ -176,7 +195,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">ระยะ/มุมจากกล้องผิด</td><td class="l">ค่าติดตั้งกล้องเดา, กล้องเยื้อง</td><td class="l">วัดจริง + เทียบจุด LiDAR บนผนัง</td></tr>
 <tr><td class="l">สิ่งกีดขวางผีด้านขวา</td><td class="l">YOLO "bottle" ที่ขอบขวาของภาพ</td><td class="l">⏳ กำลังตรวจ</td></tr>
 </table>
-<h2>ภาคผนวก: ข้อมูลรายรอบ (จาก summary.csv)</h2>
+<h2 style="page-break-before:always">ภาคผนวก: ข้อมูลรายรอบ (จาก summary.csv)</h2>
 <h3>ขวดใส — LiDAR</h3><p class="note"><code>results/fusion_20261208_1442/mppi_lidar_static_bottle/summary.csv</code></p>
 <table width="100%" border="1" cellpadding="3"><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr>
 <tr><td>1</td><td>SUCCEEDED</td><td>35.92</td><td>17.25</td><td>0.236</td><td>0.322</td><td>0.164</td><td>0</td><td>0</td><td class="l"></td></tr>
@@ -244,5 +263,43 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td>3</td><td>SUCCEEDED</td><td>37.15</td><td>19.3</td><td>0.21</td><td>0.149</td><td>0.149</td><td>1</td><td>4</td><td class="l"></td></tr>
 <tr><td>4</td><td>SUCCEEDED</td><td>37.47</td><td>19.5</td><td>0.199</td><td>0.173</td><td>0.173</td><td>1</td><td>0</td><td class="l"></td></tr>
 <tr><td>5</td><td>TIMEOUT</td><td>121.0</td><td>34.45</td><td>0.224</td><td>0.155</td><td>0.155</td><td>1</td><td>8</td><td class="l">โปแกรมขึนไม่ถึงจุดหมายแต่หุ่นจริงถึงแล้ว</td></tr>
+</table>
+<h2 style="page-break-before:always">อภิธานศัพท์</h2>
+<table width="100%" border="1" cellpadding="3"><tr><th>คำศัพท์</th><th>ความหมาย</th></tr>
+<tr><td class="l"><b>AMCL</b></td><td class="l">Adaptive Monte Carlo Localization: หาตำแหน่งหุ่นบนแผนที่ด้วยการสุ่มจุดเดาจำนวนมาก (particle) แล้วเทียบกับ LiDAR</td></tr>
+<tr><td class="l"><b>bbox (bounding box)</b></td><td class="l">กรอบสี่เหลี่ยมรอบวัตถุที่ YOLO ตรวจจับได้</td></tr>
+<tr><td class="l"><b>ByteTrack</b></td><td class="l">อัลกอริทึมติดตามวัตถุข้ามเฟรม ให้ id เดิมกับวัตถุเดิม</td></tr>
+<tr><td class="l"><b>calibration</b></td><td class="l">การหาค่าตำแหน่งและมุมจริงของเซนเซอร์</td></tr>
+<tr><td class="l"><b>camera_info / intrinsic (K)</b></td><td class="l">ค่าภายในของกล้อง: fx, fy (focal length เป็นพิกเซล), cx, cy (จุดกึ่งกลางภาพ)</td></tr>
+<tr><td class="l"><b>costmap</b></td><td class="l">แผนที่ตาราง (grid) ที่แต่ละช่องมี "ราคา" สูงถ้าใกล้สิ่งกีดขวาง Nav2 ใช้วางเส้นทาง</td></tr>
+<tr><td class="l"><b>DDS / FastDDS</b></td><td class="l">ระบบสื่อสารที่ ROS 2 ใช้ส่งข้อมูลระหว่างเครื่อง</td></tr>
+<tr><td class="l"><b>discovery (multicast / unicast)</b></td><td class="l">วิธีที่ node ค้นหากัน: multicast = ประกาศหาทุกเครื่อง, unicast = ระบุ IP ปลายทางตรง ๆ</td></tr>
+<tr><td class="l"><b>EKF</b></td><td class="l">Extended Kalman Filter: รวมข้อมูลหลายเซนเซอร์ที่มีสัญญาณรบกวนให้ได้ค่าประมาณที่ดีกว่า</td></tr>
+<tr><td class="l"><b>false positive</b></td><td class="l">ระบบตรวจจับว่ามีวัตถุ ทั้งที่ไม่มี หรือระบุชนิดผิด</td></tr>
+<tr><td class="l"><b>frame</b></td><td class="l">ระบบพิกัด เช่น map, odom, base_link, camera</td></tr>
+<tr><td class="l"><b>fusion</b></td><td class="l">การรวมข้อมูลจากหลายเซนเซอร์ให้ได้ข้อมูลที่ดีกว่าเซนเซอร์เดี่ยว</td></tr>
+<tr><td class="l"><b>ground-plane ranging</b></td><td class="l">หาระยะวัตถุจากตำแหน่งที่วัตถุแตะพื้นในภาพ โดยรู้ความสูงและมุมของกล้อง</td></tr>
+<tr><td class="l"><b>inflation</b></td><td class="l">การขยายขอบสิ่งกีดขวางใน costmap ให้หุ่นเว้นระยะ</td></tr>
+<tr><td class="l"><b>LaserScan</b></td><td class="l">ข้อความ ROS ของ LiDAR: ระยะทางที่แต่ละมุม</td></tr>
+<tr><td class="l"><b>LiDAR</b></td><td class="l">เซนเซอร์ยิงเลเซอร์วัดระยะรอบตัว (ของหุ่นนี้เป็น 2D ระนาบเดียว สูงประมาณ 17 cm)</td></tr>
+<tr><td class="l"><b>Mann-Whitney U test</b></td><td class="l">การทดสอบทางสถิติว่าสองกลุ่มต่างกันไหม โดยใช้ลำดับของข้อมูล (rank) ไม่ต้องสมมติว่าข้อมูลกระจายแบบปกติ เหมาะกับข้อมูลน้อย</td></tr>
+<tr><td class="l"><b>median</b></td><td class="l">ค่ากลางเมื่อเรียงข้อมูล ทนต่อค่าผิดปกติ (outlier) ดีกว่าค่าเฉลี่ย</td></tr>
+<tr><td class="l"><b>MPPI</b></td><td class="l">Model Predictive Path Integral: controller ที่สุ่ม trajectory จำนวนมากแล้วเลือกคำสั่งจากต้นทุนรวม</td></tr>
+<tr><td class="l"><b>Nav2</b></td><td class="l">ชุดซอฟต์แวร์นำทางของ ROS 2 (localization, planner, controller, recovery)</td></tr>
+<tr><td class="l"><b>odom / odometry</b></td><td class="l">การประมาณการเคลื่อนที่จากล้อ (encoder)</td></tr>
+<tr><td class="l"><b>p-value</b></td><td class="l">ความน่าจะเป็นที่จะเห็นความต่างขนาดนี้ หากจริง ๆ แล้วสองกลุ่มไม่ต่างกัน; p < 0.05 ถือว่าต่างอย่างมีนัยสำคัญ</td></tr>
+<tr><td class="l"><b>phantom obstacle</b></td><td class="l">สิ่งกีดขวางผี: ระบบคิดว่ามีสิ่งกีดขวาง แต่จริง ๆ ไม่มี</td></tr>
+<tr><td class="l"><b>pinhole model</b></td><td class="l">แบบจำลองกล้องรูเข็ม ใช้แปลงจุด 3D เป็นพิกเซล</td></tr>
+<tr><td class="l"><b>pitch / yaw / roll</b></td><td class="l">มุมก้ม-เงย / มุมหันซ้าย-ขวา / มุมเอียงข้าง</td></tr>
+<tr><td class="l"><b>raytrace / clearing</b></td><td class="l">ไล่ตามแนวลำแสง แล้วลบสิ่งกีดขวางเก่าในช่องที่ลำแสงผ่าน</td></tr>
+<tr><td class="l"><b>recovery</b></td><td class="l">พฤติกรรมกู้สถานการณ์ของ Nav2 เมื่อติด เช่น หมุนตัว ถอยหลัง หรือล้าง costmap</td></tr>
+<tr><td class="l"><b>relay</b></td><td class="l">node ที่รับข้อมูลครั้งเดียวแล้วส่งต่อในเครื่อง</td></tr>
+<tr><td class="l"><b>ROS 2 / topic / node</b></td><td class="l">ระบบซอฟต์แวร์หุ่นยนต์ / ช่องข้อมูล / โปรแกรมย่อย</td></tr>
+<tr><td class="l"><b>rosbag</b></td><td class="l">ไฟล์บันทึกข้อความ ROS ระหว่างการทดลอง ใช้วิเคราะห์ย้อนหลัง</td></tr>
+<tr><td class="l"><b>SD (standard deviation)</b></td><td class="l">ส่วนเบี่ยงเบนมาตรฐาน: ข้อมูลกระจายห่างจากค่าเฉลี่ยมากแค่ไหน</td></tr>
+<tr><td class="l"><b>TF / transform</b></td><td class="l">ความสัมพันธ์ตำแหน่งและมุมระหว่าง frame</td></tr>
+<tr><td class="l"><b>throttled / under-voltage</b></td><td class="l">Raspberry Pi ลดความเร็ว CPU เพราะไฟเลี้ยงไม่พอ</td></tr>
+<tr><td class="l"><b>virtual scan</b></td><td class="l">LaserScan ที่สร้างขึ้นจากผล fusion (ไม่ได้มาจากเซนเซอร์จริง)</td></tr>
+<tr><td class="l"><b>YOLO (YOLOv8n)</b></td><td class="l">You Only Look Once: โมเดล deep learning ตรวจจับวัตถุในภาพครั้งเดียว; n = nano (เล็กสุด เร็วสุด)</td></tr>
 </table>
 </body></html>
