@@ -49,6 +49,8 @@ def layout(doc):
         pt = max(7.0, min(9.0, int(112 * 7 / max(longest, 1) * 2) / 2))
         return f'<pre style="font-size:{pt}pt"{m.group(1)}>{m.group(2)}</pre>'
     doc = re.sub(r'<pre(?: style="font-size:[\d.]+pt")?([^>]*)>(.*?)</pre>', pre, doc, flags=re.S)
+    # short identifiers (node / parameter names) must not break mid-word in narrow table columns
+    doc = re.sub(r'<code>([^<\s]{1,24})</code>', r'<code style="white-space:nowrap">\1</code>', doc)
     doc = re.sub(r'(<table[^>]*>)\s*(<tr>(?:(?!</tr>).)*?<th.*?</tr>)', r'\1<thead>\2</thead>', doc, flags=re.S)
     return doc
 

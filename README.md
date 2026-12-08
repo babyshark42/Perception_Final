@@ -358,4 +358,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.6-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.6-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.7-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.7-submit)

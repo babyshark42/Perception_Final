@@ -8,10 +8,10 @@ code,pre{font-family:"DejaVu Sans Mono",monospace}code{font-size:11pt}td code,th
 thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}figure,img{break-inside:avoid}pre{background:#f4f4f4;padding:6pt;border:1px solid #ddd;white-space:pre;overflow:hidden}
 table{max-width:100%}code{overflow-wrap:anywhere}
 .warn{background:#fff4e0;border-left:4px solid #e0a000;padding:4pt 8pt}
-</style></head><body><h1>อธิบายโค้ด: Camera-LiDAR Fusion Navigation (package <code>perception_final</code>)</h1>
+</style></head><body><h1>อธิบายโค้ด: Camera-LiDAR Fusion Navigation (package <code style="white-space:nowrap">perception_final</code>)</h1>
 <p>เอกสารนี้อธิบายโค้ดทีละส่วน เรียงตามเส้นทางของข้อมูล ตั้งแต่เซนเซอร์บนหุ่นจนถึงคำสั่งเคลื่อนที่ และเครื่องมือที่ใช้ทดลองและวิเคราะห์ผล
 คำศัพท์เทคนิคใช้ทับศัพท์ ความหมายดูได้ใน <a href="#อภิธานศัพท์">อภิธานศัพท์</a> ท้ายเอกสาร</p>
-<p>โค้ดทั้งหมดอยู่ใน <code>ws/src/perception_final/</code> แบ่งเป็นโมดูลตามหน้าที่:</p>
+<p>โค้ดทั้งหมดอยู่ใน <code style="white-space:nowrap">ws/src/perception_final/</code> แบ่งเป็นโมดูลตามหน้าที่:</p>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -22,44 +22,44 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 </thead>
 <tbody>
 <tr>
-<td class="l"><code>vision/</code></td>
+<td class="l"><code style="white-space:nowrap">vision/</code></td>
 <td class="l">รับภาพจากหุ่น, ตรวจจับวัตถุด้วย YOLO</td>
-<td class="l"><code>image_rotate_node.py</code>, <code>yolo_tracker_node.py</code></td>
+<td class="l"><code style="white-space:nowrap">image_rotate_node.py</code>, <code style="white-space:nowrap">yolo_tracker_node.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>perception/</code></td>
+<td class="l"><code style="white-space:nowrap">perception/</code></td>
 <td class="l"><strong>fusion</strong> กล้อง + LiDAR (หัวใจของงานนี้)</td>
-<td class="l"><code>fusion_geometry.py</code>, <code>fusion_node.py</code>, <code>fusion_view_node.py</code></td>
+<td class="l"><code style="white-space:nowrap">fusion_geometry.py</code>, <code style="white-space:nowrap">fusion_node.py</code>, <code style="white-space:nowrap">fusion_view_node.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>localization/</code></td>
+<td class="l"><code style="white-space:nowrap">localization/</code></td>
 <td class="l">ปรับ LiDAR, ส่งต่อข้อมูลหุ่น, EKF</td>
-<td class="l"><code>scan_fix_node.py</code>, <code>robot_relay_node.py</code>, <code>ekf_node.py</code></td>
+<td class="l"><code style="white-space:nowrap">scan_fix_node.py</code>, <code style="white-space:nowrap">robot_relay_node.py</code>, <code style="white-space:nowrap">ekf_node.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>control/</code></td>
+<td class="l"><code style="white-space:nowrap">control/</code></td>
 <td class="l">PID คุมให้หุ่นวิ่งตามคำสั่งจริง</td>
-<td class="l"><code>drive_controller_node.py</code></td>
+<td class="l"><code style="white-space:nowrap">drive_controller_node.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>experiment/</code></td>
+<td class="l"><code style="white-space:nowrap">experiment/</code></td>
 <td class="l">ส่ง goal ซ้ำ, จับเวลา, บันทึกผล</td>
-<td class="l"><code>experiment_runner_node.py</code>, <code>where_am_i.py</code></td>
+<td class="l"><code>experiment_runner_node.py</code>, <code style="white-space:nowrap">where_am_i.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>common/</code></td>
+<td class="l"><code style="white-space:nowrap">common/</code></td>
 <td class="l">ฟังก์ชันใช้ร่วม (มุม, PID, ปิด node อย่างปลอดภัย)</td>
-<td class="l"><code>utils.py</code></td>
+<td class="l"><code style="white-space:nowrap">utils.py</code></td>
 </tr>
 <tr>
-<td class="l"><code>config/</code></td>
+<td class="l"><code style="white-space:nowrap">config/</code></td>
 <td class="l">parameter ทุกตัว (แก้ได้โดยไม่ต้อง build)</td>
-<td class="l"><code>fusion.yaml</code>, <code>localization.yaml</code>, <code>nav2/*.yaml</code>, ...</td>
+<td class="l"><code style="white-space:nowrap">fusion.yaml</code>, <code style="white-space:nowrap">localization.yaml</code>, <code style="white-space:nowrap">nav2/*.yaml</code>, ...</td>
 </tr>
 <tr>
-<td class="l"><code>launch/</code></td>
+<td class="l"><code style="white-space:nowrap">launch/</code></td>
 <td class="l">เปิดหลาย node พร้อมกัน</td>
-<td class="l"><code>demo.launch.py</code>, <code>navigation.launch.py</code>, <code>fusion.launch.py</code>, <code>check_fusion.launch.py</code>, <code>mapping.launch.py</code></td>
+<td class="l"><code style="white-space:nowrap">demo.launch.py</code>, <code style="white-space:nowrap">navigation.launch.py</code>, <code style="white-space:nowrap">fusion.launch.py</code>, <code style="white-space:nowrap">check_fusion.launch.py</code>, <code style="white-space:nowrap">mapping.launch.py</code></td>
 </tr>
 </tbody>
 </table>
@@ -90,18 +90,18 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 <h2>2. Vision: รับภาพและตรวจจับวัตถุ</h2>
 <h3>2.1 <code>vision/image_rotate_node.py</code></h3>
 <ul>
-<li><strong>ปัญหา:</strong> ภาพดิบ (raw) 640x480 มีขนาดประมาณ 0.9 MB ต่อเฟรม ถ้าส่งแบบนี้ WiFi ของหุ่นจะเต็ม และทำให้ <code>/scan</code> กับ <code>/odom</code> มาช้าตามไปด้วย</li>
-<li><strong>วิธี:</strong> subscribe เฉพาะ <code>/image_raw/compressed</code> (JPEG) เพื่อลดปริมาณข้อมูลลงประมาณ 10–20 เท่า แล้ว decode และหมุนภาพ 90° บน PC (กล้องติดตะแคงอยู่บนหุ่น)</li>
-<li><strong>output:</strong> <code>/camera/image_raw</code> (240x320 หลังหมุน) และ <code>/camera/camera_info</code> ซึ่งปรับ intrinsic matrix K ให้ตรงกับภาพที่หมุนแล้ว (สลับ fx↔fy และ cx↔cy)</li>
+<li><strong>ปัญหา:</strong> ภาพดิบ (raw) 640x480 มีขนาดประมาณ 0.9 MB ต่อเฟรม ถ้าส่งแบบนี้ WiFi ของหุ่นจะเต็ม และทำให้ <code style="white-space:nowrap">/scan</code> กับ <code style="white-space:nowrap">/odom</code> มาช้าตามไปด้วย</li>
+<li><strong>วิธี:</strong> subscribe เฉพาะ <code style="white-space:nowrap">/image_raw/compressed</code> (JPEG) เพื่อลดปริมาณข้อมูลลงประมาณ 10–20 เท่า แล้ว decode และหมุนภาพ 90° บน PC (กล้องติดตะแคงอยู่บนหุ่น)</li>
+<li><strong>output:</strong> <code style="white-space:nowrap">/camera/image_raw</code> (240x320 หลังหมุน) และ <code style="white-space:nowrap">/camera/camera_info</code> ซึ่งปรับ intrinsic matrix K ให้ตรงกับภาพที่หมุนแล้ว (สลับ fx↔fy และ cx↔cy)</li>
 </ul>
 <h3>2.2 <code>vision/yolo_tracker_node.py</code></h3>
 <ul>
-<li>ใช้ <strong>YOLOv8n</strong> (โมเดลเล็กที่สุดของ YOLOv8) ตรวจจับวัตถุ 80 class ของ COCO เช่น <code>person</code> และ <code>bottle</code> แล้วใช้ <strong>ByteTrack</strong> ติดตามวัตถุข้ามเฟรม ทำให้วัตถุเดิมได้ track id เดิม</li>
-<li><strong>output:</strong> <code>/detections</code> (<code>vision_msgs/Detection2DArray</code>) แต่ละ detection มี class, score และ bbox (กึ่งกลาง + กว้าง × สูง เป็นพิกเซล)</li>
-<li><strong>parameter สำคัญ</strong> (<code>config/fusion.yaml</code> ส่วน <code>yolo_tracker_node</code>):<ul>
-<li><code>conf</code> 0.35: score ต่ำสุดที่ยอมรับ ตั้งต่ำไว้เพื่อให้เห็นขวดใส</li>
-<li><code>imgsz</code> 640: ขยายภาพ 240x320 ก่อนตรวจจับ ทำให้เห็นวัตถุเล็กได้ดีขึ้น</li>
-<li><code>device</code> <code>'0'</code>: ใช้ GPU ระหว่างวิ่ง GPU ได้ 23.5 Hz ส่วน CPU ได้แค่ 2.4 Hz (ดู PROBLEMS.md ข้อ 24)</li>
+<li>ใช้ <strong>YOLOv8n</strong> (โมเดลเล็กที่สุดของ YOLOv8) ตรวจจับวัตถุ 80 class ของ COCO เช่น <code style="white-space:nowrap">person</code> และ <code style="white-space:nowrap">bottle</code> แล้วใช้ <strong>ByteTrack</strong> ติดตามวัตถุข้ามเฟรม ทำให้วัตถุเดิมได้ track id เดิม</li>
+<li><strong>output:</strong> <code style="white-space:nowrap">/detections</code> (<code>vision_msgs/Detection2DArray</code>) แต่ละ detection มี class, score และ bbox (กึ่งกลาง + กว้าง × สูง เป็นพิกเซล)</li>
+<li><strong>parameter สำคัญ</strong> (<code style="white-space:nowrap">config/fusion.yaml</code> ส่วน <code style="white-space:nowrap">yolo_tracker_node</code>):<ul>
+<li><code style="white-space:nowrap">conf</code> 0.35: score ต่ำสุดที่ยอมรับ ตั้งต่ำไว้เพื่อให้เห็นขวดใส</li>
+<li><code style="white-space:nowrap">imgsz</code> 640: ขยายภาพ 240x320 ก่อนตรวจจับ ทำให้เห็นวัตถุเล็กได้ดีขึ้น</li>
+<li><code style="white-space:nowrap">device</code> <code style="white-space:nowrap">'0'</code>: ใช้ GPU ระหว่างวิ่ง GPU ได้ 23.5 Hz ส่วน CPU ได้แค่ 2.4 Hz (ดู PROBLEMS.md ข้อ 24)</li>
 </ul>
 </li>
 </ul>
@@ -111,8 +111,8 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 <p>แยกออกมาเพื่อให้ทดสอบด้วย unit test ได้ และนำไปใช้ซ้ำในสคริปต์วิเคราะห์ได้</p>
 <p><strong>Frame ที่ใช้</strong></p>
 <ul>
-<li><code>base</code> (base_link): x ไปหน้า, y ไปซ้าย, z ขึ้น, z = 0 อยู่ที่พื้น</li>
-<li><code>cam</code> (optical frame): z ไปหน้า, x ไปขวา, y ลงล่าง ตามมาตรฐานของ ROS</li>
+<li><code style="white-space:nowrap">base</code> (base_link): x ไปหน้า, y ไปซ้าย, z ขึ้น, z = 0 อยู่ที่พื้น</li>
+<li><code style="white-space:nowrap">cam</code> (optical frame): z ไปหน้า, x ไปขวา, y ลงล่าง ตามมาตรฐานของ ROS</li>
 </ul>
 <table width="100%" border="1" cellpadding="3">
 <thead>
@@ -123,44 +123,44 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 </thead>
 <tbody>
 <tr>
-<td class="l"><code>scan_to_points()</code></td>
+<td class="l"><code style="white-space:nowrap">scan_to_points()</code></td>
 <td class="l">แปลง LaserScan (ระยะ r ที่มุม a) เป็นจุด (r·cos a, r·sin a, 0) และตัดค่า inf/NaN ทิ้ง</td>
 </tr>
 <tr>
-<td class="l"><code>camera_to_base()</code> (บรรทัด 107)</td>
+<td class="l"><code style="white-space:nowrap">camera_to_base()</code> (บรรทัด 107)</td>
 <td class="l">สร้าง rotation R และ translation t ของกล้องเทียบ base จาก <code>cam_x, cam_y, cam_z, roll, pitch, yaw</code></td>
 </tr>
 <tr>
-<td class="l"><code>project()</code></td>
+<td class="l"><code style="white-space:nowrap">project()</code></td>
 <td class="l"><strong>pinhole model:</strong> <code>u = fx·x/z + cx</code>, <code>v = fy·y/z + cy</code> แปลงจุด 3D เป็นพิกเซล</td>
 </tr>
 <tr>
-<td class="l"><code>lidar_points_in_box()</code> (บรรทัด 58)</td>
+<td class="l"><code style="white-space:nowrap">lidar_points_in_box()</code> (บรรทัด 58)</td>
 <td class="l">project จุด LiDAR ทุกจุดลงภาพ แล้วเลือกจุดที่ตกในกรอบ YOLO</td>
 </tr>
 <tr>
-<td class="l"><code>ground_point()</code> (บรรทัด 75)</td>
+<td class="l"><code style="white-space:nowrap">ground_point()</code> (บรรทัด 75)</td>
 <td class="l"><strong>ground-plane ranging:</strong> ยิงรังสีจากกล้องผ่านพิกเซลขอบล่างของกรอบไปตัดพื้น z = 0 ได้ตำแหน่ง (x, y) ของวัตถุโดยใช้กล้องอย่างเดียว</td>
 </tr>
 <tr>
-<td class="l"><code>virtual_scan()</code> (บรรทัด 117)</td>
+<td class="l"><code style="white-space:nowrap">virtual_scan()</code> (บรรทัด 117)</td>
 <td class="l">สร้าง LaserScan จากรายการวัตถุ (x, y, รัศมี)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>สมการของ <code>ground_point()</code>:</strong></p>
+<p><strong>สมการของ <code style="white-space:nowrap">ground_point()</code>:</strong></p>
 <pre style="font-size:7.5pt"><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
 d     = R · d_cam                          หมุนเข้า frame base
 p     = c + s·d,   s = −c_z / d_z          จุดที่รังสีตัดพื้น (c = ตำแหน่งกล้อง, c_z = ความสูงกล้อง)
 </code></pre>
 <p>ถ้า <code>d_z ≥ 0</code> แปลว่ารังสีชี้ขึ้นและไม่ตัดพื้น จึงคืนค่า None
-ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30–40 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code>ground_max_range</code>)</p>
+ความแม่นของวิธีนี้ขึ้นกับความสูงและมุมก้มของกล้องมาก ระยะคลาดประมาณ Δd ≈ d²/h · Δθ: กล้องสูง 0.12 m ถ้ามุมก้มผิด 1° ที่ระยะ 1 m ระยะจะคลาด 13–17 cm และขอบล่างกรอบคลาด 10 px ทำให้คลาดประมาณ 30–40 cm จึงเชื่อค่านี้แค่ไม่เกิน 2 m (<code style="white-space:nowrap">ground_max_range</code>)</p>
 <h3>3.2 <code>perception/fusion_node.py</code>: รวมข้อมูลและส่งให้ Nav2</h3>
-<p><strong><code>_on_dets()</code> (บรรทัด 141) ทำงานทุกครั้งที่มี detection ใหม่:</strong></p>
+<p><strong><code style="white-space:nowrap">_on_dets()</code> (บรรทัด 141) ทำงานทุกครั้งที่มี detection ใหม่:</strong></p>
 <ol>
-<li><strong>กรอง</strong> เอาเฉพาะ class ที่อยู่ใน <code>classes</code> และมี score ≥ <code>min_score</code></li>
-<li><strong>หาจุดสัมผัสพื้นจากกล้อง</strong> ด้วย <code>ground_point()</code> ที่พิกเซลกึ่งกลางขอบล่างของกรอบ ได้ระยะ <code>gp_d</code></li>
-<li><strong>หาจุด LiDAR ที่ตกในกรอบ</strong> ด้วย <code>lidar_points_in_box()</code></li>
+<li><strong>กรอง</strong> เอาเฉพาะ class ที่อยู่ใน <code style="white-space:nowrap">classes</code> และมี score ≥ <code style="white-space:nowrap">min_score</code></li>
+<li><strong>หาจุดสัมผัสพื้นจากกล้อง</strong> ด้วย <code style="white-space:nowrap">ground_point()</code> ที่พิกเซลกึ่งกลางขอบล่างของกรอบ ได้ระยะ <code style="white-space:nowrap">gp_d</code></li>
+<li><strong>หาจุด LiDAR ที่ตกในกรอบ</strong> ด้วย <code style="white-space:nowrap">lidar_points_in_box()</code></li>
 <li>
 <p><strong>ตัดพื้นหลัง (background rejection):</strong> จุดที่ไกลกว่า <code>gp_d + max(background_gap, background_ratio·gp_d)</code> ถือว่าเป็นของที่อยู่ข้างหลัง
    เช่น ผนังที่มองทะลุขวดใส ปัญหานี้เจอใน simulation: ขวดอยู่ที่ 1.0 m แต่ถูกรายงานว่าอยู่ที่ 3.04 m ซึ่งเป็นระยะของผนัง</p>
@@ -168,23 +168,23 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 <li>
 <p><strong>เลือกแหล่งระยะ:</strong></p>
 <ul>
-<li>เหลือจุด LiDAR ≥ <code>min_lidar_points</code> (3 จุด): ใช้ผิวหน้าของกลุ่มจุด (percentile 20 ของระยะ) → <code>source = lidar</code> (แม่นกว่า)</li>
+<li>เหลือจุด LiDAR ≥ <code style="white-space:nowrap">min_lidar_points</code> (3 จุด): ใช้ผิวหน้าของกลุ่มจุด (percentile 20 ของระยะ) → <code>source = lidar</code> (แม่นกว่า)</li>
 <li>ไม่พอ (ขวดใส, ของเตี้ยกว่า LiDAR): ใช้จุดตัดพื้นจากข้อ 2 → <code>source = camera</code></li>
 </ul>
 </li>
-<li><strong>รัศมีตาม class</strong> (<code>_radius()</code>): ขวด 0.04 m, คน 0.20 + <code>person_margin</code> 0.25 = 0.45 m คนจึงได้ระยะเผื่อมากกว่า</li>
-<li>เลื่อนตำแหน่งจากผิวหน้าออกไปที่จุดศูนย์กลางของวัตถุ แล้วเก็บลง <code>self.objects</code> พร้อมเวลา</li>
+<li><strong>รัศมีตาม class</strong> (<code style="white-space:nowrap">_radius()</code>): ขวด 0.04 m, คน 0.20 + <code style="white-space:nowrap">person_margin</code> 0.25 = 0.45 m คนจึงได้ระยะเผื่อมากกว่า</li>
+<li>เลื่อนตำแหน่งจากผิวหน้าออกไปที่จุดศูนย์กลางของวัตถุ แล้วเก็บลง <code style="white-space:nowrap">self.objects</code> พร้อมเวลา</li>
 </ol>
-<p><strong><code>_publish()</code> (บรรทัด 197) ทำงาน 10 ครั้งต่อวินาที:</strong></p>
+<p><strong><code style="white-space:nowrap">_publish()</code> (บรรทัด 197) ทำงาน 10 ครั้งต่อวินาที:</strong></p>
 <ul>
-<li>ลบวัตถุที่ไม่ได้เห็นนานกว่า <code>hold_time</code> (0.4 s)</li>
-<li>สร้าง <code>/fusion/scan</code>: มุมที่วัตถุบังได้ระยะผิวหน้า มุมอื่นในมุมมองกล้องเป็น <strong>+inf</strong> เพื่อให้ Nav2 ล้าง (clear) วัตถุเก่าออกจาก costmap ได้</li>
-<li><code>/fusion/objects</code> (JSON): label, x, y, distance, bearing, source, score ใช้ดีบักและวิเคราะห์ bag</li>
-<li><code>/fusion/markers</code>: ทรงกระบอกและข้อความแสดงใน RViz</li>
+<li>ลบวัตถุที่ไม่ได้เห็นนานกว่า <code style="white-space:nowrap">hold_time</code> (0.4 s)</li>
+<li>สร้าง <code style="white-space:nowrap">/fusion/scan</code>: มุมที่วัตถุบังได้ระยะผิวหน้า มุมอื่นในมุมมองกล้องเป็น <strong>+inf</strong> เพื่อให้ Nav2 ล้าง (clear) วัตถุเก่าออกจาก costmap ได้</li>
+<li><code style="white-space:nowrap">/fusion/objects</code> (JSON): label, x, y, distance, bearing, source, score ใช้ดีบักและวิเคราะห์ bag</li>
+<li><code style="white-space:nowrap">/fusion/markers</code>: ทรงกระบอกและข้อความแสดงใน RViz</li>
 </ul>
-<h3>3.3 ทำไม <code>/fusion/scan</code> ต้องเป็น costmap layer แยก (<code>config/nav2/fusion_layer.yaml</code>)</h3>
-<p>ถ้าใส่ <code>/fusion/scan</code> เป็น observation source ใน <code>obstacle_layer</code> เดียวกับ LiDAR จริง รังสี LiDAR ที่ทะลุขวดใสจะ <strong>raytrace clear</strong>
-ช่องที่ fusion เพิ่ง mark ไปทันที จึงสร้าง <code>fusion_layer</code> (ObstacleLayer อีกตัว) ที่อ่าน <code>/fusion/scan</code> อย่างเดียว</p>
+<h3>3.3 ทำไม <code style="white-space:nowrap">/fusion/scan</code> ต้องเป็น costmap layer แยก (<code>config/nav2/fusion_layer.yaml</code>)</h3>
+<p>ถ้าใส่ <code style="white-space:nowrap">/fusion/scan</code> เป็น observation source ใน <code style="white-space:nowrap">obstacle_layer</code> เดียวกับ LiDAR จริง รังสี LiDAR ที่ทะลุขวดใสจะ <strong>raytrace clear</strong>
+ช่องที่ fusion เพิ่ง mark ไปทันที จึงสร้าง <code style="white-space:nowrap">fusion_layer</code> (ObstacleLayer อีกตัว) ที่อ่าน <code style="white-space:nowrap">/fusion/scan</code> อย่างเดียว</p>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -195,12 +195,12 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 </thead>
 <tbody>
 <tr>
-<td class="l"><code>inf_is_valid</code></td>
+<td class="l"><code style="white-space:nowrap">inf_is_valid</code></td>
 <td class="l">True</td>
 <td class="l">ให้ค่า +inf ใช้ clear ได้</td>
 </tr>
 <tr>
-<td class="l"><code>raytrace_min_range</code></td>
+<td class="l"><code style="white-space:nowrap">raytrace_min_range</code></td>
 <td class="l">0.6</td>
 <td class="l">ไม่ลบวัตถุที่อยู่ใกล้กว่า 0.6 m ซึ่งหลุดจากมุมมองกล้องไปแล้วตอนหุ่นเข้าใกล้</td>
 </tr>
@@ -212,14 +212,14 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 </tbody>
 </table>
 <h3>3.4 <code>perception/fusion_view_node.py</code>: ตรวจ calibration ด้วยตา</h3>
-<p>วาดลงบนภาพกล้องแล้วส่งเป็น <code>/fusion/debug_image</code> (เปิดดูใน RViz หรือหน้าต่าง OpenCV):</p>
+<p>วาดลงบนภาพกล้องแล้วส่งเป็น <code style="white-space:nowrap">/fusion/debug_image</code> (เปิดดูใน RViz หรือหน้าต่าง OpenCV):</p>
 <ul>
-<li><strong>เส้นสีเขียว</strong> ระยะ 0.5 / 1.0 / 1.5 / 2.0 m บนพื้น ถ้าวางเทปที่ 1.0 m จริงแล้วเส้นไม่ทับเทป แปลว่า <code>cam_pitch</code> หรือ <code>cam_z</code> ผิด</li>
-<li><strong>จุด LiDAR</strong> (แดง = ใกล้, น้ำเงิน = ไกล) ต้องตกบนวัตถุจริงที่ความสูงประมาณ 17 cm ถ้าเลื่อนไปทางซ้ายหรือขวา แปลว่า <code>cam_yaw</code> หรือ <code>cam_y</code> ผิด</li>
+<li><strong>เส้นสีเขียว</strong> ระยะ 0.5 / 1.0 / 1.5 / 2.0 m บนพื้น ถ้าวางเทปที่ 1.0 m จริงแล้วเส้นไม่ทับเทป แปลว่า <code style="white-space:nowrap">cam_pitch</code> หรือ <code style="white-space:nowrap">cam_z</code> ผิด</li>
+<li><strong>จุด LiDAR</strong> (แดง = ใกล้, น้ำเงิน = ไกล) ต้องตกบนวัตถุจริงที่ความสูงประมาณ 17 cm ถ้าเลื่อนไปทางซ้ายหรือขวา แปลว่า <code style="white-space:nowrap">cam_yaw</code> หรือ <code style="white-space:nowrap">cam_y</code> ผิด</li>
 <li><strong>กรอบ YOLO</strong> พร้อมระยะที่ fusion ได้ และแหล่งของระยะ (lidar หรือ camera)</li>
-<li>วาดแค่ 5 fps (<code>max_rate</code>) เพื่อไม่แย่ง CPU จาก Nav2</li>
+<li>วาดแค่ 5 fps (<code style="white-space:nowrap">max_rate</code>) เพื่อไม่แย่ง CPU จาก Nav2</li>
 </ul>
-<h3>3.5 <code>config/fusion.yaml</code>: ค่าติดตั้งกล้อง (ค่าปัจจุบัน หลังย้ายกล้อง 8 ธ.ค. ค่ำ)</h3>
+<h3>3.5 <code style="white-space:nowrap">config/fusion.yaml</code>: ค่าติดตั้งกล้อง (ค่าปัจจุบัน หลังย้ายกล้อง 8 ธ.ค. ค่ำ)</h3>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -230,32 +230,32 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 </thead>
 <tbody>
 <tr>
-<td class="l"><code>cam_x</code></td>
+<td class="l"><code style="white-space:nowrap">cam_x</code></td>
 <td class="l">เลนส์อยู่หน้าจุดกลางหุ่น</td>
 <td class="l">0.068 m (หน้า LiDAR 10 cm)</td>
 </tr>
 <tr>
-<td class="l"><code>cam_y</code></td>
+<td class="l"><code style="white-space:nowrap">cam_y</code></td>
 <td class="l">เยื้องซ้าย (+) หรือขวา (−)</td>
 <td class="l">+0.04 m</td>
 </tr>
 <tr>
-<td class="l"><code>cam_z</code></td>
+<td class="l"><code style="white-space:nowrap">cam_z</code></td>
 <td class="l">ความสูงเลนส์จากพื้น</td>
 <td class="l">0.12 m</td>
 </tr>
 <tr>
-<td class="l"><code>cam_roll</code></td>
+<td class="l"><code style="white-space:nowrap">cam_roll</code></td>
 <td class="l">เอียงข้าง</td>
 <td class="l">−0.125 rad (ภาพเอียงประมาณ 7°)</td>
 </tr>
 <tr>
-<td class="l"><code>cam_pitch</code></td>
+<td class="l"><code style="white-space:nowrap">cam_pitch</code></td>
 <td class="l">+ = ก้ม, − = เงย</td>
 <td class="l">+0.036 rad (ก้มประมาณ 2°)</td>
 </tr>
 <tr>
-<td class="l"><code>cam_yaw</code></td>
+<td class="l"><code style="white-space:nowrap">cam_yaw</code></td>
 <td class="l">+ = หันซ้าย</td>
 <td class="l">−0.026 rad (ประมาณ −1.5°)</td>
 </tr>
@@ -265,19 +265,19 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 <hr />
 <h2>4. Localization และเครือข่าย</h2>
 <h3>4.1 <code>localization/scan_fix_node.py</code></h3>
-<p>LiDAR ติดตั้งเอียงไปทางซ้าย 1.8° (วัดใน Week 8) node นี้เลื่อน <code>angle_min</code> และ <code>angle_max</code> ของทุก scan ไป +1.8° แล้วส่งเป็น <code>/scan_fixed</code>
-ทุก node (AMCL, costmap, fusion) จึงใช้ <code>/scan_fixed</code> ทำให้หุ่นไม่วิ่งเฉียง</p>
+<p>LiDAR ติดตั้งเอียงไปทางซ้าย 1.8° (วัดใน Week 8) node นี้เลื่อน <code style="white-space:nowrap">angle_min</code> และ <code style="white-space:nowrap">angle_max</code> ของทุก scan ไป +1.8° แล้วส่งเป็น <code style="white-space:nowrap">/scan_fixed</code>
+ทุก node (AMCL, costmap, fusion) จึงใช้ <code style="white-space:nowrap">/scan_fixed</code> ทำให้หุ่นไม่วิ่งเฉียง</p>
 <h3>4.2 <code>localization/robot_relay_node.py</code></h3>
-<p>ใน ROS 2 subscriber แต่ละตัวได้สำเนาข้อมูลแยกกัน ถ้าบน PC มีประมาณ 12 node ที่ฟัง <code>/tf</code> ของหุ่น Pi ต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง (เรียกว่า DDS fan-out)
-Pi ทำงานหนักจนไฟตก และ <code>/odom</code> มาช้า 1–2 s
-relay ช่วยโดยรับจากหุ่นแค่ครั้งเดียว แล้วส่งต่อในเครื่องเป็น <code>/odom_pc</code>, <code>/tf_pc</code>, <code>/tf_static_pc</code>
+<p>ใน ROS 2 subscriber แต่ละตัวได้สำเนาข้อมูลแยกกัน ถ้าบน PC มีประมาณ 12 node ที่ฟัง <code style="white-space:nowrap">/tf</code> ของหุ่น Pi ต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง (เรียกว่า DDS fan-out)
+Pi ทำงานหนักจนไฟตก และ <code style="white-space:nowrap">/odom</code> มาช้า 1–2 s
+relay ช่วยโดยรับจากหุ่นแค่ครั้งเดียว แล้วส่งต่อในเครื่องเป็น <code style="white-space:nowrap">/odom_pc</code>, <code style="white-space:nowrap">/tf_pc</code>, <code style="white-space:nowrap">/tf_static_pc</code>
 <code>navigation.launch.py relay:=true</code> จะ remap ทุก node ให้อ่านจาก topic ใหม่เหล่านี้</p>
-<h3>4.3 <code>localization/ekf_node.py</code></h3>
+<h3>4.3 <code style="white-space:nowrap">localization/ekf_node.py</code></h3>
 <p>Extended Kalman Filter รวม wheel odometry กับ gyro ของ IMU ทำให้ได้มุมหันและอัตราการหมุนที่เชื่อได้กว่าใช้ encoder อย่างเดียว ใช้ป้อนให้ PID ในหัวข้อ 5
 state = [px, py, θ, v, ω] ใช้ unicycle model</p>
 <hr />
 <h2>5. Control: <code>control/drive_controller_node.py</code></h2>
-<p>หุ่นมีแนวโน้มเลี้ยวเองประมาณ 1–2° ต่อเมตร node นี้อยู่ระหว่าง Nav2 กับหุ่น (<code>/cmd_vel_auto</code> → <code>/cmd_vel</code>)
+<p>หุ่นมีแนวโน้มเลี้ยวเองประมาณ 1–2° ต่อเมตร node นี้อยู่ระหว่าง Nav2 กับหุ่น (<code style="white-space:nowrap">/cmd_vel_auto</code> → <code style="white-space:nowrap">/cmd_vel</code>)
 ทำงานแบบ <strong>RATE mode:</strong> <code>ω_out = ω_ref + PID(ω_ref − ω_measured)</code> ทำให้อัตราการหมุนจริงตามที่ MPPI สั่ง
 Nav2 ยังเป็นผู้ตัดสินว่าจะไปทางไหน PID แค่ลบความเบี้ยวของตัวหุ่นเอง</p>
 <hr />
@@ -285,11 +285,11 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 <ul>
 <li><strong>AMCL:</strong> หาตำแหน่งหุ่นบนแผนที่ด้วย particle filter</li>
 <li><strong>Planner:</strong> วางเส้นทางบน global costmap</li>
-<li><strong>MPPI controller</strong> (<code>controller_mppi.yaml</code> + <code>mppi_narrow.yaml</code>): สุ่ม trajectory หลายพันเส้น ให้คะแนนตาม cost แล้วเลือกคำสั่งความเร็ว</li>
-<li><strong>Costmap:</strong> <code>static_layer</code> (แผนที่) + <code>obstacle_layer</code> (LiDAR) + <strong><code>fusion_layer</code></strong> (fusion) + <code>inflation_layer</code> (ขยายสิ่งกีดขวางออกตามขนาดหุ่น); <code>fine_costmap.yaml</code> ใช้ความละเอียด 2.5 cm</li>
-<li><code>nav2_common.yaml</code>: <code>transform_tolerance: 2.0</code> แก้บั๊กของ Nav2 Humble ที่ goal กลายเป็น (0,0) ถ้า TF เก่า (PROBLEMS.md ข้อ 21)</li>
+<li><strong>MPPI controller</strong> (<code style="white-space:nowrap">controller_mppi.yaml</code> + <code style="white-space:nowrap">mppi_narrow.yaml</code>): สุ่ม trajectory หลายพันเส้น ให้คะแนนตาม cost แล้วเลือกคำสั่งความเร็ว</li>
+<li><strong>Costmap:</strong> <code style="white-space:nowrap">static_layer</code> (แผนที่) + <code style="white-space:nowrap">obstacle_layer</code> (LiDAR) + <strong><code style="white-space:nowrap">fusion_layer</code></strong> (fusion) + <code style="white-space:nowrap">inflation_layer</code> (ขยายสิ่งกีดขวางออกตามขนาดหุ่น); <code style="white-space:nowrap">fine_costmap.yaml</code> ใช้ความละเอียด 2.5 cm</li>
+<li><code style="white-space:nowrap">nav2_common.yaml</code>: <code>transform_tolerance: 2.0</code> แก้บั๊กของ Nav2 Humble ที่ goal กลายเป็น (0,0) ถ้า TF เก่า (PROBLEMS.md ข้อ 21)</li>
 </ul>
-<p><strong>Launch files</strong> (<code>launch/</code>):</p>
+<p><strong>Launch files</strong> (<code style="white-space:nowrap">launch/</code>):</p>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -299,46 +299,46 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 </thead>
 <tbody>
 <tr>
-<td class="l"><code>demo.launch.py</code></td>
-<td class="l">สาธิตด้วยคำสั่งเดียว: <code>navigation.launch.py</code> ด้วยค่าเดียวกับการทดลอง (mppi + <code>mppi_narrow.yaml</code>, <code>fine_costmap.yaml</code>, relay, PID) และ <code>fusion:=true/false</code></td>
+<td class="l"><code style="white-space:nowrap">demo.launch.py</code></td>
+<td class="l">สาธิตด้วยคำสั่งเดียว: <code style="white-space:nowrap">navigation.launch.py</code> ด้วยค่าเดียวกับการทดลอง (mppi + <code style="white-space:nowrap">mppi_narrow.yaml</code>, <code style="white-space:nowrap">fine_costmap.yaml</code>, relay, PID) และ <code style="white-space:nowrap">fusion:=true/false</code></td>
 </tr>
 <tr>
-<td class="l"><code>navigation.launch.py</code></td>
-<td class="l">AMCL + Nav2; argument <code>controller</code>, <code>fusion</code>, <code>relay</code>, <code>use_pid</code>, <code>extra_params</code>, <code>rviz</code></td>
+<td class="l"><code style="white-space:nowrap">navigation.launch.py</code></td>
+<td class="l">AMCL + Nav2; argument <code style="white-space:nowrap">controller</code>, <code style="white-space:nowrap">fusion</code>, <code style="white-space:nowrap">relay</code>, <code style="white-space:nowrap">use_pid</code>, <code style="white-space:nowrap">extra_params</code>, <code style="white-space:nowrap">rviz</code></td>
 </tr>
 <tr>
-<td class="l"><code>fusion.launch.py</code></td>
-<td class="l">image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง (navigation <code>fusion:=true</code> เรียกให้)</td>
+<td class="l"><code style="white-space:nowrap">fusion.launch.py</code></td>
+<td class="l">image_rotate + yolo_tracker + fusion_node + fusion_view + static TF ของกล้อง (navigation <code style="white-space:nowrap">fusion:=true</code> เรียกให้)</td>
 </tr>
 <tr>
-<td class="l"><code>check_fusion.launch.py</code></td>
+<td class="l"><code style="white-space:nowrap">check_fusion.launch.py</code></td>
 <td class="l">ตรวจ calibration โดยไม่เปิด Nav2</td>
 </tr>
 <tr>
-<td class="l"><code>mapping.launch.py</code></td>
+<td class="l"><code style="white-space:nowrap">mapping.launch.py</code></td>
 <td class="l">ทำแผนที่ (slam_toolbox)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>ไฟล์ ↔ node:</strong> node ที่เขียนเองแยกไฟล์ละ 1 node รันเดี่ยวได้ด้วย <code>ros2 run perception_final &lt;executable&gt;</code>
-(ชื่อ executable = ชื่อ node ยกเว้น <code>robot_relay_node.py</code> → <code>robot_relay</code>, <code>drive_controller_node.py</code> → <code>drive_controller</code>,
-<code>experiment_runner_node.py</code> → <code>experiment_runner</code>; ลงทะเบียนใน <code>setup.py</code>)</p>
+(ชื่อ executable = ชื่อ node ยกเว้น <code style="white-space:nowrap">robot_relay_node.py</code> → <code style="white-space:nowrap">robot_relay</code>, <code style="white-space:nowrap">drive_controller_node.py</code> → <code style="white-space:nowrap">drive_controller</code>,
+<code>experiment_runner_node.py</code> → <code style="white-space:nowrap">experiment_runner</code>; ลงทะเบียนใน <code style="white-space:nowrap">setup.py</code>)</p>
 <hr />
 <h2>7. Experiment: <code>experiment/experiment_runner_node.py</code></h2>
 <ol>
 <li>รอผู้ทดลองกด Enter</li>
 <li>ส่ง initial pose (รอบแรก)</li>
-<li><strong>รอ TF สด</strong> (<code>wait_fresh_tf</code>) ก่อนส่ง goal</li>
-<li>ส่ง <code>NavigateToPose</code> แล้วเริ่มจับเวลาตอน Nav2 รับ goal</li>
+<li><strong>รอ TF สด</strong> (<code style="white-space:nowrap">wait_fresh_tf</code>) ก่อนส่ง goal</li>
+<li>ส่ง <code style="white-space:nowrap">NavigateToPose</code> แล้วเริ่มจับเวลาตอน Nav2 รับ goal</li>
 <li>ระหว่างวิ่งบันทึกตำแหน่ง, คำสั่งความเร็ว, ระยะ LiDAR ใกล้สุด และ recovery</li>
-<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m ในขาที่สอง (นับจากหัวมุม, <code>cue_along</code>) จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
-<li>จบรอบ: คำนวณตัวชี้วัดแล้วเขียน <code>run_XX.csv</code> และ <code>summary.csv</code>; ถ้า SUCCEEDED ใน &lt; 5 s จะติดป้าย <code>FAKE_SUCCESS</code></li>
+<li>ในกรณีคนเดินตัด เมื่อหุ่นวิ่งถึง 1.3 m ในขาที่สอง (นับจากหัวมุม, <code style="white-space:nowrap">cue_along</code>) จะขึ้น <strong>GO</strong> พร้อมเสียง ให้คนเริ่มเดิน</li>
+<li>จบรอบ: คำนวณตัวชี้วัดแล้วเขียน <code style="white-space:nowrap">run_XX.csv</code> และ <code style="white-space:nowrap">summary.csv</code>; ถ้า SUCCEEDED ใน &lt; 5 s จะติดป้าย <code style="white-space:nowrap">FAKE_SUCCESS</code></li>
 <li>ขับกลับจุดเริ่มอัตโนมัติ</li>
 </ol>
-<p><strong>ตัวชี้วัดใน summary.csv:</strong> <code>t_total</code> (เวลารวม), <code>t_straight</code> (เวลาในช่วงทางตรง), <code>max_abs_lat</code> (เบี่ยงข้างสูงสุด),
-<code>min_front</code> และ <code>min_all</code> (ระยะ LiDAR ใกล้สุดด้านหน้า/รอบตัว), <code>n_stops</code> (จำนวนครั้งที่หยุด), <code>recoveries</code>, <code>note</code> (หมายเหตุที่ผู้ทดลองพิมพ์)</p>
+<p><strong>ตัวชี้วัดใน summary.csv:</strong> <code style="white-space:nowrap">t_total</code> (เวลารวม), <code style="white-space:nowrap">t_straight</code> (เวลาในช่วงทางตรง), <code style="white-space:nowrap">max_abs_lat</code> (เบี่ยงข้างสูงสุด),
+<code style="white-space:nowrap">min_front</code> และ <code style="white-space:nowrap">min_all</code> (ระยะ LiDAR ใกล้สุดด้านหน้า/รอบตัว), <code style="white-space:nowrap">n_stops</code> (จำนวนครั้งที่หยุด), <code style="white-space:nowrap">recoveries</code>, <code style="white-space:nowrap">note</code> (หมายเหตุที่ผู้ทดลองพิมพ์)</p>
 <hr />
-<h2>8. เครื่องมือ (<code>tools/</code>)</h2>
+<h2>8. เครื่องมือ (<code style="white-space:nowrap">tools/</code>)</h2>
 <table width="100%" border="1" cellpadding="3">
 <thead>
 <tr>
@@ -349,26 +349,26 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 <tbody>
 <tr>
 <td class="l"><code>check_robot.py [--camera]</code></td>
-<td class="l">ตรวจว่า <code>/odom</code>, <code>/scan</code> และกล้องมาครบ ไม่ช้า, ตรวจ torque มอเตอร์และแบตเตอรี่, วินิจฉัยนาฬิกาหุ่นคลาด</td>
+<td class="l">ตรวจว่า <code style="white-space:nowrap">/odom</code>, <code style="white-space:nowrap">/scan</code> และกล้องมาครบ ไม่ช้า, ตรวจ torque มอเตอร์และแบตเตอรี่, วินิจฉัยนาฬิกาหุ่นคลาด</td>
 </tr>
 <tr>
-<td class="l"><code>check_fusion.sh</code></td>
-<td class="l">ตรวจหุ่นแล้วเปิดหน้าต่าง fusion check (หุ่นไม่วิ่ง) และพิมพ์ <code>/fusion/objects</code> ทุก 2 s</td>
+<td class="l"><code style="white-space:nowrap">check_fusion.sh</code></td>
+<td class="l">ตรวจหุ่นแล้วเปิดหน้าต่าง fusion check (หุ่นไม่วิ่ง) และพิมพ์ <code style="white-space:nowrap">/fusion/objects</code> ทุก 2 s</td>
 </tr>
 <tr>
-<td class="l"><code>run_fusion.sh</code></td>
+<td class="l"><code style="white-space:nowrap">run_fusion.sh</code></td>
 <td class="l">รันแผนการทดลอง 6 step (<code>STEPS="1 2 3 4 5 6"</code>): LiDAR/fusion × ขวด/คนเดิน ขวา→ซ้าย/ซ้าย→ขวา พร้อมอัด bag</td>
 </tr>
 <tr>
-<td class="l"><code>analyze_fusion.py</code></td>
+<td class="l"><code style="white-space:nowrap">analyze_fusion.py</code></td>
 <td class="l">อ่าน bag: แยกรอบ, นับ detection ของ fusion ตาม class และแหล่งระยะ, ความเร็ว YOLO</td>
 </tr>
 <tr>
-<td class="l"><code>report_stats.py</code></td>
+<td class="l"><code style="white-space:nowrap">report_stats.py</code></td>
 <td class="l">สถิติ (mean, SD, median, Mann-Whitney U) และกราฟในรายงาน</td>
 </tr>
 <tr>
-<td class="l"><code>run_all.sh</code>, <code>analyze.py</code></td>
+<td class="l"><code style="white-space:nowrap">run_all.sh</code>, <code style="white-space:nowrap">analyze.py</code></td>
 <td class="l">การทดลอง DWB vs MPPI ของ Assignment 10</td>
 </tr>
 </tbody>
