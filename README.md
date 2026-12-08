@@ -1,4 +1,24 @@
-# FRA503 (AMR) Final — Reactive Obstacle Avoidance: DWA vs MPPI บน TurtleBot3 จริง
+# FRA503 (AMR) — Camera-LiDAR Fusion Navigation (งานส่ง 9 ธ.ค. 2569)
+
+> **ผู้ตรวจเริ่มที่นี่** — งานล่าสุด: พัฒนา package ที่ fuse ข้อมูล camera + LiDAR แล้วใช้ navigate,
+> อธิบายโค้ด และเปรียบเทียบ LiDAR อย่างเดียว กับ Camera-LiDAR fusion
+
+| เอกสาร | เนื้อหา |
+|---|---|
+| [report/fusion_report.pdf](report/fusion_report.pdf) ([docx](report/fusion_report.docx)) | **รายงาน:** หลักการ, ผลการทดลอง, สถิติ (Mann-Whitney U), กราฟ, ข้อดีข้อด้อย, อภิธานศัพท์ |
+| [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) ([PDF](report/code_explained.pdf)) | **อธิบายโค้ดทีละส่วน** |
+| [docs/PROBLEMS.md](docs/PROBLEMS.md) | ปัญหาที่เจอ ข้อ 17–30 (8 ธ.ค.) |
+| โค้ด fusion | [`fusion_geometry.py`](ws/src/perception_final/perception_final/perception/fusion_geometry.py), [`fusion_node.py`](ws/src/perception_final/perception_final/perception/fusion_node.py), [`fusion_view_node.py`](ws/src/perception_final/perception_final/perception/fusion_view_node.py), [`config/fusion.yaml`](ws/src/perception_final/config/fusion.yaml), [`fusion_layer.yaml`](ws/src/perception_final/config/nav2/fusion_layer.yaml) |
+| เครื่องมือ | [`tools/run_fusion.sh`](tools/run_fusion.sh), [`tools/check_fusion.sh`](tools/check_fusion.sh), [`tools/analyze_fusion.py`](tools/analyze_fusion.py), [`tools/report_stats.py`](tools/report_stats.py) |
+
+**สถานะค่ากล้องใน `config/fusion.yaml`:** ข้อมูลในรายงานวันที่ 8 ธ.ค. เก็บด้วยกล้องตำแหน่งเดิม
+(ค่าเดา แล้ว calibrate ในรอบปรับปรุง) ค่าใน config ตอนนี้เป็นของ**กล้องตำแหน่งใหม่**
+ซึ่งตรวจแล้วว่าถูกต้องที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังไม่ได้ยืนยัน
+(roll และ focal length) — งาน calibration ต่อจากนี้อยู่ใน branch `calib-wip`
+
+---
+
+## งานก่อนหน้า (Assignment 10): Reactive Obstacle Avoidance: DWA vs MPPI บน TurtleBot3 จริง
 
 เปรียบเทียบ local controller ของ Nav2 สองแบบ คือ **DWB** (Dynamic Window Approach) กับ **MPPI**
 (Model Predictive Path Integral) บนหุ่น TurtleBot3 Burger จริง ในสนามกำแพงรูปตัว L กว้าง 77 cm
