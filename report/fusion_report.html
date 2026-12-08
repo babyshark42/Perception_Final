@@ -59,6 +59,34 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 </table>
 
 <p class="note">คำอธิบายโค้ดทุกส่วนแบบละเอียด: <code>docs/CODE_EXPLAINED.md</code> (และ <code>report/code_explained.pdf</code>)</p>
+<div style="page-break-before:always;page-break-after:always;text-align:center">
+<img src="figures/system_architecture_rot.png" style="height:24.2cm">
+<p class="note" style="margin:2pt 0">รูปที่ 1 System architecture (หมุนหน้ากระดาษตามเข็มนาฬิกาเพื่ออ่าน): กล่อง = node, ลูกศร = topic [ชนิด message], เส้นประ = action, สีส้ม = เส้นทางข้อมูล fusion</p>
+</div>
+<h3>2.2.1 จำนวน node และ topic</h3>
+<p>นับจาก <code>ros2 node list</code> / <code>ros2 topic list</code> ขณะรันโหมด fusion ครบ (navigation + fusion + experiment_runner); node บนหุ่นนับจากคำสั่ง launch ฝั่งหุ่น</p>
+<table width="100%" border="1" cellpadding="3">
+<tr><th>กลุ่ม</th><th>จำนวน</th><th>รายชื่อ</th></tr>
+<tr><td class="l">Node บนหุ่น</td><td>4</td><td class="l"><code>turtlebot3_node</code>, <code>robot_state_publisher</code>, <code>hlds_laser_publisher</code>, <code>v4l2_camera</code></td></tr>
+<tr><td class="l">Node ที่เขียนเอง (perception_final)</td><td>9</td><td class="l"><code>robot_relay</code>, <code>scan_fix_node</code>, <code>ekf_node</code>, <code>drive_controller</code>, <code>image_rotate_node</code>, <code>yolo_tracker_node</code>, <code>fusion_node</code>, <code>fusion_view_node</code>, <code>experiment_runner</code></td></tr>
+<tr><td class="l">Node ของ Nav2</td><td>14</td><td class="l"><code>map_server</code>, <code>amcl</code>, <code>bt_navigator</code> (+2 node ย่อย), <code>planner_server</code>, <code>controller_server</code>, <code>global_costmap</code>, <code>local_costmap</code>, <code>smoother_server</code>, <code>behavior_server</code>, <code>velocity_smoother</code>, <code>waypoint_follower</code>, <code>lifecycle_manager</code> ×2</td></tr>
+<tr><td class="l">Node TF คงที่ของกล้อง</td><td>2</td><td class="l"><code>tf_camera_mount</code>, <code>tf_camera_optical</code></td></tr>
+<tr><th>รวม node</th><th>29</th><th class="l">ไม่นับ <code>transform_listener_impl_*</code> ที่ tf2 สร้างเอง</th></tr>
+<tr><td class="l">Topic ข้อมูลหลัก</td><td>35</td><td class="l">sensor, TF, cmd_vel, detections, fusion, plan, map</td></tr>
+<tr><td class="l">Topic ภายใน costmap</td><td>12</td><td class="l"><code>/global_costmap/*</code>, <code>/local_costmap/*</code></td></tr>
+<tr><td class="l">Topic ระบบ</td><td>10</td><td class="l"><code>/rosout</code>, <code>/parameter_events</code>, <code>/bond</code>, <code>/diagnostics</code>, <code>*/transition_event</code></td></tr>
+<tr><th>รวม topic</th><th>57</th><th></th></tr>
+</table>
+<table width="100%" border="1" cellpadding="3">
+<tr><th>Topic สำคัญของ fusion</th><th>ชนิด</th><th>จาก → ไป</th><th>ความถี่</th></tr>
+<tr><td class="l"><code>/image_raw/compressed</code></td><td>CompressedImage</td><td class="l">หุ่น → image_rotate_node</td><td>~30 Hz</td></tr>
+<tr><td class="l"><code>/camera/image_raw</code>, <code>/camera/camera_info</code></td><td>Image, CameraInfo</td><td class="l">image_rotate_node → yolo, fusion, view</td><td>~30 Hz</td></tr>
+<tr><td class="l"><code>/scan</code> → <code>/scan_fixed</code></td><td>LaserScan</td><td class="l">หุ่น → scan_fix_node → fusion, amcl, costmap</td><td>5 Hz</td></tr>
+<tr><td class="l"><code>/detections</code></td><td>Detection2DArray</td><td class="l">yolo_tracker_node → fusion_node</td><td>23.5 Hz (GPU)</td></tr>
+<tr><td class="l"><code>/fusion/scan</code></td><td>LaserScan (virtual)</td><td class="l">fusion_node → fusion_layer ของ costmap</td><td>10 Hz</td></tr>
+<tr><td class="l"><code>/fusion/objects</code></td><td>String (JSON)</td><td class="l">fusion_node → fusion_view_node, bag</td><td>10 Hz</td></tr>
+<tr><td class="l"><code>/cmd_vel_nav</code> → <code>/cmd_vel_auto</code> → <code>/cmd_vel</code></td><td>Twist</td><td class="l">MPPI → smoother → PID → หุ่น</td><td>20 Hz</td></tr>
+</table>
 <h3>2.3 ขั้นตอนใน fusion_node (ต่อ 1 detection)</h3>
 <ol>
 <li><b>กรอง:</b> ใช้เฉพาะ class ที่สนใจ (bottle, person, cup, chair, ...) และ score ≥ 0.35</li>
@@ -108,9 +136,9 @@ LiDAR ขวดใส รอบ 2 ABORTED (ไม่ทราบสาเหต�
 <b>การชน:</b> ผู้ทดลองไม่เห็นหุ่นชนขวดหรือคนในทุกชุดของวันที่ 8 ธ.ค. (รอบปรับปรุงรอบเดียวยังไม่ได้ยืนยัน)</p>
 
 <h3>4.2 ดูด้วยกราฟ</h3>
-<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_metrics.png" style="width:100%"><figcaption class="note">รูปที่ 1 ผลทุกรอบ: จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = รอบที่ไม่สำเร็จ — fusion (ส้ม) ใช้เวลานานกว่าในกรณีขวดและคนเดินขวาไปซ้าย และมี recovery มากกว่า ส่วนระยะใกล้สุดด้านหน้าใกล้เคียงกัน</figcaption></figure>
-<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 2 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะสิ่งกีดขวางผี แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
-<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 3 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_metrics.png" style="width:100%"><figcaption class="note">รูปที่ 2 ผลทุกรอบ: จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = รอบที่ไม่สำเร็จ — fusion (ส้ม) ใช้เวลานานกว่าในกรณีขวดและคนเดินขวาไปซ้าย และมี recovery มากกว่า ส่วนระยะใกล้สุดด้านหน้าใกล้เคียงกัน</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 3 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะสิ่งกีดขวางผี แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 4 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
 <h3>4.3 สถิติ: LiDAR กับ Fusion ต่างกันจริงไหม</h3>
 <p>ใช้ <b>Mann-Whitney U test</b> (two-sided, exact) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ)</p>
 <table width="100%" border="1" cellpadding="3"><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (α = 0.05)</th></tr>
@@ -131,7 +159,7 @@ LiDAR ขวดใส รอบ 2 ABORTED (ไม่ทราบสาเหต�
 <li><b>Fusion แทบไม่เห็นคนในชุดเก็บข้อมูลหลัก:</b> YOLO รันบน CPU ได้เพียง ~2 Hz ระหว่างวิ่ง (CPU ถูก Nav2, RViz, EKF ใช้)
 ชุดคนเดิน ซ้าย→ขวา 3 ใน 5 รอบ fusion ไม่ได้รับ detection ของคนเลย คนเดินผ่านมุมกล้อง ~48° ในเวลาไม่ถึง 1 s
 ผลของ "fusion" ในชุดคนเดินจึงแทบเป็น LiDAR อย่างเดียวที่ทำงานพร้อมภาระเพิ่ม
-ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_yolo_rate.png" style="width:100%"><figcaption class="note">รูปที่ 4 ความเร็ว YOLO: บน CPU ระหว่างวิ่งเหลือ 2.4 Hz เพราะแย่ง CPU กับ Nav2, ย้ายไป GPU ได้ 23.5 Hz</figcaption></figure>
+ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_yolo_rate.png" style="width:100%"><figcaption class="note">รูปที่ 5 ความเร็ว YOLO: บน CPU ระหว่างวิ่งเหลือ 2.4 Hz เพราะแย่ง CPU กับ Nav2, ย้ายไป GPU ได้ 23.5 Hz</figcaption></figure>
 </li>
 <li><b>สิ่งกีดขวางผีทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.16–0.20 m ใน 15 s แรกและหมุนถึง 79°
 (LiDAR อย่างเดียวขยับ ~2 m) รอบปรับปรุงหุ่นค้างที่จุดเริ่ม ~80 s ระหว่างนั้น YOLO ตรวจจับ "bottle" ~240 ครั้ง
@@ -157,7 +185,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 
 <h3>4.7 การ calibrate กล้อง และการย้ายตำแหน่งกล้อง</h3>
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_calib.png" style="width:100%"><figcaption class="note">
-รูปที่ 5 ภาพจาก <code>fusion_view_node</code> (เส้นเขียว = ระยะบนพื้นตามค่า calibration, จุด = LiDAR, กรอบเหลือง = YOLO + ระยะจาก fusion)
+รูปที่ 6 ภาพจาก <code>fusion_view_node</code> (เส้นเขียว = ระยะบนพื้นตามค่า calibration, จุด = LiDAR, กรอบเหลือง = YOLO + ระยะจาก fusion)
 (a) กล้องตำแหน่งเดิม + ค่าเดา: ขวดที่วางกลางทางไปอยู่ชิดขอบขวาของภาพ (กล้องหันซ้าย), ระยะได้ครึ่งเดียวของจริง
 (b) กล้องตำแหน่งใหม่ + ค่าที่ calibrate แล้ว: ขวดใสที่ 1.20 m กลางทางวัดได้ 1.23 m จากกล้อง (LiDAR ยิงทะลุ จุดสีน้ำเงินคือผนังปลายทาง)
 เส้นบนพื้นเอียงตามภาพที่เอียง 7° (roll)
@@ -168,7 +196,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">calibrate ตำแหน่งเดิม (รอบปรับปรุง)</td><td class="l">x 0.068, y +0.04, z 0.12 (วัด), pitch −8° (เงย), yaw +8° (หันซ้าย)</td><td class="l">ไม้บรรทัด + เทียบจุด LiDAR บนผนังกับภาพ</td><td class="l">มุม −1.5..−2.7°</td></tr>
 <tr><td class="l">ย้ายกล้องให้ตรงขึ้น (ค่าปัจจุบัน)</td><td class="l">pitch +2° (ก้ม), yaw −1.5°, roll −7°</td><td class="l">ขวดที่ 1.20 m กลางทาง + ความลาดของขอบผนังปลายทางในภาพ</td><td class="l"><b>1.20–1.26 m, มุม 0.0°</b></td></tr>
 </table>
-<p><b>ข้อจำกัดที่ยังเหลือ:</b> ตรวจความถูกต้องได้เฉพาะกลางภาพ ที่ขอบภาพ (รูปที่ 5c) ระยะจากกล้องได้ 1.78 m ขณะที่ LiDAR ในกรอบได้ประมาณ 1.0–1.1 m
+<p><b>ข้อจำกัดที่ยังเหลือ:</b> ตรวจความถูกต้องได้เฉพาะกลางภาพ ที่ขอบภาพ (รูปที่ 6c) ระยะจากกล้องได้ 1.78 m ขณะที่ LiDAR ในกรอบได้ประมาณ 1.0–1.1 m
 สาเหตุที่น่าจะเป็นคือกรอบ YOLO ไม่คลุมถึงก้นขวด (ส่วนใส) ทำให้ "จุดแตะพื้น" ที่ใช้คำนวณสูงกว่าจริง (ระยะ ground-plane ไวต่อพิกเซลมาก:
 ที่ 1 m ขอบล่างคลาด 10 px ≈ ระยะคลาด 30–40 cm) และ focal length ยังมาจากมุมมองกล้องที่เดา ยังไม่ได้ทำ intrinsic calibration
 — จุดนี้เป็นข้อด้อยสำคัญของการหาระยะด้วยกล้องอย่างเดียว</p>
