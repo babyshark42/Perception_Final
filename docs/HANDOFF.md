@@ -18,7 +18,7 @@
 3. ตัวกรองพื้นหลัง (`background_gap`) สำหรับขวดใสใกล้ผนัง (PROBLEMS.md ข้อ 28)
 4. ตรวจ "ขวด" ผีที่ขอบขวาของภาพ (PROBLEMS.md ข้อ 26) — หลังย้ายกล้องยังไม่เห็นอีก
 
-## ข้อควรรู้ก่อนรันหุ่น (ดู README "วิธีรัน" + docs/PROBLEMS.md ข้อ 17–30)
+## ข้อควรรู้ก่อนรันหุ่น (ดู README "วิธีรัน" + docs/PROBLEMS.md ข้อ 17–33)
 - ตั้งเวลา Pi จากคอมทุกครั้งหลังเปิด (ไม่มี RTC, router ไม่มีเน็ต)
 - `LDS_MODEL=LDS-01`; ถ้า torque OFF: `ros2 service call /motor_power std_srvs/srv/SetBool "{data: true}"`
 - `ROBOT_IP` (ล่าสุด 192.168.0.100) → `env.sh` สร้าง DDS unicast (multicast PC→หุ่นหาย)
