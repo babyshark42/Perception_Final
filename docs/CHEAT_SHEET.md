@@ -386,3 +386,68 @@ ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_fi
 
 **ไฟล์:** `summary.csv` (1 แถว/รอบ: status, t_total, min_front, min_all, n_stops, recoveries, note, …) ·
 `run_XX.csv` (20 Hz: t, x, y, yaw, v_cmd, w_cmd, min_front, cue, …) · `bags/` rosbag2 (.db3) · `maps/*.pgm + .yaml`
+
+### 18.1 ตัวอย่างค่าจริง (ดึงจาก bag `fusion_20261208_1442/2_fusion_static_bottle` และไฟล์ผล)
+
+**`/detections`** (`Detection2DArray`, ขวดใส 1 ใบ)
+```
+header.frame_id: camera
+detections[0]: id "1"   bbox.center (182.3, 191.1) px   size_x 51.9  size_y 144.0 px
+               results[0].hypothesis: class_id "bottle"  score 0.934
+```
+
+**`/fusion/objects`** (`std_msgs/String` เป็น JSON) จาก detection ข้างบน
+```json
+[{"label": "bottle", "x": 0.605, "y": -0.131, "radius": 0.04, "distance": 0.62,
+  "bearing_deg": -12.2, "source": "camera", "score": 0.93}]
+```
+→ LiDAR ไม่เห็นขวดใส จึงใช้ระยะจากกล้อง (`source: camera`) แต่ได้ **0.62 m ทั้งที่ขวดอยู่ 1.20 m** และมุม −12°
+เพราะชุดนี้ยังใช้ calibration ค่าเดา (สูง 20 cm, ไม่ก้ม) → ปัญหา "ระยะครึ่งเดียว" ที่แก้ทีหลัง (หัวข้อ 13)
+
+**`/fusion/scan`** (`LaserScan` เสมือน)
+```
+frame_id: base_link   angle_min −0.476  angle_max +0.476 rad (±27° = FOV 48.5° + 3°)
+angle_increment 0.00873 rad (0.5°)   range_min 0.05  range_max 3.0   ranges: 110 ค่า
+มุมที่ 22–38 (17 ค่า) = 0.58 m (= 0.62 − รัศมี 0.04)   ค่าที่เหลือ = inf (ว่าง)
+```
+
+**`/scan_fixed`** (`LaserScan` จาก LiDAR)
+```
+frame_id: base_scan   angle_min 0.0314 rad (= 1.8° ที่ scan_fix เลื่อน)   angle_increment 0.01745 (1°)
+range_min 0.12  range_max 3.5   ranges: 360 ค่า   เช่น [3.086, 1.328, 1.333, 0.0, 3.109, ...]
+(0.0 = ไม่มีค่าสะท้อนกลับ)
+```
+
+**`/odom_pc`** (`Odometry`) — `frame odom → base_footprint`, `position (10.458, −11.384)`, `orientation z −0.0173 w −0.9998`,
+`twist linear.x 0.105 m/s, angular.z 0.028 rad/s` (ตำแหน่ง odom สะสมตั้งแต่เปิดหุ่น จึงไม่ใช่พิกัดบน map)
+
+**`/amcl_pose`** — `frame map`, `position (0.002, −0.001)`, `orientation z −0.0014 w 1.0` (= หัน 0°), covariance x 0.00145 m²
+
+**`/cmd_vel`** (`Twist`) — `linear.x 0.081 m/s, angular.z 0.002 rad/s`
+
+**`/camera/camera_info`** (คำนวณจาก FOV 48.5° บนภาพ 240×320 หลังหมุน) — `k = [266, 0, 120, 0, 266, 160, 0, 0, 1]`
+
+**`summary.csv`** (1 แถว/รอบ)
+```
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,
+    mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_fusion,static_bottle,2026-12-08 14:56:35,SUCCEEDED,39.2,19.2,5.043,0.202,
+    0.103,-2.235,0.286,0.169,0,0,0.069,first round ok
+(บรรทัดที่ย่อหน้า = ต่อจากบรรทัดบน; ในไฟล์จริงเป็นบรรทัดเดียว)
+```
+
+**`run_01.csv`** (20 Hz)
+```
+t,x,y,yaw,along,lateral,v_cmd,w_cmd,v_odom,w_odom,min_front,min_all,recoveries,cue
+9.8946,1.1902,-0.1368,-0.391,-0.3316,-1.4558,0.1502,0.2635,0.1864,0.2685,0.39,0.224,0,0
+```
+
+**`maps/l_field.yaml`** — `image: l_field.pgm, resolution: 0.025, origin: [-0.2826, -3.3581, 0], occupied_thresh 0.65, free_thresh 0.25`
+**`maps/l_field.pgm`** — 222 × 153 pixel: 0 (ผนัง) 1,410 px, 254 (ว่าง) 9,642 px, 205 (ไม่รู้) 22,914 px
+
+**`report/fusion_stats.csv`**
+```
+case,metric,n_lidar,mean_lidar,sd_lidar,median_lidar,
+    n_fusion,mean_fusion,sd_fusion,median_fusion,p_mannwhitney
+ขวดใส,t_total,4,35.43,0.62,35.47,5,58.66,19.92,50.88,0.0159
+```

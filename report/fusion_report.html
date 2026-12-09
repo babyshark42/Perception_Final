@@ -128,6 +128,16 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 <tr><td class="l"><code>maps/&lt;name&gt;.pgm + .yaml</code></td><td class="l">แผนที่: รูป grayscale + resolution 0.025, origin, threshold (สร้างด้วย slam_toolbox + map_saver_cli)</td></tr>
 <tr><td class="l"><code style="white-space:nowrap">report/fusion_stats.csv</code></td><td class="l">ผลสถิติ: mean, SD, median, p ต่อกรณี/ตัวชี้วัด</td></tr>
 </table>
+<p>ตัวอย่างค่าจริง (bag <code>fusion_20261208_1442/2_fusion_static_bottle</code>, ขวดใส, ยังใช้ calibration ค่าเดา)</p>
+<pre style="font-size:7.0pt">/detections      id "1"  bbox center (182.3, 191.1) px  size 51.9 x 144.0 px  class "bottle"  score 0.934
+/fusion/objects  [{"label":"bottle","x":0.605,"y":-0.131,"radius":0.04,"distance":0.62,
+                   "bearing_deg":-12.2,"source":"camera","score":0.93}]
+/fusion/scan     frame base_link, angle -0.476..+0.476 rad step 0.5 deg, 110 ranges:
+                 17 ranges = 0.58 m (0.62 - radius 0.04), others = inf
+/scan_fixed      frame base_scan, angle_min 0.0314 rad (+1.8 deg), step 1 deg, 360 ranges [3.086, 1.328, ...]
+/amcl_pose       frame map, (0.002, -0.001), yaw 0 deg, cov x 0.00145 m^2
+summary.csv      1,mppi_fusion,static_bottle,...,SUCCEEDED,39.2,19.2,5.043,...,0.286,0.169,0,0,0.069,first round ok</pre>
+<p class="note">ขวดอยู่จริงที่ 1.20 m แต่ระยะจากกล้องได้ 0.62 m และมุม −12°: เป็นปัญหา "ระยะครึ่งเดียว" จาก calibration ค่าเดา ซึ่งแก้ในหัวข้อ 4.7</p>
 <h3>2.3 ขั้นตอนใน fusion_node (ต่อ 1 detection)</h3>
 <ol>
 <li><b>กรอง:</b> ใช้เฉพาะ class ที่สนใจ (bottle, person, cup, chair, ...) และ score ≥ 0.35</li>
