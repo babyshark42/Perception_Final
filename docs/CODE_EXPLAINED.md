@@ -52,17 +52,53 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 ## 2. Vision: รับภาพและตรวจจับวัตถุ
 
 ### 2.1 `vision/image_rotate_node.py`
-- **ปัญหา:** ภาพดิบ (raw) 640x480 มีขนาดประมาณ 0.9 MB ต่อเฟรม ถ้าส่งแบบนี้ WiFi ของหุ่นจะเต็ม และทำให้ `/scan` กับ `/odom` มาช้าตามไปด้วย
-- **วิธี:** subscribe เฉพาะ `/image_raw/compressed` (JPEG) เพื่อลดปริมาณข้อมูลลงประมาณ 10–20 เท่า แล้ว decode และหมุนภาพ 90° บน PC (กล้องติดตะแคงอยู่บนหุ่น)
-- **output:** `/camera/image_raw` (240x320 หลังหมุน) และ `/camera/camera_info` ซึ่งปรับ intrinsic matrix K ให้ตรงกับภาพที่หมุนแล้ว (สลับ fx↔fy และ cx↔cy)
+**หน้าที่:** รับภาพ JPEG จากหุ่น แล้ว decode และหมุนภาพบน PC เพราะกล้องติดตะแคง
+
+| | topic | ชนิด |
+|---|---|---|
+| รับ | `/image_raw/compressed` | `sensor_msgs/CompressedImage` (best effort) |
+| รับ | `/camera_info` | `sensor_msgs/CameraInfo` (ถ้ามี) |
+| ส่ง | `/camera/image_raw` | `sensor_msgs/Image` bgr8, 240×320 หลังหมุน |
+| ส่ง | `/camera/camera_info` | `CameraInfo` ที่หมุน K ให้ตรงกับภาพ |
+
+**ขั้นตอนในโค้ด**
+1. `_cb_img()`: `cv2.imdecode()` แปลง JPEG เป็นภาพ (ถ้า decode ไม่ได้ จะเตือนแล้วข้ามเฟรม)
+2. `_rotate()`: `cv2.rotate()` ตาม `rotation` (0/90/180/270 ตามเข็ม) และ `flip` (h/v) ถ้าตั้งไว้
+3. `_rotated_info()`: หมุน intrinsic ให้ตรงกับภาพ เช่น หมุน 90° จุด (u, v) → (h−1−v, u) จึงสลับ fx↔fy และได้ cx' = h−1−cy, cy' = cx
+   ถ้าหุ่นไม่ส่ง camera_info จะเดาค่าจาก hfov 62°
+4. ส่งภาพกับ camera_info โดยใช้ header (เวลา) เดียวกับภาพต้นฉบับ
+5. `_report()` ทุก 2 s: log ค่า FPS และอายุของภาพ (stamp age)
+
+**ทำไมต้องมี:** ภาพดิบ 640×480 มีขนาดประมาณ 0.9 MB/เฟรม ถ้าส่งแบบนี้ WiFi จะเต็ม และทำให้ `/scan` กับ `/odom` ช้าตามไปด้วย
+การรับเฉพาะ JPEG ลดปริมาณข้อมูลลง 10–20 เท่า
 
 ### 2.2 `vision/yolo_tracker_node.py`
-- ใช้ **YOLOv8n** (โมเดลเล็กที่สุดของ YOLOv8) ตรวจจับวัตถุ 80 class ของ COCO เช่น `person` และ `bottle` แล้วใช้ **ByteTrack** ติดตามวัตถุข้ามเฟรม ทำให้วัตถุเดิมได้ track id เดิม
-- **output:** `/detections` (`vision_msgs/Detection2DArray`) แต่ละ detection มี class, score และ bbox (กึ่งกลาง + กว้าง × สูง เป็นพิกเซล)
-- **parameter สำคัญ** (`config/fusion.yaml` ส่วน `yolo_tracker_node`):
-  - `conf` 0.35: score ต่ำสุดที่ยอมรับ ตั้งต่ำไว้เพื่อให้เห็นขวดใส
-  - `imgsz` 640: ขยายภาพ 240x320 ก่อนตรวจจับ ทำให้เห็นวัตถุเล็กได้ดีขึ้น
-  - `device` `'0'`: ใช้ GPU ระหว่างวิ่ง GPU ได้ 23.5 Hz ส่วน CPU ได้แค่ 2.4 Hz (ดู PROBLEMS.md ข้อ 24)
+**หน้าที่:** หาวัตถุในภาพด้วย **YOLOv8n** แล้วใช้ **ByteTrack** ติดตาม ทำให้วัตถุเดิมได้ track id เดิมข้ามเฟรม
+
+| | topic | ชนิด |
+|---|---|---|
+| รับ | `/camera/image_raw`, `/camera/camera_info` | `Image`, `CameraInfo` (QoS เก็บแค่เฟรมล่าสุด) |
+| ส่ง | `/detections` | `vision_msgs/Detection2DArray` |
+| ส่ง | `/detections/image` | `Image` ภาพที่วาดกรอบ (ประมวลผลเฉพาะตอนมีคน subscribe) |
+
+**ขั้นตอนในโค้ด** (`_process()` ทำทุกเฟรม)
+1. `model.track(frame, persist=True, tracker='bytetrack.yaml', conf, imgsz, device, classes)`
+   - `persist=True` ทำให้ ByteTrack จำวัตถุจากเฟรมก่อน
+2. แปลงแต่ละกรอบเป็น `Detection2D`:
+   - `bbox.center.position.x/y`, `size_x/y` เป็น pixel
+   - `results[0].hypothesis.class_id` (ชื่อ class) และ `.score`
+   - `id` = track id
+3. publish `/detections` โดยใช้ stamp ของภาพ ทำให้ fusion_node จับคู่เวลากับ LiDAR ได้
+4. ถ้ามีคนดูภาพ จะวาดกรอบ, `#id`, class, score และมุม (bearing = atan2(w/2 − cx, fx)) แล้วส่ง `/detections/image`
+5. log FPS ทุก 2 s (ค่าเฉลี่ยแบบ exponential)
+
+**parameter** (`config/fusion.yaml`):
+- `conf` 0.35: ตั้งต่ำเพื่อให้เห็นขวดใส
+- `imgsz` 640: ขยายภาพ 240×320 ก่อนตรวจ ทำให้เห็นของเล็กดีขึ้น
+- `device '0'`: ใช้ GPU ระหว่างวิ่งได้ 23.5 Hz ส่วน CPU ได้ 2.4 Hz (PROBLEMS.md ข้อ 24)
+- `classes`: กรองเฉพาะ bottle, person, cup, chair, backpack, suitcase
+
+ถ้าไม่ตั้ง `image_topic` node จะเปิด webcam เอง (`_open_webcam`) ไว้ทดสอบบน PC
 
 ---
 
@@ -147,25 +183,116 @@ pitch และ yaw หาจากขวดที่วางรู้ตำแ
 ## 4. Localization และเครือข่าย
 
 ### 4.1 `localization/scan_fix_node.py`
-LiDAR ติดตั้งเอียงไปทางซ้าย 1.8° (วัดใน Week 8) node นี้เลื่อน `angle_min` และ `angle_max` ของทุก scan ไป +1.8° แล้วส่งเป็น `/scan_fixed`
-ทุก node (AMCL, costmap, fusion) จึงใช้ `/scan_fixed` ทำให้หุ่นไม่วิ่งเฉียง
+**หน้าที่:** แก้มุมเอียงของ LiDAR `/scan` → `/scan_fixed` (`LaserScan` → `LaserScan`)
+
+**ปัญหา:** LDS ติดเอียงไปทางซ้าย (CCW) ~1.8° จากแนวหน้าหุ่น (วัดใน Week 8) ทำให้ AMCL คิดว่าหุ่นหันเพี้ยน 1.8° และ Nav2 พาวิ่งเฉียงประมาณ 3 cm ต่อเมตร
+
+**วิธี** (`_cb()`): ลำแสงที่ LiDAR รายงานที่มุม a จริง ๆ อยู่ที่มุม a + 1.8° ในกรอบของหุ่น
+จึงแค่บวก offset ให้ `angle_min` และ `angle_max` โดย**ไม่แตะ `ranges`** และไม่เปลี่ยน frame
+วิธีนี้ไม่ต้องแก้ URDF บนหุ่น
+
+**parameter** (`config/localization.yaml`):
+- `yaw_offset_deg` 1.8 (แก้ระหว่างรันได้: `ros2 param set /scan_fix_node yaw_offset_deg 2.0`)
+- `range_min_override`: ตัดค่าที่ใกล้เกินไป เช่น สายไฟของหุ่นเอง
+
+**QoS:** รับแบบ best effort (sensor data) และส่งแบบ reliable ทำให้ทั้ง AMCL, costmap และ RViz รับได้
+
+ทุก node ที่ใช้ LiDAR (AMCL, costmap, slam_toolbox, fusion, runner) อ่าน `/scan_fixed` ดังนั้นต้องเปิด node นี้ทุกครั้ง
 
 ### 4.2 `localization/robot_relay_node.py`
-ใน ROS 2 subscriber แต่ละตัวได้สำเนาข้อมูลแยกกัน ถ้าบน PC มีประมาณ 12 node ที่ฟัง `/tf` ของหุ่น Pi ต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง (เรียกว่า DDS fan-out)
-Pi ทำงานหนักจนไฟตก และ `/odom` มาช้า 1–2 s
-relay ช่วยโดยรับจากหุ่นแค่ครั้งเดียว แล้วส่งต่อในเครื่องเป็น `/odom_pc`, `/tf_pc`, `/tf_static_pc`
-`navigation.launch.py relay:=true` จะ remap ทุก node ให้อ่านจาก topic ใหม่เหล่านี้
+**หน้าที่:** รับข้อมูลจากหุ่นข้าม WiFi **ครั้งเดียว** แล้วแจกต่อในเครื่อง PC
+
+| รับ (จากหุ่น) | ส่ง (ในเครื่อง PC) | QoS |
+|---|---|---|
+| `/odom` (`nav_msgs/Odometry`) | `/odom_pc` | depth 20 |
+| `/tf` (`tf2_msgs/TFMessage`) | `/tf_pc` | reliable, depth 100 |
+| `/tf_static` | `/tf_static_pc` | reliable, **transient local** |
+
+**ปัญหา (DDS fan-out, วัด 2 ธ.ค.):** ใน ROS 2 subscriber ข้ามเครื่องแต่ละตัวได้สำเนาแยกกัน
+- บน PC มี ~12 node ฟัง `/tf` และ ~5 node ฟัง `/odom` Pi จึงต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง
+- `turtlebot3_ros` บน Pi ใช้ CPU เพิ่มจาก 11% เป็น 38%
+- ไฟของ Pi ตก (`throttled 0x50005`, ถูกล็อกที่ 600 MHz) และ `/odom` มาช้า 1–2 s
+
+**ขั้นตอนในโค้ด** (สั้นมาก ไม่คำนวณอะไร)
+1. `/odom` และ `/tf`: callback คือ `publish` ของ topic ปลายทางโดยตรง ได้มาเท่าไรก็ส่งต่อเท่านั้น
+2. `_on_static()`: เก็บ static transform ไว้ใน dict (key = `child_frame_id`) แล้วส่ง**รวมทุกตัว**เป็นชุดเดียว
+   QoS แบบ transient local ทำให้ node ที่เปิดทีหลังยังได้ TF ครบ
+
+**ใช้คู่กับ** `navigation.launch.py relay:=true` ซึ่ง remap ทุก node ฝั่ง PC:
+- `/tf` → `/tf_pc`, `/tf_static` → `/tf_static_pc`, `/odom` → `/odom_pc`
+- AMCL ส่ง TF `map→odom` ลง `/tf_pc` เอง เพราะ TF นี้อยู่บน PC อยู่แล้ว
 
 ### 4.3 `localization/ekf_node.py`
-Extended Kalman Filter รวม wheel odometry กับ gyro ของ IMU ทำให้ได้มุมหันและอัตราการหมุนที่เชื่อได้กว่าใช้ encoder อย่างเดียว ใช้ป้อนให้ PID ในหัวข้อ 5
-state = [px, py, θ, v, ω] ใช้ unicycle model
+**หน้าที่:** รวม wheel odometry กับ gyro ด้วย **Extended Kalman Filter** ให้ได้มุมหันและอัตราหมุนที่เชื่อถือได้ เพื่อใช้ป้อน PID
+
+| | topic | ชนิด / field ที่ใช้ |
+|---|---|---|
+| รับ | `/odom_pc` (หรือ `/odom`) | `Odometry`: `twist.linear.x` = v, `twist.angular.z` = ω |
+| รับ | `/imu` | `Imu`: `angular_velocity.z` = ω |
+| ส่ง | `/ekf/odom` (50 Hz) | `Odometry`: pose (x, y, yaw) + twist (v, ω) + covariance |
+
+**สถานะ** x = [px, py, θ, v, ω] และ **model** แบบ unicycle (v, ω เป็น random walk):
+`px += v·cosθ·dt`, `py += v·sinθ·dt`, `θ += ω·dt`
+
+**ขั้นตอนในโค้ด**
+1. `_predict(t)`: เดินสถานะไปถึงเวลาของ message ที่เพิ่งมา
+   - Jacobian F: `F[0,2] = −v·sinθ·dt`, `F[0,3] = cosθ·dt`, `F[1,2] = v·cosθ·dt`, `F[1,3] = sinθ·dt`, `F[2,4] = dt`
+   - `P = F·P·Fᵀ + Q·dt`
+   - ถ้า message มาไม่เรียงเวลา (dt ≤ 0) จะข้ามการ predict
+2. `_update(z, H, R)`: Kalman update มาตรฐาน
+   - `y = z − Hx`, `S = HPHᵀ + R`, `K = PHᵀS⁻¹`, `x += Ky`, `P = (I − KH)P`
+   - `/odom`: z = [v, ω] ใช้ R = diag(0.02², 0.10²)
+   - `/imu`: z = [ω] ใช้ R = 0.02²
+3. `_on_timer()` (50 Hz): ส่งสถานะล่าสุด
+   - stamp = เวลาของข้อมูล sensor ล่าสุด **ไม่ predict ไปถึง "ตอนนี้"** เพราะนาฬิกาของหุ่นกับ PC อาจไม่ตรงกัน
+   - PID ใช้ stamp นี้ตรวจว่าข้อมูลยังสดอยู่ไหม
+
+**ทำไมเชื่อ gyro มากกว่า:** ล้อลื่นตอนเลี้ยว จึงตั้ง σ ของ ω จาก encoder = 0.10 rad/s แต่ gyro = 0.02 rad/s
+Kalman gain ให้น้ำหนักตาม 1/σ² ค่า ω ที่ได้จึงใกล้ gyro (รูปที่ 4 ในรายงาน)
+
+**ไม่ส่ง TF:** AMCL และ Nav2 ยังใช้ TF `odom→base_footprint` ของหุ่น ส่วน `/ekf/odom` ใช้แค่ใน PID และบันทึกผล
+
+**parameter:** `rate`, `use_imu`, `q` [0.01, 0.01, 0.01, 0.5, 1.0], `r_odom_v`, `r_odom_w`, `r_imu_w`
 
 ---
 
 ## 5. Control: `control/drive_controller_node.py`
-หุ่นมีแนวโน้มเลี้ยวเองประมาณ 1–2° ต่อเมตร node นี้อยู่ระหว่าง Nav2 กับหุ่น (`/cmd_vel_auto` → `/cmd_vel`)
-ทำงานแบบ **RATE mode:** `ω_out = ω_ref + PID(ω_ref − ω_measured)` ทำให้อัตราการหมุนจริงตามที่ MPPI สั่ง
+**หน้าที่:** วง PID ชั้นในที่ทำให้หุ่นวิ่งตามคำสั่งจริง อยู่ระหว่างผู้สั่งงานทุกตัวกับหุ่น
+
+| | topic | ชนิด |
+|---|---|---|
+| รับ | `/cmd_vel_auto` (Nav2 → velocity_smoother) | `Twist` |
+| รับ | `/cmd_vel_manual` (teleop) | `Twist` |
+| รับ | `/ekf/odom` | `Odometry` (yaw, ω) |
+| ส่ง | `/cmd_vel` → หุ่น | `Twist` (หรือ `TwistStamped`) |
+| ส่ง | `/drive_controller/debug` | `Float64MultiArray` = [mode, v_ref, w_ref, v_out, w_out, yaw, hold_yaw, heading_err, w_meas] |
+
+**ปัญหา:** ล้อสองข้างไม่เท่ากัน หุ่นจึงเลี้ยวเองประมาณ +1–2° ต่อเมตร แม้คำสั่งจะเป็น ω = 0
+
+**ขั้นตอนในโค้ด** (`_on_timer()` ทำที่ 50 Hz)
+1. `_select()`: เลือกแหล่งคำสั่ง
+   - ใช้ manual ถ้าสด (< 0.5 s) และไม่ใช่ 0
+   - ไม่เช่นนั้นใช้ auto ถ้าสด
+   - ถ้าไม่มีทั้งคู่ = ไม่มีคำสั่ง
+2. เลือก mode:
+
+   | mode | เมื่อไร | output |
+   |---|---|---|
+   | **STOP** | ไม่มีคำสั่งสด หรือคำสั่งเป็น 0 | v = ω = 0 |
+   | **PASS** | `enable_correction=false` หรือ EKF เก่ากว่า 0.3 s (`_feedback_ok`) | ส่งคำสั่งต่อตามเดิม |
+   | **HOLD** | \|ω_ref\| < 0.01 และสั่งจาก manual | ล็อก yaw ไว้ แล้ว `ω = PID_heading(yaw_lock − yaw)`, gains [2.0, 0.5, 0] |
+   | **RATE** | กรณีอื่น (Nav2 ใช้ mode นี้) | `ω = ω_ref + clamp(PID_rate(ω_ref − ω_meas), ±0.3)`, gains [0.5, 1.0, 0] |
+3. จำกัดค่าตามขีดจำกัดของหุ่น (0.22 m/s, 2.84 rad/s) แล้ว publish และส่ง debug
+4. `_set_mode()`: เมื่อเปลี่ยน mode จะ reset integral ของ PID กัน windup
+5. `_on_odom()`: นับว่า EKF สดเฉพาะเมื่อ **stamp เปลี่ยน** เพราะ EKF ส่ง 50 Hz ตลอดแม้ sensor หยุดส่ง
+6. `on_shutdown()`: ส่งคำสั่ง 0 สามครั้ง เพราะ TB3 จะทำตามคำสั่งล่าสุดไปเรื่อย ๆ
+
+**ความปลอดภัย (เพิ่มหลังรอบทำ map 1 ธ.ค.):** ตอน WiFi ช้า 2–3 s PID แก้เกินจนหุ่นหมุน ±150° เอง จึงเพิ่ม 2 อย่าง:
+- `max_correction` 0.3 rad/s: จำกัดค่าที่ PID เติมได้
+- `feedback_timeout` 0.3 s: ถ้า EKF เก่ากว่านี้ให้เข้า PASS
+
 Nav2 ยังเป็นผู้ตัดสินว่าจะไปทางไหน PID แค่ลบความเบี้ยวของตัวหุ่นเอง
+แก้ gain ระหว่างรันได้: `ros2 param set /drive_controller rate_gains "[0.5, 1.0, 0.0]"`
 
 ---
 
@@ -204,6 +331,24 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 
 **ตัวชี้วัดใน summary.csv:** `t_total` (เวลารวม), `t_straight` (เวลาในช่วงทางตรง), `max_abs_lat` (เบี่ยงข้างสูงสุด),
 `min_front` และ `min_all` (ระยะ LiDAR ใกล้สุดด้านหน้า/รอบตัว), `n_stops` (จำนวนครั้งที่หยุด), `recoveries`, `note` (หมายเหตุที่ผู้ทดลองพิมพ์)
+
+---
+
+### 7.1 `experiment/where_am_i.py`
+**หน้าที่:** พิมพ์ตำแหน่งหุ่นบน map ทุก 1 s เป็น `[x, y, yaw_deg]` ซึ่ง copy ไปใส่ `config/experiment.yaml` ได้เลย (start, goal, seg_a, seg_b)
+- ใช้ `tf2_ros.Buffer` + `TransformListener` แล้ว `lookup_transform('map', 'base_footprint')`
+- ถ้ายังไม่มี TF จะบอกให้ตรวจว่า AMCL ทำงานอยู่และตั้ง initial pose แล้วหรือยัง
+- ใช้ตอนทำสนามใหม่: ขับหรือยกหุ่นไปวางที่จุดที่ต้องการ รอ AMCL นิ่ง แล้ว copy ค่า
+
+### 7.2 `common/utils.py` (ฟังก์ชันใช้ร่วม ไม่ใช่ node)
+| ฟังก์ชัน | ทำอะไร | ใช้ที่ |
+|---|---|---|
+| `wrap(a)` | ห่อมุมให้อยู่ใน [−π, π) | EKF, PID HOLD |
+| `yaw_from_quat(q)` / `quat_from_yaw(y)` | แปลง quaternion ↔ yaw (2D) | ทุก node ที่อ่าน pose |
+| `clamp(x, lo, hi)` | จำกัดค่า | PID, controller |
+| `Pid(kp, ki, kd, out_limit, i_limit)` | PID แบบ discrete: `u = kp·e + ki·∫e + kd·de/dt`; จำกัด integral (anti-windup) และ output | drive_controller |
+| `spin_node(cls, keep_context)` | สร้างและ spin node แล้วปิดอย่างเงียบเมื่อกด Ctrl+C; เรียก `on_shutdown()` ก่อนปิด | ทุก node |
+| `init_rclpy_keep_context()` | เปลี่ยน Ctrl+C เป็น exception โดยไม่ปิด context ทำให้ node ยังส่งคำสั่งหยุดหุ่นได้ | node ที่สั่งหุ่น |
 
 ---
 

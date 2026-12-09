@@ -89,22 +89,105 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 <hr />
 <h2>2. Vision: รับภาพและตรวจจับวัตถุ</h2>
 <h3>2.1 <code>vision/image_rotate_node.py</code></h3>
-<ul>
-<li><strong>ปัญหา:</strong> ภาพดิบ (raw) 640x480 มีขนาดประมาณ 0.9 MB ต่อเฟรม ถ้าส่งแบบนี้ WiFi ของหุ่นจะเต็ม และทำให้ <code style="white-space:nowrap">/scan</code> กับ <code style="white-space:nowrap">/odom</code> มาช้าตามไปด้วย</li>
-<li><strong>วิธี:</strong> subscribe เฉพาะ <code style="white-space:nowrap">/image_raw/compressed</code> (JPEG) เพื่อลดปริมาณข้อมูลลงประมาณ 10–20 เท่า แล้ว decode และหมุนภาพ 90° บน PC (กล้องติดตะแคงอยู่บนหุ่น)</li>
-<li><strong>output:</strong> <code style="white-space:nowrap">/camera/image_raw</code> (240x320 หลังหมุน) และ <code style="white-space:nowrap">/camera/camera_info</code> ซึ่งปรับ intrinsic matrix K ให้ตรงกับภาพที่หมุนแล้ว (สลับ fx↔fy และ cx↔cy)</li>
-</ul>
+<p><strong>หน้าที่:</strong> รับภาพ JPEG จากหุ่น แล้ว decode และหมุนภาพบน PC เพราะกล้องติดตะแคง</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th></th>
+<th>topic</th>
+<th>ชนิด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/image_raw/compressed</code></td>
+<td class="l"><code>sensor_msgs/CompressedImage</code> (best effort)</td>
+</tr>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/camera_info</code></td>
+<td class="l"><code style="white-space:nowrap">sensor_msgs/CameraInfo</code> (ถ้ามี)</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/camera/image_raw</code></td>
+<td class="l"><code style="white-space:nowrap">sensor_msgs/Image</code> bgr8, 240×320 หลังหมุน</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/camera/camera_info</code></td>
+<td class="l"><code style="white-space:nowrap">CameraInfo</code> ที่หมุน K ให้ตรงกับภาพ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ขั้นตอนในโค้ด</strong></p>
+<ol>
+<li><code style="white-space:nowrap">_cb_img()</code>: <code style="white-space:nowrap">cv2.imdecode()</code> แปลง JPEG เป็นภาพ (ถ้า decode ไม่ได้ จะเตือนแล้วข้ามเฟรม)</li>
+<li><code style="white-space:nowrap">_rotate()</code>: <code style="white-space:nowrap">cv2.rotate()</code> ตาม <code style="white-space:nowrap">rotation</code> (0/90/180/270 ตามเข็ม) และ <code style="white-space:nowrap">flip</code> (h/v) ถ้าตั้งไว้</li>
+<li>
+<p><code style="white-space:nowrap">_rotated_info()</code>: หมุน intrinsic ให้ตรงกับภาพ เช่น หมุน 90° จุด (u, v) → (h−1−v, u) จึงสลับ fx↔fy และได้ cx' = h−1−cy, cy' = cx
+   ถ้าหุ่นไม่ส่ง camera_info จะเดาค่าจาก hfov 62°</p>
+</li>
+<li>
+<p>ส่งภาพกับ camera_info โดยใช้ header (เวลา) เดียวกับภาพต้นฉบับ</p>
+</li>
+<li><code style="white-space:nowrap">_report()</code> ทุก 2 s: log ค่า FPS และอายุของภาพ (stamp age)</li>
+</ol>
+<p><strong>ทำไมต้องมี:</strong> ภาพดิบ 640×480 มีขนาดประมาณ 0.9 MB/เฟรม ถ้าส่งแบบนี้ WiFi จะเต็ม และทำให้ <code style="white-space:nowrap">/scan</code> กับ <code style="white-space:nowrap">/odom</code> ช้าตามไปด้วย
+การรับเฉพาะ JPEG ลดปริมาณข้อมูลลง 10–20 เท่า</p>
 <h3>2.2 <code>vision/yolo_tracker_node.py</code></h3>
-<ul>
-<li>ใช้ <strong>YOLOv8n</strong> (โมเดลเล็กที่สุดของ YOLOv8) ตรวจจับวัตถุ 80 class ของ COCO เช่น <code style="white-space:nowrap">person</code> และ <code style="white-space:nowrap">bottle</code> แล้วใช้ <strong>ByteTrack</strong> ติดตามวัตถุข้ามเฟรม ทำให้วัตถุเดิมได้ track id เดิม</li>
-<li><strong>output:</strong> <code style="white-space:nowrap">/detections</code> (<code>vision_msgs/Detection2DArray</code>) แต่ละ detection มี class, score และ bbox (กึ่งกลาง + กว้าง × สูง เป็นพิกเซล)</li>
-<li><strong>parameter สำคัญ</strong> (<code style="white-space:nowrap">config/fusion.yaml</code> ส่วน <code style="white-space:nowrap">yolo_tracker_node</code>):<ul>
-<li><code style="white-space:nowrap">conf</code> 0.35: score ต่ำสุดที่ยอมรับ ตั้งต่ำไว้เพื่อให้เห็นขวดใส</li>
-<li><code style="white-space:nowrap">imgsz</code> 640: ขยายภาพ 240x320 ก่อนตรวจจับ ทำให้เห็นวัตถุเล็กได้ดีขึ้น</li>
-<li><code style="white-space:nowrap">device</code> <code style="white-space:nowrap">'0'</code>: ใช้ GPU ระหว่างวิ่ง GPU ได้ 23.5 Hz ส่วน CPU ได้แค่ 2.4 Hz (ดู PROBLEMS.md ข้อ 24)</li>
+<p><strong>หน้าที่:</strong> หาวัตถุในภาพด้วย <strong>YOLOv8n</strong> แล้วใช้ <strong>ByteTrack</strong> ติดตาม ทำให้วัตถุเดิมได้ track id เดิมข้ามเฟรม</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th></th>
+<th>topic</th>
+<th>ชนิด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/camera/image_raw</code>, <code style="white-space:nowrap">/camera/camera_info</code></td>
+<td class="l"><code style="white-space:nowrap">Image</code>, <code style="white-space:nowrap">CameraInfo</code> (QoS เก็บแค่เฟรมล่าสุด)</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/detections</code></td>
+<td class="l"><code>vision_msgs/Detection2DArray</code></td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/detections/image</code></td>
+<td class="l"><code style="white-space:nowrap">Image</code> ภาพที่วาดกรอบ (ประมวลผลเฉพาะตอนมีคน subscribe)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ขั้นตอนในโค้ด</strong> (<code style="white-space:nowrap">_process()</code> ทำทุกเฟรม)</p>
+<ol>
+<li><code>model.track(frame, persist=True, tracker='bytetrack.yaml', conf, imgsz, device, classes)</code><ul>
+<li><code style="white-space:nowrap">persist=True</code> ทำให้ ByteTrack จำวัตถุจากเฟรมก่อน</li>
 </ul>
 </li>
+<li>แปลงแต่ละกรอบเป็น <code style="white-space:nowrap">Detection2D</code>:<ul>
+<li><code style="white-space:nowrap">bbox.center.position.x/y</code>, <code style="white-space:nowrap">size_x/y</code> เป็น pixel</li>
+<li><code>results[0].hypothesis.class_id</code> (ชื่อ class) และ <code style="white-space:nowrap">.score</code></li>
+<li><code style="white-space:nowrap">id</code> = track id</li>
 </ul>
+</li>
+<li>publish <code style="white-space:nowrap">/detections</code> โดยใช้ stamp ของภาพ ทำให้ fusion_node จับคู่เวลากับ LiDAR ได้</li>
+<li>ถ้ามีคนดูภาพ จะวาดกรอบ, <code style="white-space:nowrap">#id</code>, class, score และมุม (bearing = atan2(w/2 − cx, fx)) แล้วส่ง <code style="white-space:nowrap">/detections/image</code></li>
+<li>log FPS ทุก 2 s (ค่าเฉลี่ยแบบ exponential)</li>
+</ol>
+<p><strong>parameter</strong> (<code style="white-space:nowrap">config/fusion.yaml</code>):</p>
+<ul>
+<li><code style="white-space:nowrap">conf</code> 0.35: ตั้งต่ำเพื่อให้เห็นขวดใส</li>
+<li><code style="white-space:nowrap">imgsz</code> 640: ขยายภาพ 240×320 ก่อนตรวจ ทำให้เห็นของเล็กดีขึ้น</li>
+<li><code>device '0'</code>: ใช้ GPU ระหว่างวิ่งได้ 23.5 Hz ส่วน CPU ได้ 2.4 Hz (PROBLEMS.md ข้อ 24)</li>
+<li><code style="white-space:nowrap">classes</code>: กรองเฉพาะ bottle, person, cup, chair, backpack, suitcase</li>
+</ul>
+<p>ถ้าไม่ตั้ง <code style="white-space:nowrap">image_topic</code> node จะเปิด webcam เอง (<code style="white-space:nowrap">_open_webcam</code>) ไว้ทดสอบบน PC</p>
 <hr />
 <h2>3. Perception: Fusion (ส่วนหลักของงาน)</h2>
 <h3>3.1 <code>perception/fusion_geometry.py</code>: คณิตศาสตร์ล้วน ไม่มี ROS</h3>
@@ -265,21 +348,211 @@ p     = c + s·d,   s = −c_z / d_z          จุดที่รังสี�
 <hr />
 <h2>4. Localization และเครือข่าย</h2>
 <h3>4.1 <code>localization/scan_fix_node.py</code></h3>
-<p>LiDAR ติดตั้งเอียงไปทางซ้าย 1.8° (วัดใน Week 8) node นี้เลื่อน <code style="white-space:nowrap">angle_min</code> และ <code style="white-space:nowrap">angle_max</code> ของทุก scan ไป +1.8° แล้วส่งเป็น <code style="white-space:nowrap">/scan_fixed</code>
-ทุก node (AMCL, costmap, fusion) จึงใช้ <code style="white-space:nowrap">/scan_fixed</code> ทำให้หุ่นไม่วิ่งเฉียง</p>
+<p><strong>หน้าที่:</strong> แก้มุมเอียงของ LiDAR <code style="white-space:nowrap">/scan</code> → <code style="white-space:nowrap">/scan_fixed</code> (<code style="white-space:nowrap">LaserScan</code> → <code style="white-space:nowrap">LaserScan</code>)</p>
+<p><strong>ปัญหา:</strong> LDS ติดเอียงไปทางซ้าย (CCW) ~1.8° จากแนวหน้าหุ่น (วัดใน Week 8) ทำให้ AMCL คิดว่าหุ่นหันเพี้ยน 1.8° และ Nav2 พาวิ่งเฉียงประมาณ 3 cm ต่อเมตร</p>
+<p><strong>วิธี</strong> (<code style="white-space:nowrap">_cb()</code>): ลำแสงที่ LiDAR รายงานที่มุม a จริง ๆ อยู่ที่มุม a + 1.8° ในกรอบของหุ่น
+จึงแค่บวก offset ให้ <code style="white-space:nowrap">angle_min</code> และ <code style="white-space:nowrap">angle_max</code> โดย<strong>ไม่แตะ <code style="white-space:nowrap">ranges</code></strong> และไม่เปลี่ยน frame
+วิธีนี้ไม่ต้องแก้ URDF บนหุ่น</p>
+<p><strong>parameter</strong> (<code style="white-space:nowrap">config/localization.yaml</code>):</p>
+<ul>
+<li><code style="white-space:nowrap">yaw_offset_deg</code> 1.8 (แก้ระหว่างรันได้: <code>ros2 param set /scan_fix_node yaw_offset_deg 2.0</code>)</li>
+<li><code style="white-space:nowrap">range_min_override</code>: ตัดค่าที่ใกล้เกินไป เช่น สายไฟของหุ่นเอง</li>
+</ul>
+<p><strong>QoS:</strong> รับแบบ best effort (sensor data) และส่งแบบ reliable ทำให้ทั้ง AMCL, costmap และ RViz รับได้</p>
+<p>ทุก node ที่ใช้ LiDAR (AMCL, costmap, slam_toolbox, fusion, runner) อ่าน <code style="white-space:nowrap">/scan_fixed</code> ดังนั้นต้องเปิด node นี้ทุกครั้ง</p>
 <h3>4.2 <code>localization/robot_relay_node.py</code></h3>
-<p>ใน ROS 2 subscriber แต่ละตัวได้สำเนาข้อมูลแยกกัน ถ้าบน PC มีประมาณ 12 node ที่ฟัง <code style="white-space:nowrap">/tf</code> ของหุ่น Pi ต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง (เรียกว่า DDS fan-out)
-Pi ทำงานหนักจนไฟตก และ <code style="white-space:nowrap">/odom</code> มาช้า 1–2 s
-relay ช่วยโดยรับจากหุ่นแค่ครั้งเดียว แล้วส่งต่อในเครื่องเป็น <code style="white-space:nowrap">/odom_pc</code>, <code style="white-space:nowrap">/tf_pc</code>, <code style="white-space:nowrap">/tf_static_pc</code>
-<code>navigation.launch.py relay:=true</code> จะ remap ทุก node ให้อ่านจาก topic ใหม่เหล่านี้</p>
+<p><strong>หน้าที่:</strong> รับข้อมูลจากหุ่นข้าม WiFi <strong>ครั้งเดียว</strong> แล้วแจกต่อในเครื่อง PC</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>รับ (จากหุ่น)</th>
+<th>ส่ง (ในเครื่อง PC)</th>
+<th>QoS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l"><code style="white-space:nowrap">/odom</code> (<code style="white-space:nowrap">nav_msgs/Odometry</code>)</td>
+<td class="l"><code style="white-space:nowrap">/odom_pc</code></td>
+<td class="l">depth 20</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">/tf</code> (<code style="white-space:nowrap">tf2_msgs/TFMessage</code>)</td>
+<td class="l"><code style="white-space:nowrap">/tf_pc</code></td>
+<td class="l">reliable, depth 100</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">/tf_static</code></td>
+<td class="l"><code style="white-space:nowrap">/tf_static_pc</code></td>
+<td class="l">reliable, <strong>transient local</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ปัญหา (DDS fan-out, วัด 2 ธ.ค.):</strong> ใน ROS 2 subscriber ข้ามเครื่องแต่ละตัวได้สำเนาแยกกัน</p>
+<ul>
+<li>บน PC มี ~12 node ฟัง <code style="white-space:nowrap">/tf</code> และ ~5 node ฟัง <code style="white-space:nowrap">/odom</code> Pi จึงต้องส่งข้อมูลเดิมซ้ำ 12 ครั้ง</li>
+<li><code style="white-space:nowrap">turtlebot3_ros</code> บน Pi ใช้ CPU เพิ่มจาก 11% เป็น 38%</li>
+<li>ไฟของ Pi ตก (<code>throttled 0x50005</code>, ถูกล็อกที่ 600 MHz) และ <code style="white-space:nowrap">/odom</code> มาช้า 1–2 s</li>
+</ul>
+<p><strong>ขั้นตอนในโค้ด</strong> (สั้นมาก ไม่คำนวณอะไร)</p>
+<ol>
+<li><code style="white-space:nowrap">/odom</code> และ <code style="white-space:nowrap">/tf</code>: callback คือ <code style="white-space:nowrap">publish</code> ของ topic ปลายทางโดยตรง ได้มาเท่าไรก็ส่งต่อเท่านั้น</li>
+<li><code style="white-space:nowrap">_on_static()</code>: เก็บ static transform ไว้ใน dict (key = <code style="white-space:nowrap">child_frame_id</code>) แล้วส่ง<strong>รวมทุกตัว</strong>เป็นชุดเดียว
+   QoS แบบ transient local ทำให้ node ที่เปิดทีหลังยังได้ TF ครบ</li>
+</ol>
+<p><strong>ใช้คู่กับ</strong> <code>navigation.launch.py relay:=true</code> ซึ่ง remap ทุก node ฝั่ง PC:</p>
+<ul>
+<li><code style="white-space:nowrap">/tf</code> → <code style="white-space:nowrap">/tf_pc</code>, <code style="white-space:nowrap">/tf_static</code> → <code style="white-space:nowrap">/tf_static_pc</code>, <code style="white-space:nowrap">/odom</code> → <code style="white-space:nowrap">/odom_pc</code></li>
+<li>AMCL ส่ง TF <code style="white-space:nowrap">map→odom</code> ลง <code style="white-space:nowrap">/tf_pc</code> เอง เพราะ TF นี้อยู่บน PC อยู่แล้ว</li>
+</ul>
 <h3>4.3 <code style="white-space:nowrap">localization/ekf_node.py</code></h3>
-<p>Extended Kalman Filter รวม wheel odometry กับ gyro ของ IMU ทำให้ได้มุมหันและอัตราการหมุนที่เชื่อได้กว่าใช้ encoder อย่างเดียว ใช้ป้อนให้ PID ในหัวข้อ 5
-state = [px, py, θ, v, ω] ใช้ unicycle model</p>
+<p><strong>หน้าที่:</strong> รวม wheel odometry กับ gyro ด้วย <strong>Extended Kalman Filter</strong> ให้ได้มุมหันและอัตราหมุนที่เชื่อถือได้ เพื่อใช้ป้อน PID</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th></th>
+<th>topic</th>
+<th>ชนิด / field ที่ใช้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/odom_pc</code> (หรือ <code style="white-space:nowrap">/odom</code>)</td>
+<td class="l"><code style="white-space:nowrap">Odometry</code>: <code style="white-space:nowrap">twist.linear.x</code> = v, <code style="white-space:nowrap">twist.angular.z</code> = ω</td>
+</tr>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/imu</code></td>
+<td class="l"><code style="white-space:nowrap">Imu</code>: <code style="white-space:nowrap">angular_velocity.z</code> = ω</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/ekf/odom</code> (50 Hz)</td>
+<td class="l"><code style="white-space:nowrap">Odometry</code>: pose (x, y, yaw) + twist (v, ω) + covariance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>สถานะ</strong> x = [px, py, θ, v, ω] และ <strong>model</strong> แบบ unicycle (v, ω เป็น random walk):
+<code>px += v·cosθ·dt</code>, <code>py += v·sinθ·dt</code>, <code>θ += ω·dt</code></p>
+<p><strong>ขั้นตอนในโค้ด</strong></p>
+<ol>
+<li><code style="white-space:nowrap">_predict(t)</code>: เดินสถานะไปถึงเวลาของ message ที่เพิ่งมา<ul>
+<li>Jacobian F: <code>F[0,2] = −v·sinθ·dt</code>, <code>F[0,3] = cosθ·dt</code>, <code>F[1,2] = v·cosθ·dt</code>, <code>F[1,3] = sinθ·dt</code>, <code>F[2,4] = dt</code></li>
+<li><code>P = F·P·Fᵀ + Q·dt</code></li>
+<li>ถ้า message มาไม่เรียงเวลา (dt ≤ 0) จะข้ามการ predict</li>
+</ul>
+</li>
+<li><code>_update(z, H, R)</code>: Kalman update มาตรฐาน<ul>
+<li><code>y = z − Hx</code>, <code>S = HPHᵀ + R</code>, <code>K = PHᵀS⁻¹</code>, <code>x += Ky</code>, <code>P = (I − KH)P</code></li>
+<li><code style="white-space:nowrap">/odom</code>: z = [v, ω] ใช้ R = diag(0.02², 0.10²)</li>
+<li><code style="white-space:nowrap">/imu</code>: z = [ω] ใช้ R = 0.02²</li>
+</ul>
+</li>
+<li><code style="white-space:nowrap">_on_timer()</code> (50 Hz): ส่งสถานะล่าสุด<ul>
+<li>stamp = เวลาของข้อมูล sensor ล่าสุด <strong>ไม่ predict ไปถึง "ตอนนี้"</strong> เพราะนาฬิกาของหุ่นกับ PC อาจไม่ตรงกัน</li>
+<li>PID ใช้ stamp นี้ตรวจว่าข้อมูลยังสดอยู่ไหม</li>
+</ul>
+</li>
+</ol>
+<p><strong>ทำไมเชื่อ gyro มากกว่า:</strong> ล้อลื่นตอนเลี้ยว จึงตั้ง σ ของ ω จาก encoder = 0.10 rad/s แต่ gyro = 0.02 rad/s
+Kalman gain ให้น้ำหนักตาม 1/σ² ค่า ω ที่ได้จึงใกล้ gyro (รูปที่ 4 ในรายงาน)</p>
+<p><strong>ไม่ส่ง TF:</strong> AMCL และ Nav2 ยังใช้ TF <code style="white-space:nowrap">odom→base_footprint</code> ของหุ่น ส่วน <code style="white-space:nowrap">/ekf/odom</code> ใช้แค่ใน PID และบันทึกผล</p>
+<p><strong>parameter:</strong> <code style="white-space:nowrap">rate</code>, <code style="white-space:nowrap">use_imu</code>, <code style="white-space:nowrap">q</code> [0.01, 0.01, 0.01, 0.5, 1.0], <code style="white-space:nowrap">r_odom_v</code>, <code style="white-space:nowrap">r_odom_w</code>, <code style="white-space:nowrap">r_imu_w</code></p>
 <hr />
 <h2>5. Control: <code>control/drive_controller_node.py</code></h2>
-<p>หุ่นมีแนวโน้มเลี้ยวเองประมาณ 1–2° ต่อเมตร node นี้อยู่ระหว่าง Nav2 กับหุ่น (<code style="white-space:nowrap">/cmd_vel_auto</code> → <code style="white-space:nowrap">/cmd_vel</code>)
-ทำงานแบบ <strong>RATE mode:</strong> <code>ω_out = ω_ref + PID(ω_ref − ω_measured)</code> ทำให้อัตราการหมุนจริงตามที่ MPPI สั่ง
-Nav2 ยังเป็นผู้ตัดสินว่าจะไปทางไหน PID แค่ลบความเบี้ยวของตัวหุ่นเอง</p>
+<p><strong>หน้าที่:</strong> วง PID ชั้นในที่ทำให้หุ่นวิ่งตามคำสั่งจริง อยู่ระหว่างผู้สั่งงานทุกตัวกับหุ่น</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th></th>
+<th>topic</th>
+<th>ชนิด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/cmd_vel_auto</code> (Nav2 → velocity_smoother)</td>
+<td class="l"><code style="white-space:nowrap">Twist</code></td>
+</tr>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/cmd_vel_manual</code> (teleop)</td>
+<td class="l"><code style="white-space:nowrap">Twist</code></td>
+</tr>
+<tr>
+<td class="l">รับ</td>
+<td class="l"><code style="white-space:nowrap">/ekf/odom</code></td>
+<td class="l"><code style="white-space:nowrap">Odometry</code> (yaw, ω)</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/cmd_vel</code> → หุ่น</td>
+<td class="l"><code style="white-space:nowrap">Twist</code> (หรือ <code style="white-space:nowrap">TwistStamped</code>)</td>
+</tr>
+<tr>
+<td class="l">ส่ง</td>
+<td class="l"><code style="white-space:nowrap">/drive_controller/debug</code></td>
+<td class="l"><code style="white-space:nowrap">Float64MultiArray</code> = [mode, v_ref, w_ref, v_out, w_out, yaw, hold_yaw, heading_err, w_meas]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ปัญหา:</strong> ล้อสองข้างไม่เท่ากัน หุ่นจึงเลี้ยวเองประมาณ +1–2° ต่อเมตร แม้คำสั่งจะเป็น ω = 0</p>
+<p><strong>ขั้นตอนในโค้ด</strong> (<code style="white-space:nowrap">_on_timer()</code> ทำที่ 50 Hz)</p>
+<ol>
+<li><code style="white-space:nowrap">_select()</code>: เลือกแหล่งคำสั่ง<ul>
+<li>ใช้ manual ถ้าสด (&lt; 0.5 s) และไม่ใช่ 0</li>
+<li>ไม่เช่นนั้นใช้ auto ถ้าสด</li>
+<li>ถ้าไม่มีทั้งคู่ = ไม่มีคำสั่ง</li>
+</ul>
+</li>
+<li>เลือก mode:</li>
+</ol>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>mode</th>
+<th>เมื่อไร</th>
+<th>output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l"><strong>STOP</strong></td>
+<td class="l">ไม่มีคำสั่งสด หรือคำสั่งเป็น 0</td>
+<td class="l">v = ω = 0</td>
+</tr>
+<tr>
+<td class="l"><strong>PASS</strong></td>
+<td class="l"><code style="white-space:nowrap">enable_correction=false</code> หรือ EKF เก่ากว่า 0.3 s (<code style="white-space:nowrap">_feedback_ok</code>)</td>
+<td class="l">ส่งคำสั่งต่อตามเดิม</td>
+</tr>
+<tr>
+<td class="l"><strong>HOLD</strong></td>
+<td class="l">|ω_ref| &lt; 0.01 และสั่งจาก manual</td>
+<td class="l">ล็อก yaw ไว้ แล้ว <code>ω = PID_heading(yaw_lock − yaw)</code>, gains [2.0, 0.5, 0]</td>
+</tr>
+<tr>
+<td class="l"><strong>RATE</strong></td>
+<td class="l">กรณีอื่น (Nav2 ใช้ mode นี้)</td>
+<td class="l"><code>ω = ω_ref + clamp(PID_rate(ω_ref − ω_meas), ±0.3)</code>, gains [0.5, 1.0, 0]</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>จำกัดค่าตามขีดจำกัดของหุ่น (0.22 m/s, 2.84 rad/s) แล้ว publish และส่ง debug</li>
+<li><code style="white-space:nowrap">_set_mode()</code>: เมื่อเปลี่ยน mode จะ reset integral ของ PID กัน windup</li>
+<li><code style="white-space:nowrap">_on_odom()</code>: นับว่า EKF สดเฉพาะเมื่อ <strong>stamp เปลี่ยน</strong> เพราะ EKF ส่ง 50 Hz ตลอดแม้ sensor หยุดส่ง</li>
+<li><code style="white-space:nowrap">on_shutdown()</code>: ส่งคำสั่ง 0 สามครั้ง เพราะ TB3 จะทำตามคำสั่งล่าสุดไปเรื่อย ๆ</li>
+</ol>
+<p><strong>ความปลอดภัย (เพิ่มหลังรอบทำ map 1 ธ.ค.):</strong> ตอน WiFi ช้า 2–3 s PID แก้เกินจนหุ่นหมุน ±150° เอง จึงเพิ่ม 2 อย่าง:</p>
+<ul>
+<li><code style="white-space:nowrap">max_correction</code> 0.3 rad/s: จำกัดค่าที่ PID เติมได้</li>
+<li><code style="white-space:nowrap">feedback_timeout</code> 0.3 s: ถ้า EKF เก่ากว่านี้ให้เข้า PASS</li>
+</ul>
+<p>Nav2 ยังเป็นผู้ตัดสินว่าจะไปทางไหน PID แค่ลบความเบี้ยวของตัวหุ่นเอง
+แก้ gain ระหว่างรันได้: <code>ros2 param set /drive_controller rate_gains "[0.5, 1.0, 0.0]"</code></p>
 <hr />
 <h2>6. Navigation (Nav2)</h2>
 <ul>
@@ -337,6 +610,56 @@ Nav2 ยังเป็นผู้ตัดสินว่าจะไปทา
 </ol>
 <p><strong>ตัวชี้วัดใน summary.csv:</strong> <code style="white-space:nowrap">t_total</code> (เวลารวม), <code style="white-space:nowrap">t_straight</code> (เวลาในช่วงทางตรง), <code style="white-space:nowrap">max_abs_lat</code> (เบี่ยงข้างสูงสุด),
 <code style="white-space:nowrap">min_front</code> และ <code style="white-space:nowrap">min_all</code> (ระยะ LiDAR ใกล้สุดด้านหน้า/รอบตัว), <code style="white-space:nowrap">n_stops</code> (จำนวนครั้งที่หยุด), <code style="white-space:nowrap">recoveries</code>, <code style="white-space:nowrap">note</code> (หมายเหตุที่ผู้ทดลองพิมพ์)</p>
+<hr />
+<h3>7.1 <code style="white-space:nowrap">experiment/where_am_i.py</code></h3>
+<p><strong>หน้าที่:</strong> พิมพ์ตำแหน่งหุ่นบน map ทุก 1 s เป็น <code>[x, y, yaw_deg]</code> ซึ่ง copy ไปใส่ <code style="white-space:nowrap">config/experiment.yaml</code> ได้เลย (start, goal, seg_a, seg_b)</p>
+<ul>
+<li>ใช้ <code style="white-space:nowrap">tf2_ros.Buffer</code> + <code style="white-space:nowrap">TransformListener</code> แล้ว <code>lookup_transform('map', 'base_footprint')</code></li>
+<li>ถ้ายังไม่มี TF จะบอกให้ตรวจว่า AMCL ทำงานอยู่และตั้ง initial pose แล้วหรือยัง</li>
+<li>ใช้ตอนทำสนามใหม่: ขับหรือยกหุ่นไปวางที่จุดที่ต้องการ รอ AMCL นิ่ง แล้ว copy ค่า</li>
+</ul>
+<h3>7.2 <code style="white-space:nowrap">common/utils.py</code> (ฟังก์ชันใช้ร่วม ไม่ใช่ node)</h3>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>ฟังก์ชัน</th>
+<th>ทำอะไร</th>
+<th>ใช้ที่</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l"><code style="white-space:nowrap">wrap(a)</code></td>
+<td class="l">ห่อมุมให้อยู่ใน [−π, π)</td>
+<td class="l">EKF, PID HOLD</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">yaw_from_quat(q)</code> / <code style="white-space:nowrap">quat_from_yaw(y)</code></td>
+<td class="l">แปลง quaternion ↔ yaw (2D)</td>
+<td class="l">ทุก node ที่อ่าน pose</td>
+</tr>
+<tr>
+<td class="l"><code>clamp(x, lo, hi)</code></td>
+<td class="l">จำกัดค่า</td>
+<td class="l">PID, controller</td>
+</tr>
+<tr>
+<td class="l"><code>Pid(kp, ki, kd, out_limit, i_limit)</code></td>
+<td class="l">PID แบบ discrete: <code>u = kp·e + ki·∫e + kd·de/dt</code>; จำกัด integral (anti-windup) และ output</td>
+<td class="l">drive_controller</td>
+</tr>
+<tr>
+<td class="l"><code>spin_node(cls, keep_context)</code></td>
+<td class="l">สร้างและ spin node แล้วปิดอย่างเงียบเมื่อกด Ctrl+C; เรียก <code style="white-space:nowrap">on_shutdown()</code> ก่อนปิด</td>
+<td class="l">ทุก node</td>
+</tr>
+<tr>
+<td class="l"><code>init_rclpy_keep_context()</code></td>
+<td class="l">เปลี่ยน Ctrl+C เป็น exception โดยไม่ปิด context ทำให้ node ยังส่งคำสั่งหยุดหุ่นได้</td>
+<td class="l">node ที่สั่งหุ่น</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>8. เครื่องมือ (<code style="white-space:nowrap">tools/</code>)</h2>
 <table width="100%" border="1" cellpadding="3">
