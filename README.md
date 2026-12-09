@@ -250,8 +250,9 @@ cd ~/Perception_Final
 ### 1. ฝั่งหุ่น (ssh เข้า Raspberry Pi)
 ```bash
 ssh ubuntu@<ROBOT_IP>
-# นาฬิกา Pi ไม่มี RTC: ถ้า router ไม่มีเน็ต ให้ตั้งเวลาจากคอมก่อน (รันบนคอม)
-#   ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"
+# นาฬิกา Pi ไม่มี RTC: ถ้า check_robot.py บอกว่า topic ทุกตัวคลาด +N s ให้รันบนหุ่น
+#   sudo date -s "+N seconds"        (N จาก check_robot.py แล้วรีสตาร์ท bringup)
+# (ssh "sudo date -s @$(date +%s)" จากคอมจะคลาดเท่าเวลาที่พิมพ์รหัส: 9 ธ.ค. คลาด 6-23 s)
 export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
 ros2 launch turtlebot3_bringup robot.launch.py                 # terminal R1: LiDAR + มอเตอร์ + odom
 # terminal R2: กล้อง (เฉพาะ fusion)
@@ -385,4 +386,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.15-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.15-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.16-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.16-submit)

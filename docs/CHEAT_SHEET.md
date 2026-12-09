@@ -343,6 +343,14 @@ ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_fi
 - ขับหุ่นไปจุดเริ่ม/จุดหมายแล้วอ่านพิกัด: `ros2 run perception_final where_am_i` → แก้ `start`, `goal`, `seg_a`, `seg_b` ใน `config/experiment.yaml`
 - `MAP=~/Perception_Final/maps/exam_field.yaml STEPS="1 2" ~/Perception_Final/tools/run_fusion.sh`
 
+**ทดสอบหลบขวด LiDAR vs Fusion บน map ไหนก็ได้** (เป้าหมาย = ตรงไปข้างหน้า DIST m จากจุดที่หุ่นยืน ไม่ต้องหาพิกัด):
+```bash
+MAP=~/Perception_Final/maps/big_room.yaml ~/Perception_Final/tools/bottle_test.sh
+# ตัวเลือก: N=3 DIST=2.5 BOTTLE_AT=1.2 BOTTLE_LAT=0 MODES="lidar fusion"
+```
+สคริปต์: เช็คหุ่น → เปิด Nav2 (+fusion) → ให้กด 2D Pose Estimate ครั้งแรก (จำจุดเริ่มไว้ใช้ทั้งสองโหมด) → วางขวด →
+Enter ทีละรอบ (พิมพ์ `hit` ในหมายเหตุถ้าชน) → จบแล้วพิมพ์ตาราง avoided / hit / เวลา / ระยะห่างขวด (`bottle_report.py`)
+
 ## 17. รันแยกทีละ node (โชว์ทีละส่วน)
 
 ตั้ง `C=~/Perception_Final/ws/src/perception_final/config` ก่อน ทุกคำสั่งทดสอบแล้วว่ารันแยกได้

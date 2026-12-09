@@ -76,11 +76,15 @@ def main():
         print(f'{topic:22s}  {rate:5.1f} Hz  delay median {med:+.2f} s  max {delays[-1]:+.2f} s  '
               f'{"OK" if good else "BAD"}')
     meds = [sorted(d for _, d in v)[len(v) // 2] for v in data.values() if v]
-    if meds and min(abs(m) for m in meds) > 5.0:
+    if meds and min(abs(m) for m in meds) > 1.0:
         off = min(meds, key=abs)
-        print(f'!! every topic is {off:+.0f} s ({off / 86400:+.2f} days) off: this is the ROBOT CLOCK, '
+        # every topic late by the same amount = the robot clock is behind (or ahead) of the PC
+        print(f'!! every topic is {off:+.1f} s ({off / 86400:+.2f} days) off: this is the ROBOT CLOCK, '
               f'not WiFi. The Pi has no RTC; without internet/NTP it keeps an old time.\n'
-              f'   fix (PC terminal):  ssh -t ubuntu@<ROBOT_IP> "sudo date -s @$(date +%s)"   then restart bringup')
+              f'   fix (in a terminal ON THE ROBOT):  sudo date -s "{round(off):+d} seconds"   '
+              f'then restart bringup + camera and run this check again\n'
+              f'   (not ssh "sudo date -s @$(date +%s)": the PC time is taken BEFORE you type the passwords,\n'
+              f'    so the robot ends up behind by the typing time)')
     if state:
         good = state['torque']
         ok &= good
