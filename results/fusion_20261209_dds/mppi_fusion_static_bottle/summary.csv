@@ -1,0 +1,2 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_fusion,static_bottle,2026-12-09 15:50:57,SUCCEEDED,61.68,40.6,5.003,0.195,0.074,,0.146,0.122,3,7,0.137,2 ขวดรหว่างทาง

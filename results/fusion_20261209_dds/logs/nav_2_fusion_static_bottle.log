@@ -1,0 +1,962 @@
+[INFO] [launch]: All log files can be found below /home/art/.ros/log/2026-12-09-15-49-09-272037-art-HP-13743
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [navigation] controller=MPPI map=/home/art/Perception_Final/maps/l_field.yaml global_obstacles=True use_pid=True relay=True fusion=True -> Nav2 output /cmd_vel_auto
+[INFO] [robot_relay-1]: process started with pid [13762]
+[INFO] [scan_fix_node-2]: process started with pid [13764]
+[INFO] [map_server-3]: process started with pid [13766]
+[INFO] [amcl-4]: process started with pid [13768]
+[INFO] [lifecycle_manager-5]: process started with pid [13770]
+[INFO] [ekf_node-6]: process started with pid [13772]
+[INFO] [drive_controller-7]: process started with pid [13774]
+[INFO] [controller_server-8]: process started with pid [13776]
+[INFO] [smoother_server-9]: process started with pid [13778]
+[INFO] [planner_server-10]: process started with pid [13780]
+[INFO] [behavior_server-11]: process started with pid [13784]
+[INFO] [bt_navigator-12]: process started with pid [13797]
+[INFO] [waypoint_follower-13]: process started with pid [13799]
+[INFO] [velocity_smoother-14]: process started with pid [13802]
+[INFO] [lifecycle_manager-15]: process started with pid [13804]
+[INFO] [fusion_view_node-16]: process started with pid [13808]
+[INFO] [image_rotate_node-17]: process started with pid [13814]
+[INFO] [yolo_tracker_node-18]: process started with pid [13824]
+[INFO] [fusion_node-19]: process started with pid [13832]
+[INFO] [static_transform_publisher-20]: process started with pid [13834]
+[INFO] [static_transform_publisher-21]: process started with pid [13867]
+[INFO] [rviz2-22]: process started with pid [13914]
+[lifecycle_manager-5] [INFO] [1796806149.486479114] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-5] [INFO] [1796806149.496356836] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-3] [INFO] [1796806149.640080904] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1796806149.640240676] [map_server]: Creating
+[planner_server-10] [INFO] [1796806149.647542237] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796806149.656204610] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796806149.657051446] [amcl]: Creating
+[lifecycle_manager-5] [INFO] [1796806149.677366176] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796806149.677446083] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[lifecycle_manager-15] [INFO] [1796806149.678596232] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-15] [INFO] [1796806149.690339294] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-3] [INFO] [1796806149.693126995] [map_server]: Configuring
+[map_server-3] [INFO] [1796806149.693215187] [map_io]: Loading yaml file: /home/art/Perception_Final/maps/l_field.yaml
+[map_server-3] [INFO] [1796806149.693640111] [map_io]: resolution: 0.025
+[map_server-3] [INFO] [1796806149.693666717] [map_io]: origin[0]: -0.2826
+[map_server-3] [INFO] [1796806149.693684484] [map_io]: origin[1]: -3.3581
+[map_server-3] [INFO] [1796806149.693701243] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1796806149.693718341] [map_io]: free_thresh: 0.25
+[map_server-3] [INFO] [1796806149.693735900] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1796806149.693753802] [map_io]: mode: trinary
+[map_server-3] [INFO] [1796806149.693766146] [map_io]: negate: 0
+[map_server-3] [INFO] [1796806149.694089511] [map_io]: Loading image_file: /home/art/Perception_Final/maps/l_field.pgm
+[planner_server-10] [INFO] [1796806149.699223451] [planner_server]: Creating
+[waypoint_follower-13] [INFO] [1796806149.714887119] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796806149.715997630] [waypoint_follower]: Creating
+[map_server-3] [INFO] [1796806149.720953286] [map_io]: Read map /home/art/Perception_Final/maps/l_field.pgm: 222 X 153 map @ 0.025 m/cell
+[behavior_server-11] [INFO] [1796806149.731248612] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-9] [INFO] [1796806149.740388292] [smoother_server]: 
+[smoother_server-9] 	smoother_server lifecycle node launched. 
+[smoother_server-9] 	Waiting on external lifecycle transitions to activate
+[smoother_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-9] [INFO] [1796806149.759916204] [smoother_server]: Creating smoother server
+[bt_navigator-12] [INFO] [1796806149.773499271] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796806149.773661830] [bt_navigator]: Creating
+[static_transform_publisher-21] [INFO] [1796806149.798699261] [tf_camera_optical]: Spinning until stopped - publishing transform
+[static_transform_publisher-21] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-21] rotation: ('-0.500000', '0.500000', '-0.500000', '0.500000')
+[static_transform_publisher-21] from 'camera_link' to 'camera_optical_frame'
+[controller_server-8] [INFO] [1796806149.802573502] [controller_server]: 
+[controller_server-8] 	controller_server lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796806149.808200777] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1796806149.816840898] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[planner_server-10] [INFO] [1796806149.819522269] [global_costmap.global_costmap]: Creating Costmap
+[amcl-4] [INFO] [1796806149.820494065] [amcl]: Configuring
+[amcl-4] [INFO] [1796806149.820627377] [amcl]: initTransforms
+[static_transform_publisher-20] [INFO] [1796806149.837367065] [tf_camera_mount]: Spinning until stopped - publishing transform
+[static_transform_publisher-20] translation: ('0.068000', '0.040000', '0.120000')
+[static_transform_publisher-20] rotation: ('-0.062210', '0.018774', '-0.011848', '0.997816')
+[static_transform_publisher-20] from 'base_footprint' to 'camera_link'
+[controller_server-8] [INFO] [1796806149.855254530] [controller_server]: Creating controller server
+[velocity_smoother-14] [INFO] [1796806149.893652623] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796806149.930311283] [amcl]: initPubSub
+[amcl-4] [INFO] [1796806150.006806082] [amcl]: Subscribed to map topic.
+[lifecycle_manager-5] [INFO] [1796806150.050440427] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-3] [INFO] [1796806150.052379124] [map_server]: Activating
+[map_server-3] [INFO] [1796806150.052640553] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1796806150.091032118] [amcl]: Received a 222 X 153 map @ 0.025 m/pix
+[controller_server-8] [INFO] [1796806150.144902208] [local_costmap.local_costmap]: 
+[controller_server-8] 	local_costmap lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796806150.146041796] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1796806150.179499601] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796806150.179563126] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-4] [INFO] [1796806150.186159365] [amcl]: Activating
+[amcl-4] [INFO] [1796806150.186223550] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806150.344804268] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-15] [INFO] [1796806150.344873555] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-8] [INFO] [1796806150.346630768] [controller_server]: Configuring controller interface
+[controller_server-8] [INFO] [1796806150.346982779] [controller_server]: getting goal checker plugins..
+[controller_server-8] [INFO] [1796806150.347105935] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-8] [INFO] [1796806150.347155793] [local_costmap.local_costmap]: Configuring
+[controller_server-8] [INFO] [1796806150.370801383] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[lifecycle_manager-5] [INFO] [1796806150.381627367] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-5] [INFO] [1796806150.381689180] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796806150.381710987] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-8] [INFO] [1796806150.387957022] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-8] [INFO] [1796806150.404174364] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-8] [INFO] [1796806150.404244377] [local_costmap.local_costmap]: Using plugin "fusion_layer"
+[controller_server-8] [INFO] [1796806150.404862344] [local_costmap.local_costmap]: Subscribed to Topics: fusion
+[controller_server-8] [INFO] [1796806150.414258453] [local_costmap.local_costmap]: Initialized plugin "fusion_layer"
+[controller_server-8] [INFO] [1796806150.414327735] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-8] [INFO] [1796806150.415232538] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-8] [INFO] [1796806150.480301024] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-8] [INFO] [1796806150.485819721] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-8] [INFO] [1796806150.491949074] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-8] [INFO] [1796806150.498416942] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-8] [INFO] [1796806150.518620666] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-8] [INFO] [1796806150.528457102] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-8] [INFO] [1796806150.528550810] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-8] [INFO] [1796806150.529344416] [controller_server]: ObstaclesCritic instantiated with 1 power and 10.000000 / 0.500000 weights. Critic will collision check based on circular cost.
+[controller_server-8] [INFO] [1796806150.529388179] [controller_server]: Critic loaded : mppi::critics::ObstaclesCritic
+[controller_server-8] [INFO] [1796806150.529725986] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796806150.529759897] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-8] [INFO] [1796806150.530046852] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-8] [INFO] [1796806150.530076634] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-8] [INFO] [1796806150.530722383] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-8] [INFO] [1796806150.530761554] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-8] [INFO] [1796806150.531215800] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-8] [INFO] [1796806150.539041168] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing not allowed.
+[controller_server-8] [INFO] [1796806150.539097923] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-8] [INFO] [1796806150.539472005] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796806150.539503979] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-8] [INFO] [1796806150.576907664] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806150.592200551] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796806150.592241182] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-15] [INFO] [1796806150.652966866] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796806150.654862254] [smoother_server]: Configuring smoother server
+[smoother_server-9] [INFO] [1796806150.739581498] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-9] [INFO] [1796806150.755115914] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-15] [INFO] [1796806150.826008535] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1796806150.827098157] [planner_server]: Configuring
+[planner_server-10] [INFO] [1796806150.827164228] [global_costmap.global_costmap]: Configuring
+[planner_server-10] [INFO] [1796806150.952411399] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-10] [INFO] [1796806151.027074441] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1796806151.056131931] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1796806151.056188172] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796806151.097237483] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-10] [INFO] [1796806151.218710032] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796806151.218769483] [global_costmap.global_costmap]: Using plugin "fusion_layer"
+[planner_server-10] [INFO] [1796806151.227342763] [global_costmap.global_costmap]: Subscribed to Topics: fusion
+[planner_server-10] [INFO] [1796806151.308501192] [global_costmap.global_costmap]: Initialized plugin "fusion_layer"
+[planner_server-10] [INFO] [1796806151.308564024] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1796806151.332150746] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[scan_fix_node-2] [INFO] [1796806151.407717257] [scan_fix_node]: /scan -> /scan_fixed  yaw offset +1.80 deg
+[rviz2-22] [INFO] [1796806151.447696880] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-22] [INFO] [1796806151.447937508] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-22] [INFO] [1796806151.616050914] [rviz2]: Stereo is NOT SUPPORTED
+[planner_server-10] [INFO] [1796806151.639259927] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-10] [INFO] [1796806151.639331127] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796806151.640560407] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 222 X 153 at 0.025000 m/pix
+[planner_server-10] [INFO] [1796806151.658537391] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-15] [INFO] [1796806151.752494115] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796806151.753665453] [behavior_server]: Configuring
+[drive_controller-7] [INFO] [1796806151.796775702] [drive_controller]: /cmd_vel_manual | /cmd_vel_auto -> /cmd_vel  correction=ON heading=[2.0, 0.5, 0.0] rate=[0.5, 1.0, 0.0]
+[behavior_server-11] [INFO] [1796806151.809539378] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-11] [INFO] [1796806151.812624710] [behavior_server]: Configuring spin
+[robot_relay-1] [INFO] [1796806151.813579348] [robot_relay]: relay /odom->/odom_pc, /tf->/tf_pc, /tf_static->/tf_static_pc
+[behavior_server-11] [INFO] [1796806151.892679173] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-11] [INFO] [1796806151.898186268] [behavior_server]: Configuring backup
+[ekf_node-6] [INFO] [1796806151.911532088] [ekf_node]: EKF: /odom + /imu -> /ekf/odom
+[behavior_server-11] [INFO] [1796806152.081140198] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-11] [INFO] [1796806152.087028008] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796806152.455392078] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-11] [INFO] [1796806152.463202541] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1796806152.654304139] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-11] [INFO] [1796806152.662502581] [behavior_server]: Configuring wait
+[image_rotate_node-17] [INFO] [1796806152.675387092] [image_rotate_node]: /image_raw/compressed -> rotate 90° CW -> /camera/image_raw
+[fusion_view_node-16] [INFO] [1796806152.697666591] [fusion_view_node]: fusion_view: drawing floor lines, LiDAR points, YOLO boxes; window=False
+[lifecycle_manager-15] [INFO] [1796806152.705568757] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796806152.705975750] [bt_navigator]: Configuring
+[amcl-4] [WARN] [1796806152.800534353] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[lifecycle_manager-15] [INFO] [1796806153.032233652] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796806153.032844274] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796806153.131219828] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-15] [INFO] [1796806153.139316504] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796806153.139994775] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-15] [INFO] [1796806153.202502416] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-8] [INFO] [1796806153.206779732] [controller_server]: Activating
+[controller_server-8] [INFO] [1796806153.206841695] [local_costmap.local_costmap]: Activating
+[controller_server-8] [INFO] [1796806153.206867005] [local_costmap.local_costmap]: Checking transform
+[controller_server-8] [INFO] [1796806153.206900393] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[fusion_node-19] [INFO] [1796806153.207653060] [fusion_node]: fusion: /detections + /scan_fixed -> /fusion/scan  camera at (0.068, 0.04, 0.12) m, pitch 2.1 deg, classes ['bottle', 'person', 'cup', 'chair', 'backpack', 'suitcase']
+[rviz2-22] [INFO] [1796806153.536815925] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[rviz2-22] [ERROR] [1796806153.540884454] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-22] active samplers with a different type refer to the same texture image unit
+[rviz2-22] [INFO] [1796806153.586525464] [rviz2]: Stereo is NOT SUPPORTED
+[controller_server-8] [INFO] [1796806153.706968168] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806154.206959025] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806154.248676707] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806153.244 for reason 'discarding message because the queue is full'
+[image_rotate_node-17] [WARN] [1796806154.561775800] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806154.706951664] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806155.206917533] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806155.506494153] [yolo_tracker_node]: yolo_tracker_node ready: source=topic /camera/image_raw (+ /camera/camera_info) model=/home/art/Perception_Week10/detector_test/yolov8n.pt device=0 track=True (bytetrack.yaml) conf=0.35 classes=['bottle', 'person', 'cup', 'chair', 'backpack', 'suitcase']
+[controller_server-8] [INFO] [1796806155.706990903] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806156.207100038] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806156.559891126] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806156.707855601] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806156.755214790] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806155.740 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806157.207339841] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806157.706972788] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806158.209462567] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806158.560711515] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806158.707022679] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806159.207118788] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806159.380310754] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806158.340 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806159.706986088] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806160.207001392] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806160.564861555] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806160.707092431] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806161.207071737] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806161.706951096] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806161.978298245] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806160.940 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806162.207048314] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806162.560379806] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806162.706996158] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806163.209455408] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806163.706961069] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806164.206985978] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806164.544423245] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806163.543 for reason 'discarding message because the queue is full'
+[image_rotate_node-17] [WARN] [1796806164.562185019] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806164.707027076] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806165.208469185] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806165.706962031] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806166.207046520] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806166.562440700] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806166.707019253] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806167.044942347] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806166.042 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806167.208325406] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806167.706963047] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806168.207592169] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806168.561271275] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806168.706909437] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806169.207146205] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806169.572945082] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806168.542 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806169.707554202] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806170.207087252] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806170.561477789] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806170.707133774] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806171.206963816] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806171.706952649] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806172.164637952] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806171.141 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806172.208010478] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806172.563398624] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806172.706968037] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806173.214063367] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806173.706988436] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806174.206995038] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [WARN] [1796806174.560830132] [image_rotate_node]: No compressed frames received yet
+[controller_server-8] [INFO] [1796806174.706959745] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806174.760220767] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806173.741 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806175.207088669] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806175.686792134] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796806173.228 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796806175.707063329] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806176.206957957] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [INFO] [1796806176.560266371] [image_rotate_node]: 9.0 FPS in, stamp age 418 ms
+[controller_server-8] [INFO] [1796806176.706960052] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806177.206956068] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806177.288625961] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796806174.318 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806177.707028689] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806178.206994419] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806178.272367448] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796806176.656 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[yolo_tracker_node-18] [INFO] [1796806178.305536148] [yolo_tracker_node]: 0.0 FPS, 1 det: #1 bottle
+[image_rotate_node-17] [INFO] [1796806178.560211619] [image_rotate_node]: 4.5 FPS in, stamp age 409 ms
+[controller_server-8] [INFO] [1796806178.708257163] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806179.206956385] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806179.707020028] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806179.863179856] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806178.842 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806180.207017230] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [INFO] [1796806180.561038602] [image_rotate_node]: 13.0 FPS in, stamp age 536 ms
+[controller_server-8] [INFO] [1796806180.706954261] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806180.835542000] [yolo_tracker_node]: 12.2 FPS, 1 det: #1 bottle
+[amcl-4] [INFO] [1796806180.965522261] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796806179.449 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796806181.207170612] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806181.706963112] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806182.206953690] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806182.473607584] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806181.441 for reason 'discarding message because the queue is full'
+[image_rotate_node-17] [INFO] [1796806182.563629390] [image_rotate_node]: 13.5 FPS in, stamp age 191 ms
+[controller_server-8] [INFO] [1796806182.706973778] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806182.837297168] [yolo_tracker_node]: 13.8 FPS, 1 det: #1 bottle
+[controller_server-8] [INFO] [1796806183.206961797] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806183.638016111] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796806182.280 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796806183.706952927] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-8] [INFO] [1796806184.206956083] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[image_rotate_node-17] [INFO] [1796806184.561136085] [image_rotate_node]: 6.5 FPS in, stamp age 832 ms
+[controller_server-8] [INFO] [1796806184.706954923] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806185.039003176] [yolo_tracker_node]: 11.5 FPS, 1 det: #1 bottle
+[rviz2-22] [INFO] [1796806185.064949224] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806184.058 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806185.206965448] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806185.374530214] [amcl]: createLaserObject
+[amcl-4] [WARN] [1796806185.448797335] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[controller_server-8] [INFO] [1796806185.707193658] [local_costmap.local_costmap]: start
+[controller_server-8] [WARN] [1796806185.820525171] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-8] [INFO] [1796806185.833649266] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806185.835050708] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796806185.835101892] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806185.951518871] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796806185.951595015] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796806185.958312652] [smoother_server]: Activating
+[smoother_server-9] [INFO] [1796806185.958377948] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806186.079253396] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796806186.079301177] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1796806186.079650942] [planner_server]: Activating
+[planner_server-10] [INFO] [1796806186.079692809] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1796806186.079708969] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1796806186.079733265] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806186.176837552] [amcl]: Message Filter dropping message: frame 'base_scan' at time 1796806184.467 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[image_rotate_node-17] [INFO] [1796806186.564214626] [image_rotate_node]: 12.0 FPS in, stamp age 124 ms
+[planner_server-10] [INFO] [1796806186.579805647] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806186.828975309] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806185.418 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796806187.079854553] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806187.526807855] [yolo_tracker_node]: 12.6 FPS, 0 det: 
+[planner_server-10] [INFO] [1796806187.579789675] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806187.596691270] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796806184.467 for reason 'discarding message because the queue is full'
+[amcl-4] [WARN] [1796806187.702973247] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-10] [INFO] [1796806188.079796086] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806188.237356932] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806185.808 for reason 'discarding message because the queue is full'
+[image_rotate_node-17] [INFO] [1796806188.561167531] [image_rotate_node]: 21.6 FPS in, stamp age 105 ms
+[planner_server-10] [INFO] [1796806188.579804722] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-10] [INFO] [1796806189.080067720] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806189.420864938] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806188.065 for reason 'discarding message because the queue is full'
+[yolo_tracker_node-18] [INFO] [1796806189.563317982] [yolo_tracker_node]: 17.9 FPS, 1 det: #1 bottle
+[planner_server-10] [INFO] [1796806189.580198628] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [WARN] [1796806189.796527856] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-10] [INFO] [1796806190.080007552] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806190.156754401] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806189.143 for reason 'discarding message because the queue is full'
+[image_rotate_node-17] [INFO] [1796806190.563208675] [image_rotate_node]: 31.5 FPS in, stamp age 7 ms
+[planner_server-10] [INFO] [1796806190.579803447] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-22] [INFO] [1796806190.924641726] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806188.408 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796806191.079813452] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-10] [INFO] [1796806191.579796822] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[yolo_tracker_node-18] [INFO] [1796806191.608506790] [yolo_tracker_node]: 24.3 FPS, 1 det: #1 bottle
+[amcl-4] [WARN] [1796806191.905495664] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[rviz2-22] [INFO] [1796806192.045186882] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806190.957 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796806192.079793734] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796806192.086170488] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806192.086335064] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796806192.086248 but the latest data is at time 1796806192.057342, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806192.086372237] [amcl]: Setting pose (1796806192.086372): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796806192.385414957] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806192.385532792] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the past.  Requested time 1796806192.385474 but the earliest data is at time 1796806193.090750, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806192.385572816] [amcl]: Setting pose (1796806192.385573): 0.000 0.000 0.000
+[image_rotate_node-17] [INFO] [1796806192.560581322] [image_rotate_node]: 30.1 FPS in, stamp age 5 ms
+[planner_server-10] [INFO] [1796806192.579865205] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796806192.557327 but the earliest data is at time 1796806193.090750, when looking up transform from frame [base_link] to frame [map]
+[amcl-4] [INFO] [1796806192.689753133] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806192.690117056] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the past.  Requested time 1796806192.689953 but the earliest data is at time 1796806193.090750, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806192.690169360] [amcl]: Setting pose (1796806192.690169): 0.000 0.000 0.000
+[rviz2-22] [INFO] [1796806192.716165578] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 1796806190.688 for reason 'discarding message because the queue is full'
+[planner_server-10] [INFO] [1796806193.079927554] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1796806193.057362 but the earliest data is at time 1796806193.090750, when looking up transform from frame [base_link] to frame [map]
+[rviz2-22] [ERROR] [1796806193.125587216] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1796806193.293609 but the latest data is at time 1796806193.107183, when looking up transform from frame [base_scan] to frame [map]
+[rviz2-22] [INFO] [1796806193.138765001] [rviz2]: Trying to create a map of size 120 x 120 using 1 swatches
+[planner_server-10] [INFO] [1796806193.580939843] [global_costmap.global_costmap]: start
+[yolo_tracker_node-18] [INFO] [1796806193.623175454] [yolo_tracker_node]: 26.2 FPS, 1 det: #1 bottle
+[planner_server-10] [INFO] [1796806194.097271914] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[rviz2-22] [INFO] [1796806194.098014881] [rviz2]: Trying to create a map of size 222 x 153 using 1 swatches
+[planner_server-10] [INFO] [1796806194.107425245] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806194.234707003] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796806194.234766976] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796806194.239160394] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1796806194.239210497] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796806194.239231895] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796806194.239248326] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796806194.239264414] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1796806194.239278291] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796806194.239296716] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806194.375958516] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-15] [INFO] [1796806194.376023356] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796806194.376578888] [bt_navigator]: Activating
+[image_rotate_node-17] [INFO] [1796806194.561589132] [image_rotate_node]: 29.5 FPS in, stamp age 16 ms
+[bt_navigator-12] [INFO] [1796806195.016625243] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806195.136735256] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-15] [INFO] [1796806195.136875395] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796806195.137472989] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796806195.137590581] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806195.257658244] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-15] [INFO] [1796806195.257723006] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796806195.258219568] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796806195.258299420] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1796806195.384989054] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-15] [INFO] [1796806195.387240735] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-15] [INFO] [1796806195.387282101] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-12] [INFO] [1796806195.535224303] [bt_navigator]: Begin navigating from current location (0.00, -0.00) to (2.68, -2.75)
+[controller_server-8] [INFO] [1796806195.556639027] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796806195.556724188] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[rviz2-22] [INFO] [1796806195.565019617] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806192.241 for reason 'discarding message because the queue is full'
+[controller_server-8] [INFO] [1796806195.569040231] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796806195.629445406] [drive_controller]: mode -> RATE
+[drive_controller-7] [WARN] [1796806195.708865046] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806195.709756538] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796806196.389177619] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806196.390015189] [yolo_tracker_node]: 21.8 FPS, 1 det: #1 bottle
+[controller_server-8] [WARN] [1796806196.419551154] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.480161107] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.529224775] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806196.561229171] [image_rotate_node]: 25.0 FPS in, stamp age 37 ms
+[controller_server-8] [WARN] [1796806196.582451338] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.643280058] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806196.643351980] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806196.698454111] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.741003722] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.778940597] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.822861447] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806196.863737646] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.063306417] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.115955021] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.169309350] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.221077223] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.269602268] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806197.657627488] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806197.657700144] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806198.414472343] [yolo_tracker_node]: 29.5 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806198.509202263] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806198.558537580] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806198.560039641] [image_rotate_node]: 30.5 FPS in, stamp age -3 ms
+[controller_server-8] [INFO] [1796806198.656997475] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796806199.708046832] [controller_server]: Passing new path to controller.
+[rviz2-22] [INFO] [1796806199.967543057] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806190.910 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[yolo_tracker_node-18] [INFO] [1796806200.416554182] [yolo_tracker_node]: 30.2 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806200.560452856] [image_rotate_node]: 30.0 FPS in, stamp age -1 ms
+[controller_server-8] [INFO] [1796806200.706990656] [controller_server]: Passing new path to controller.
+[rviz2-22] [INFO] [1796806201.358857437] [rviz2]: Message Filter dropping message: frame 'odom' at time 1796806192.257 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-8] [INFO] [1796806201.758866937] [controller_server]: Passing new path to controller.
+[rviz2-22] [INFO] [1796806202.351055001] [rviz2]: Message Filter dropping message: frame 'base_link' at time 1796806192.341 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[yolo_tracker_node-18] [INFO] [1796806202.450262222] [yolo_tracker_node]: 30.0 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806202.560081013] [image_rotate_node]: 30.0 FPS in, stamp age -3 ms
+[controller_server-8] [INFO] [1796806202.807017021] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806203.657606475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806203.707302160] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806203.806992822] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806203.857555227] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806203.908813404] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806203.958351966] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806204.009396121] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806204.059427390] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806204.111897316] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806204.159532788] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806204.560108162] [image_rotate_node]: 26.0 FPS in, stamp age -4 ms
+[drive_controller-7] [WARN] [1796806204.568827984] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806204.569366111] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796806204.856992044] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796806205.209048057] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806205.238921159] [yolo_tracker_node]: 27.0 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806205.261916189] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.362376646] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.414906327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.470809451] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.523086636] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.578470907] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.609012923] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.809041227] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.862086910] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806205.862166740] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806205.914680625] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806205.967492560] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.018145845] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.070246344] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.121858432] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.175101591] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.225582777] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.278396020] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.328780343] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.383679838] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.435006332] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.487164118] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.538642756] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806206.563458986] [image_rotate_node]: 27.0 FPS in, stamp age 31 ms
+[controller_server-8] [WARN] [1796806206.580656078] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806206.611483881] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806206.907020226] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806207.249405029] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806207.906993571] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806208.560117909] [image_rotate_node]: 30.6 FPS in, stamp age -6 ms
+[controller_server-8] [INFO] [1796806208.957004650] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806209.283190135] [yolo_tracker_node]: 30.1 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806210.006995508] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806210.560305786] [image_rotate_node]: 29.5 FPS in, stamp age -7 ms
+[controller_server-8] [INFO] [1796806211.006995512] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806211.108749439] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806211.283412021] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806211.360013138] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.409646550] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.459852183] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.510420268] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.562921557] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.612396904] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.662117794] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.711113627] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.762595333] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.815033616] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.864850536] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806211.913592863] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806212.056998625] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806212.261599685] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806212.311314680] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806212.561264881] [image_rotate_node]: 30.5 FPS in, stamp age -8 ms
+[controller_server-8] [INFO] [1796806213.057012886] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796806213.409160463] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806213.410002394] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796806214.049236453] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806214.078286576] [yolo_tracker_node]: 27.3 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806214.110565121] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806214.113873537] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806214.560191642] [image_rotate_node]: 24.5 FPS in, stamp age -8 ms
+[controller_server-8] [INFO] [1796806215.157572255] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806215.460023316] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806215.512762878] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806216.092456310] [yolo_tracker_node]: 29.9 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806216.157117633] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806216.407785700] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.458156799] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.509567261] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.562901197] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806216.564708719] [image_rotate_node]: 31.0 FPS in, stamp age -8 ms
+[controller_server-8] [WARN] [1796806216.620165170] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.670762361] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.720931183] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.773873259] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.827367829] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.879060241] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.928819197] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806216.979771471] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806217.030641386] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806217.083840110] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806217.111795651] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806217.208193735] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796806217.524983396] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806217.538267375] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796806217.538417828] [controller_server]: Optimizer fail to compute path
+[controller_server-8] [WARN] [1796806217.538541182] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796806217.555731419] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796806217.557614015] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796806217.664973164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796806217.668895221] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796806217.708997522] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806218.118231724] [yolo_tracker_node]: 30.9 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806218.215059585] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806218.561363650] [image_rotate_node]: 30.1 FPS in, stamp age -9 ms
+[controller_server-8] [INFO] [1796806219.128808490] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806219.140469595] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796806219.140573078] [controller_server]: Optimizer fail to compute path
+[controller_server-8] [WARN] [1796806219.140701036] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796806219.156514145] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796806219.156889713] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[drive_controller-7] [INFO] [1796806219.269064427] [drive_controller]: mode -> STOP
+[planner_server-10] [WARN] [1796806219.588489181] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.3209 Hz
+[controller_server-8] [INFO] [1796806219.605951309] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796806219.669054503] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796806219.909012776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806219.956860635] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806220.006230592] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806220.152442728] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806220.322654906] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806220.333349363] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796806220.333455439] [controller_server]: Optimizer fail to compute path
+[controller_server-8] [WARN] [1796806220.333579386] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796806220.346272164] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796806220.347537223] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796806220.408665495] [drive_controller]: mode -> STOP
+[controller_server-8] [WARN] [1796806220.442167961] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796806220.468948521] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796806220.471405531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806220.498118205] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806220.560302260] [image_rotate_node]: 29.5 FPS in, stamp age -8 ms
+[controller_server-8] [WARN] [1796806220.597652998] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806220.648790631] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796806221.697693898] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796806222.269169796] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806222.270013451] [drive_controller]: mode -> PASS
+[image_rotate_node-17] [INFO] [1796806222.560155343] [image_rotate_node]: 21.5 FPS in, stamp age -9 ms
+[controller_server-8] [INFO] [1796806222.697702741] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796806222.911338297] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806222.934641182] [yolo_tracker_node]: 27.1 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806222.960513468] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806223.017221278] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806223.747683565] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806224.561165400] [image_rotate_node]: 33.0 FPS in, stamp age -11 ms
+[controller_server-8] [INFO] [1796806224.797692011] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806224.952684484] [yolo_tracker_node]: 30.0 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806225.765843090] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806225.781173013] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796806225.781254242] [controller_server]: Optimizer fail to compute path
+[controller_server-8] [WARN] [1796806225.781340317] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796806225.787140390] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796806225.803697207] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796806225.819637676] [controller_server]: Optimizer reset
+[controller_server-8] [ERROR] [1796806225.819747589] [controller_server]: Optimizer fail to compute path
+[controller_server-8] [WARN] [1796806225.819836812] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796806225.836154013] [behavior_server]: Running spin
+[behavior_server-11] [INFO] [1796806225.836340997] [behavior_server]: Turning 1.57 for spin behavior.
+[drive_controller-7] [INFO] [1796806225.909556396] [drive_controller]: mode -> STOP
+[behavior_server-11] [WARN] [1796806225.936674394] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-11] [WARN] [1796806225.936713293] [behavior_server]: spin failed
+[behavior_server-11] [WARN] [1796806225.936731020] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796806225.965902491] [behavior_server]: Running wait
+[image_rotate_node-17] [INFO] [1796806226.561922053] [image_rotate_node]: 30.0 FPS in, stamp age -11 ms
+[yolo_tracker_node-18] [INFO] [1796806226.953454331] [yolo_tracker_node]: 30.3 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806228.560777930] [image_rotate_node]: 30.0 FPS in, stamp age -13 ms
+[yolo_tracker_node-18] [INFO] [1796806228.956043633] [yolo_tracker_node]: 30.1 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806230.560018888] [image_rotate_node]: 30.0 FPS in, stamp age -13 ms
+[behavior_server-11] [INFO] [1796806230.966341990] [behavior_server]: wait completed successfully
+[controller_server-8] [INFO] [1796806231.015863685] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796806231.020072187] [controller_server]: Optimizer reset
+[drive_controller-7] [INFO] [1796806231.048408874] [drive_controller]: mode -> RATE
+[drive_controller-7] [WARN] [1796806231.148534186] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806231.149069433] [drive_controller]: mode -> PASS
+[drive_controller-7] [INFO] [1796806231.770458725] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806231.807962640] [yolo_tracker_node]: 27.5 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806232.066024793] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806232.560062864] [image_rotate_node]: 21.5 FPS in, stamp age -14 ms
+[controller_server-8] [INFO] [1796806233.116028994] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806233.572027264] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.625072901] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.678266954] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.731206863] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.786636517] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806233.821470015] [yolo_tracker_node]: 31.2 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806233.839643825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.893479515] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806233.946471312] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806234.001386623] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806234.055753238] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806234.085520230] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806234.117808257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806234.117858294] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806234.559855580] [image_rotate_node]: 30.0 FPS in, stamp age -15 ms
+[controller_server-8] [INFO] [1796806235.166035060] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806235.822368074] [yolo_tracker_node]: 30.2 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806236.166023038] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806236.560066859] [image_rotate_node]: 30.0 FPS in, stamp age -12 ms
+[controller_server-8] [WARN] [1796806236.569334983] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806237.216140742] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806237.863590775] [yolo_tracker_node]: 29.8 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806238.266477174] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806238.559811826] [image_rotate_node]: 30.0 FPS in, stamp age -16 ms
+[controller_server-8] [INFO] [1796806239.267101076] [controller_server]: Passing new path to controller.
+[drive_controller-7] [WARN] [1796806240.008648745] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806240.009185348] [drive_controller]: mode -> PASS
+[controller_server-8] [INFO] [1796806240.266020070] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806240.560042074] [image_rotate_node]: 17.5 FPS in, stamp age -16 ms
+[drive_controller-7] [INFO] [1796806240.648874787] [drive_controller]: mode -> RATE
+[yolo_tracker_node-18] [INFO] [1796806240.657830823] [yolo_tracker_node]: 27.4 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806241.070574070] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806241.117552372] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806241.177359258] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806241.278286282] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806241.324599397] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806241.325314787] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796806242.366023537] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806242.560173518] [image_rotate_node]: 36.5 FPS in, stamp age -18 ms
+[yolo_tracker_node-18] [INFO] [1796806242.692166045] [yolo_tracker_node]: 30.9 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806242.916619647] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806242.972237593] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.023294432] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.118099435] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.169414393] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.219745609] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.272001358] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.325163690] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806243.377723835] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806243.377804267] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806243.428263294] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796806244.408879972] [drive_controller]: mode -> STOP
+[controller_server-8] [INFO] [1796806244.416027117] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796806244.548906478] [drive_controller]: mode -> RATE
+[image_rotate_node-17] [INFO] [1796806244.560241476] [image_rotate_node]: 30.0 FPS in, stamp age -18 ms
+[yolo_tracker_node-18] [INFO] [1796806244.694900315] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806244.818491466] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806244.871313779] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806244.924413125] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806244.979153226] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.029911881] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.082746201] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.133554820] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.187510537] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.241009774] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.294020974] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.346184304] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806245.383538403] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806245.416024561] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796806246.466037125] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806246.560125152] [image_rotate_node]: 30.0 FPS in, stamp age -18 ms
+[yolo_tracker_node-18] [INFO] [1796806246.725325372] [yolo_tracker_node]: 30.3 FPS, 0 det: 
+[controller_server-8] [WARN] [1796806246.817791248] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806246.870159894] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806247.516030672] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806247.867981557] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806247.920663318] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806247.973257569] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.023897527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.076095328] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.126990234] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.180806091] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.232015041] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.283425747] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.334256327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.387838010] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.439152800] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.492834472] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806248.523655650] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806248.523710764] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806248.560212971] [image_rotate_node]: 30.0 FPS in, stamp age -19 ms
+[drive_controller-7] [WARN] [1796806248.848937274] [drive_controller]: EKF feedback 0.30 s old -> PASS (no correction)
+[drive_controller-7] [INFO] [1796806248.849519908] [drive_controller]: mode -> PASS
+[yolo_tracker_node-18] [INFO] [1796806249.507699534] [yolo_tracker_node]: 27.5 FPS, 0 det: 
+[drive_controller-7] [INFO] [1796806249.515378793] [drive_controller]: mode -> RATE
+[controller_server-8] [INFO] [1796806249.566022990] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796806249.748803099] [drive_controller]: mode -> STOP
+[drive_controller-7] [INFO] [1796806249.908689294] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796806249.920452066] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806249.971607551] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.022780475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.074511287] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.131015152] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.182788877] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.233468620] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.286099222] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.338884450] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.391784551] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.442007071] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.493940578] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.546395619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806250.559869332] [image_rotate_node]: 22.5 FPS in, stamp age -12 ms
+[controller_server-8] [WARN] [1796806250.599932180] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806250.599995360] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806250.651058311] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.702314343] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.755237792] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.806144630] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.859500286] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.897469479] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.932428293] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806250.968167752] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806251.529306141] [yolo_tracker_node]: 31.1 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806251.616054852] [controller_server]: Passing new path to controller.
+[image_rotate_node-17] [INFO] [1796806252.559982187] [image_rotate_node]: 30.0 FPS in, stamp age -18 ms
+[controller_server-8] [INFO] [1796806252.666026062] [controller_server]: Passing new path to controller.
+[yolo_tracker_node-18] [INFO] [1796806253.567096245] [yolo_tracker_node]: 30.8 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806253.666025775] [controller_server]: Passing new path to controller.
+[drive_controller-7] [INFO] [1796806253.949050816] [drive_controller]: mode -> STOP
+[controller_server-8] [WARN] [1796806254.016443181] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796806254.050510396] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796806254.168786044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.219235961] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.270389221] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.467026501] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.517923802] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806254.560133567] [image_rotate_node]: 30.0 FPS in, stamp age -18 ms
+[controller_server-8] [WARN] [1796806254.570668645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.621984641] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.671675750] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.721863894] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806254.721934577] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806254.773232970] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.825600612] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.877403183] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.928371931] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806254.979741123] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806255.031617258] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806255.084065760] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[yolo_tracker_node-18] [INFO] [1796806255.603014238] [yolo_tracker_node]: 29.8 FPS, 0 det: 
+[controller_server-8] [INFO] [1796806255.716019315] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796806255.716445267] [controller_server]: Failed to make progress
+[controller_server-8] [WARN] [1796806255.716556450] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796806255.745632245] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796806255.746244188] [controller_server]: Received a goal, begin computing control effort.
+[drive_controller-7] [INFO] [1796806255.748799144] [drive_controller]: mode -> STOP
+[controller_server-8] [WARN] [1796806255.843822139] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806255.878949116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[drive_controller-7] [INFO] [1796806255.908766146] [drive_controller]: mode -> RATE
+[controller_server-8] [WARN] [1796806255.913273430] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[image_rotate_node-17] [INFO] [1796806256.560307360] [image_rotate_node]: 30.0 FPS in, stamp age -19 ms
+[controller_server-8] [INFO] [1796806256.796391544] [controller_server]: Passing new path to controller.
+[controller_server-8] [WARN] [1796806256.897212480] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [WARN] [1796806256.948577777] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-8] [INFO] [1796806257.180353013] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1796806257.215751251] [bt_navigator]: Goal succeeded
+[drive_controller-7] [INFO] [1796806257.248930968] [drive_controller]: mode -> STOP
+[yolo_tracker_node-18] [INFO] [1796806258.356545563] [yolo_tracker_node]: 27.0 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806258.561039843] [image_rotate_node]: 24.5 FPS in, stamp age -14 ms
+[yolo_tracker_node-18] [INFO] [1796806260.368920573] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806260.560177164] [image_rotate_node]: 30.0 FPS in, stamp age -20 ms
+[yolo_tracker_node-18] [INFO] [1796806262.398091813] [yolo_tracker_node]: 30.6 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806262.559875954] [image_rotate_node]: 30.0 FPS in, stamp age -22 ms
+[yolo_tracker_node-18] [INFO] [1796806264.399712803] [yolo_tracker_node]: 30.3 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806264.560129523] [image_rotate_node]: 30.0 FPS in, stamp age -22 ms
+[image_rotate_node-17] [INFO] [1796806266.559912257] [image_rotate_node]: 25.5 FPS in, stamp age -21 ms
+[yolo_tracker_node-18] [INFO] [1796806267.201276152] [yolo_tracker_node]: 27.4 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806268.560210384] [image_rotate_node]: 26.5 FPS in, stamp age -21 ms
+[yolo_tracker_node-18] [INFO] [1796806269.202062067] [yolo_tracker_node]: 30.4 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806270.559826950] [image_rotate_node]: 30.0 FPS in, stamp age -23 ms
+[yolo_tracker_node-18] [INFO] [1796806271.202550137] [yolo_tracker_node]: 30.5 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806272.560099488] [image_rotate_node]: 30.0 FPS in, stamp age -23 ms
+[yolo_tracker_node-18] [INFO] [1796806273.239229717] [yolo_tracker_node]: 30.2 FPS, 0 det: 
+[amcl-4] [INFO] [1796806274.266469271] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806274.266552117] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796806274.266513 but the latest data is at time 1796806274.257385, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806274.266568477] [amcl]: Setting pose (1796806274.266568): 0.000 0.000 0.000
+[image_rotate_node-17] [INFO] [1796806274.560092504] [image_rotate_node]: 30.0 FPS in, stamp age -22 ms
+[amcl-4] [INFO] [1796806274.565690797] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806274.565774696] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796806274.565732 but the latest data is at time 1796806274.557281, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806274.565790364] [amcl]: Setting pose (1796806274.565790): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796806274.866093571] [amcl]: initialPoseReceived
+[amcl-4] [WARN] [1796806274.866193610] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1796806274.866141 but the latest data is at time 1796806274.857176, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-4] [INFO] [1796806274.866221812] [amcl]: Setting pose (1796806274.866222): 0.000 0.000 0.000
+[yolo_tracker_node-18] [INFO] [1796806276.056316352] [yolo_tracker_node]: 27.2 FPS, 0 det: 
+[image_rotate_node-17] [INFO] [1796806276.559801022] [image_rotate_node]: 22.5 FPS in, stamp age -20 ms
+[bt_navigator-12] [INFO] [1796806277.681647484] [bt_navigator]: Begin navigating from current location (-0.00, -0.00) to (2.68, -2.75)
+[planner_server-10] [WARN] [1796806277.682522467] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-10] [WARN] [1796806277.682591151] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-10] [WARN] [1796806277.682615466] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-10] [INFO] [1796806277.692045623] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[yolo_tracker_node-18] [INFO] [1796806278.074090246] [yolo_tracker_node]: 30.3 FPS, 0 det: 
+[planner_server-10] [WARN] [1796806278.084782339] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-10] [WARN] [1796806278.084859776] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (2.68, -2.75)
+[planner_server-10] [WARN] [1796806278.084889331] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-11] [INFO] [1796806278.102337533] [behavior_server]: Running backup
+[behavior_server-11] [INFO] [1796806278.102525549] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[drive_controller-7] [INFO] [1796806278.108641082] [drive_controller]: mode -> RATE
+[image_rotate_node-17] [INFO] [1796806278.560014364] [image_rotate_node]: 30.0 FPS in, stamp age -25 ms
+[bt_navigator-12] [ERROR] [1796806278.643282247] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for backup in node halt!
+[bt_navigator-12] [INFO] [1796806278.643400410] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [INFO] [1796806278.643616352] [bt_navigator]: Goal canceled
+[behavior_server-11] [INFO] [1796806278.702531294] [behavior_server]: Canceling backup
+[behavior_server-11] [INFO] [1796806278.702640309] [behavior_server]: [backup] [ActionServer] Client requested to cancel the goal. Cancelling.
+[drive_controller-7] [INFO] [1796806278.708614024] [drive_controller]: mode -> STOP
+[yolo_tracker_node-18] [INFO] [1796806280.074287314] [yolo_tracker_node]: 31.5 FPS, 0 det: 
+[rviz2-22] [INFO] [1796806280.416062546] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-20] [INFO] [1796806280.416078298] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-15] [INFO] [1796806280.416122725] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-15] [INFO] [1796806280.416211159] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-15] [INFO] [1796806280.416267721] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-4] [INFO] [1796806280.416150518] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-4] [INFO] [1796806280.416242491] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-4] [INFO] [1796806280.416313515] [amcl]: Deactivating
+[amcl-4] [INFO] [1796806280.416346299] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796806280.416147145] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796806280.416248048] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-5] [INFO] [1796806280.416296534] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-14] [INFO] [1796806280.416541405] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-14] [INFO] [1796806280.416639318] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-14] [INFO] [1796806280.416718351] [velocity_smoother]: Deactivating
+[velocity_smoother-14] [INFO] [1796806280.416776993] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[static_transform_publisher-21] [INFO] [1796806280.416560765] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-13] [INFO] [1796806280.417754851] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-13] [INFO] [1796806280.417895870] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-13] [INFO] [1796806280.417979789] [waypoint_follower]: Deactivating
+[waypoint_follower-13] [INFO] [1796806280.418010068] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796806280.418192948] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-12] [INFO] [1796806280.418272230] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-12] [INFO] [1796806280.418336437] [bt_navigator]: Deactivating
+[bt_navigator-12] [INFO] [1796806280.418373245] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[map_server-3] [INFO] [1796806280.419139834] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-3] [INFO] [1796806280.419261427] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-3] [INFO] [1796806280.419336539] [map_server]: Deactivating
+[map_server-3] [INFO] [1796806280.419376339] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1796806280.419554531] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-11] [INFO] [1796806280.419634373] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-11] [INFO] [1796806280.419695069] [behavior_server]: Deactivating
+[behavior_server-11] [INFO] [1796806280.419747097] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[controller_server-8] [INFO] [1796806280.422610646] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-8] [INFO] [1796806280.422687278] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-8] [INFO] [1796806280.422751863] [controller_server]: Deactivating
+[controller_server-8] [INFO] [1796806280.422791007] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796806280.422812896] [local_costmap.local_costmap]: Deactivating
+[smoother_server-9] [INFO] [1796806280.422750823] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-9] [INFO] [1796806280.422831941] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-9] [INFO] [1796806280.422903883] [smoother_server]: Deactivating
+[smoother_server-9] [INFO] [1796806280.423008166] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796806280.422930604] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-10] [INFO] [1796806280.423001012] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-10] [INFO] [1796806280.423067975] [planner_server]: Deactivating
+[planner_server-10] [INFO] [1796806280.423114533] [global_costmap.global_costmap]: Deactivating
+[amcl-4] [INFO] [1796806280.428693716] [amcl]: Cleaning up
+[map_server-3] [INFO] [1796806280.429636878] [map_server]: Cleaning up
+[map_server-3] [INFO] [1796806280.429698237] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-14] [INFO] [1796806280.437076894] [velocity_smoother]: Cleaning up
+[velocity_smoother-14] [INFO] [1796806280.437155349] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796806280.438304518] [waypoint_follower]: Cleaning up
+[bt_navigator-12] [INFO] [1796806280.438892797] [bt_navigator]: Cleaning up
+[behavior_server-11] [INFO] [1796806280.440888448] [behavior_server]: Cleaning up
+[smoother_server-9] [INFO] [1796806280.453509097] [smoother_server]: Cleaning up
+[velocity_smoother-14] [INFO] [1796806280.473916907] [velocity_smoother]: Destroying
+[controller_server-8] [INFO] [1796806280.509231485] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[smoother_server-9] [INFO] [1796806280.523456062] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[map_server-3] [INFO] [1796806280.539627275] [map_server]: Destroying
+[controller_server-8] [INFO] [1796806280.549523896] [controller_server]: Cleaning up
+[controller_server-8] [INFO] [1796806280.549640349] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796806280.549932234] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-5] [INFO] [1796806280.558513345] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[behavior_server-11] [INFO] [1796806280.566325448] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[smoother_server-9] [INFO] [1796806280.567994984] [smoother_server]: Destroying
+[planner_server-10] [INFO] [1796806280.581590428] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796806280.581656674] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[waypoint_follower-13] [INFO] [1796806280.588106687] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[planner_server-10] [INFO] [1796806280.592047089] [planner_server]: Cleaning up
+[amcl-4] [INFO] [1796806280.632607211] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-4] [INFO] [1796806280.661428070] [amcl]: Destroying
+[waypoint_follower-13] [INFO] [1796806280.683749376] [waypoint_follower]: Destroying
+[planner_server-10] [INFO] [1796806280.689355669] [global_costmap.global_costmap]: Cleaning up
+[INFO] [static_transform_publisher-20]: process has finished cleanly [pid 13834]
+[planner_server-10] [INFO] [1796806280.734833314] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796806280.734996554] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [static_transform_publisher-21]: process has finished cleanly [pid 13867]
+[lifecycle_manager-15] [INFO] [1796806280.739992701] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-8] [INFO] [1796806280.780795505] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [velocity_smoother-14]: process has finished cleanly [pid 13802]
+[controller_server-8] [INFO] [1796806280.807158536] [local_costmap.local_costmap]: Destroying
+[planner_server-10] [INFO] [1796806280.816623234] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [lifecycle_manager-5]: process has finished cleanly [pid 13770]
+[planner_server-10] [INFO] [1796806280.837074399] [global_costmap.global_costmap]: Destroying
+[INFO] [smoother_server-9]: process has finished cleanly [pid 13778]
+[controller_server-8] [INFO] [1796806280.874202375] [controller_server]: Destroying
+[INFO] [map_server-3]: process has finished cleanly [pid 13766]
+[INFO] [ekf_node-6]: process has finished cleanly [pid 13772]
+[planner_server-10] [INFO] [1796806280.920098869] [planner_server]: Destroying
+[INFO] [amcl-4]: process has finished cleanly [pid 13768]
+[behavior_server-11] [INFO] [1796806280.938653119] [behavior_server]: Destroying
+[INFO] [lifecycle_manager-15]: process has finished cleanly [pid 13804]
+[INFO] [waypoint_follower-13]: process has finished cleanly [pid 13799]
+[INFO] [scan_fix_node-2]: process has finished cleanly [pid 13764]
+[INFO] [drive_controller-7]: process has finished cleanly [pid 13774]
+[bt_navigator-12] [INFO] [1796806281.004898462] [bt_navigator]: Completed Cleaning up
+[bt_navigator-12] [INFO] [1796806281.004952352] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796806281.013604562] [bt_navigator]: Destroying
+[INFO] [fusion_node-19]: process has finished cleanly [pid 13832]
+[INFO] [robot_relay-1]: process has finished cleanly [pid 13762]
+[INFO] [fusion_view_node-16]: process has finished cleanly [pid 13808]
+[INFO] [controller_server-8]: process has finished cleanly [pid 13776]
+[INFO] [planner_server-10]: process has finished cleanly [pid 13780]
+[INFO] [image_rotate_node-17]: process has finished cleanly [pid 13814]
+[INFO] [behavior_server-11]: process has finished cleanly [pid 13784]
+[INFO] [bt_navigator-12]: process has finished cleanly [pid 13797]
+[INFO] [yolo_tracker_node-18]: process has finished cleanly [pid 13824]

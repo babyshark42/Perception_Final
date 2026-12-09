@@ -1,0 +1,18 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796805701.308377105] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796805701.312110824] [rosbag2_storage]: Opened database '/home/art/Perception_Final/bags/fusion_20261209_dds/1_lidar_static_bottle/1_lidar_static_bottle_0.db3' for READ_WRITE.
+[INFO] [1796805701.650646556] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796805701.650933079] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796805701.651639393] [rosbag2_recorder]: Recording...
+[INFO] [1796805702.373273179] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796805702.376496644] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796805702.911696484] [rosbag2_recorder]: Subscribed to topic '/odom_pc'
+[INFO] [1796805702.916292354] [rosbag2_recorder]: Subscribed to topic '/tf_pc'
+[INFO] [1796805702.919387753] [rosbag2_recorder]: Subscribed to topic '/scan_fixed'
+[INFO] [1796805702.921441453] [rosbag2_recorder]: Subscribed to topic '/tf_static_pc'
+[INFO] [1796805703.127437538] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796805704.189819732] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796805704.297901010] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796805704.854904311] [rosbag2_recorder]: Subscribed to topic '/experiment/cue'
+[INFO] [1796806105.797836951] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796806105.799760476] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796806105.799875419] [rosbag2_recorder]: Recording stopped

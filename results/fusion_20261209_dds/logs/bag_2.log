@@ -1,0 +1,23 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796806179.535528002] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796806179.539057265] [rosbag2_storage]: Opened database '/home/art/Perception_Final/bags/fusion_20261209_dds/2_fusion_static_bottle/2_fusion_static_bottle_0.db3' for READ_WRITE.
+[INFO] [1796806179.551867329] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796806179.551898403] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796806179.552261157] [rosbag2_recorder]: Recording...
+[INFO] [1796806180.284363592] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796806180.396674799] [rosbag2_recorder]: Subscribed to topic '/detections'
+[INFO] [1796806180.404161576] [rosbag2_recorder]: Subscribed to topic '/fusion/objects'
+[INFO] [1796806180.412149241] [rosbag2_recorder]: Subscribed to topic '/tf_static_pc'
+[INFO] [1796806180.416898116] [rosbag2_recorder]: Subscribed to topic '/detections/image'
+[INFO] [1796806180.420764469] [rosbag2_recorder]: Subscribed to topic '/fusion/scan'
+[INFO] [1796806180.423424318] [rosbag2_recorder]: Subscribed to topic '/odom_pc'
+[INFO] [1796806180.427523755] [rosbag2_recorder]: Subscribed to topic '/tf_pc'
+[INFO] [1796806180.535118753] [rosbag2_recorder]: Subscribed to topic '/amcl_pose'
+[INFO] [1796806180.537960010] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796806180.661343493] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796806180.666060240] [rosbag2_recorder]: Subscribed to topic '/scan_fixed'
+[INFO] [1796806180.774530171] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796806181.007209683] [rosbag2_recorder]: Subscribed to topic '/camera/camera_info'
+[INFO] [1796806183.966639867] [rosbag2_recorder]: Subscribed to topic '/experiment/cue'
+[INFO] [1796806279.919196138] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796806279.922505743] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796806279.922602305] [rosbag2_recorder]: Recording stopped
