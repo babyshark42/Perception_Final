@@ -612,6 +612,10 @@ ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_fi
 </code></pre>
 <p>สคริปต์: เช็คหุ่น → เปิด Nav2 (+fusion) → ให้กด 2D Pose Estimate ครั้งแรก (จำจุดเริ่มไว้ใช้ทั้งสองโหมด) → วางขวด →
 Enter ทีละรอบ (พิมพ์ <code style="white-space:nowrap">hit</code> ในหมายเหตุถ้าชน) → จบแล้วพิมพ์ตาราง avoided / hit / เวลา / ระยะห่างขวด (<code style="white-space:nowrap">bottle_report.py</code>)</p>
+<p><strong>fusion ทำงานจริงไหม:</strong> step fusion ของ <code style="white-space:nowrap">run_fusion.sh</code> / <code style="white-space:nowrap">bottle_test.sh</code> จะหยุดเองถ้า 30 s ไม่มี <code style="white-space:nowrap">/detections</code>
+(9 ธ.ค. driver NVIDIA อัปเดตแล้วไม่รีบูต → YOLO crash → รอบ "fusion" 5 รอบเป็น LiDAR ล้วน ต้องทิ้ง)
+เช็คเอง: <code style="white-space:nowrap">nvidia-smi</code> ต้องเห็นการ์ด, <code>ros2 topic hz /detections</code> ต้องมีค่า
+<strong>ทำคลิปจาก bag:</strong> <code>python3 tools/bag_to_video.py bags/&lt;SESSION&gt;/&lt;step&gt;</code> → <code style="white-space:nowrap">&lt;step&gt;.mp4</code> (ภาพมีกรอบ YOLO)</p>
 <h2>17. รันแยกทีละ node (โชว์ทีละส่วน)</h2>
 <p>ตั้ง <code>C=~/Perception_Final/ws/src/perception_final/config</code> ก่อน ทุกคำสั่งทดสอบแล้วว่ารันแยกได้
 (รันแยกแบบนี้ = <strong>ไม่ใช้ relay</strong>: node อ่าน <code style="white-space:nowrap">/odom</code>, <code style="white-space:nowrap">/tf</code> จากหุ่นตรง ๆ)</p>

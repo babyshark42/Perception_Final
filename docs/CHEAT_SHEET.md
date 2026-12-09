@@ -351,6 +351,11 @@ MAP=~/Perception_Final/maps/big_room.yaml ~/Perception_Final/tools/bottle_test.s
 สคริปต์: เช็คหุ่น → เปิด Nav2 (+fusion) → ให้กด 2D Pose Estimate ครั้งแรก (จำจุดเริ่มไว้ใช้ทั้งสองโหมด) → วางขวด →
 Enter ทีละรอบ (พิมพ์ `hit` ในหมายเหตุถ้าชน) → จบแล้วพิมพ์ตาราง avoided / hit / เวลา / ระยะห่างขวด (`bottle_report.py`)
 
+**fusion ทำงานจริงไหม:** step fusion ของ `run_fusion.sh` / `bottle_test.sh` จะหยุดเองถ้า 30 s ไม่มี `/detections`
+(9 ธ.ค. driver NVIDIA อัปเดตแล้วไม่รีบูต → YOLO crash → รอบ "fusion" 5 รอบเป็น LiDAR ล้วน ต้องทิ้ง)
+เช็คเอง: `nvidia-smi` ต้องเห็นการ์ด, `ros2 topic hz /detections` ต้องมีค่า
+**ทำคลิปจาก bag:** `python3 tools/bag_to_video.py bags/<SESSION>/<step>` → `<step>.mp4` (ภาพมีกรอบ YOLO)
+
 ## 17. รันแยกทีละ node (โชว์ทีละส่วน)
 
 ตั้ง `C=~/Perception_Final/ws/src/perception_final/config` ก่อน ทุกคำสั่งทดสอบแล้วว่ารันแยกได้

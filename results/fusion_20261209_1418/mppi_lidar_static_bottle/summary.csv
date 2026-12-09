@@ -1,0 +1,6 @@
+run,controller,case,stamp,status,t_total,t_straight,path_len,max_abs_lat,mean_abs_lat,heading_drift_deg,min_front,min_all,n_stops,recoveries,final_err,note
+1,mppi_lidar,static_bottle,2026-12-09 14:21:10,SUCCEEDED,37.43,15.45,4.813,0.214,0.106,10.04,0.168,0.121,0,4,0.148,2 bottle right side
+2,mppi_lidar,static_bottle,2026-12-09 14:24:29,SUCCEEDED,40.84,16.15,4.972,0.169,0.101,,0.143,0.124,0,3,0.142,2 bottle right side
+3,mppi_lidar,static_bottle,2026-12-09 14:26:23,SUCCEEDED,53.36,15.75,5.555,0.192,0.111,8.201,0.14,0.125,0,5,0.174,2 bottle right side (backward before go)
+4,mppi_lidar,static_bottle,2026-12-09 14:28:02,ABORTED,26.49,0.0,0.734,,,,0.145,0.145,0,22,3.37,odom delay
+5,mppi_lidar,static_bottle,2026-12-09 14:29:51,SUCCEEDED,53.21,16.0,5.862,0.197,0.135,,0.155,0.15,0,9,0.154,2 bottle right side

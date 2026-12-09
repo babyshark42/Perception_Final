@@ -20,9 +20,12 @@
 #  so LiDAR-only steps ran with the camera OFF - check_robot.py --camera is only used for fusion.)
 # Controller: MPPI (+ mppi_narrow.yaml), costmaps 2.5 cm (fine_costmap.yaml) in both modes.
 # Results: results/<SESSION>/mppi_lidar_* and mppi_fusion_*, bags: bags/<SESSION>/
+# Fusion steps stop if YOLO publishes no /detections within 30 s, and record /detections/image
+# (RECORD_IMAGE=false to skip; make a video: tools/bag_to_video.py bags/<SESSION>/<step>).
 # ════════════════════════════════════════════════════════════════════════════
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/env.sh"
+ros2 daemon stop > /dev/null 2>&1   # a stale daemon makes `ros2 action list` hang/fail; it restarts by itself
 N=${N:-5}
 CUE=${CUE:-1.3}
 START_STEP=${1:-1}
@@ -48,6 +51,17 @@ else
   BAG_TOPICS="$BAG_TOPICS /tf /tf_static"
 fi
 NAV_PID=""; BAG_PID=""
+RECORD_IMAGE=${RECORD_IMAGE:-true}   # fusion steps: also record /detections/image (YOLO boxes, PC-local, no extra WiFi)
+# fusion steps: YOLO must really publish. 9 Dec: after an NVIDIA driver update (no reboot) CUDA
+# was gone, yolo_tracker_node crashed on the first image and 5 "fusion" runs were LiDAR only.
+wait_detections() {   # $1 = launch log
+  echo "checking that YOLO publishes /detections ..."
+  python3 "$ROOT/tools/wait_topic.py" /detections vision_msgs/msg/Detection2DArray 30 && { echo "YOLO OK"; return 0; }
+  echo "!! no /detections in 30 s: YOLO is not running -> this would NOT be a fusion run."
+  grep -m3 -E "Invalid CUDA|cuda.is_available|Traceback|Error" "$1" | sed 's/^/   /'
+  echo "   check: nvidia-smi (\"Driver/library version mismatch\" = reboot the PC), camera on the robot"
+  return 1
+}
 
 banner() { echo; echo "════════════════════════════════════════════════════════════"; echo "  $*"; echo "════════════════════════════════════════════════════════════"; }
 stop_group() { local pid=$1; [ -z "$pid" ] && return; kill -INT -- -"$pid" 2>/dev/null
@@ -72,7 +86,13 @@ run_step() {   # step mode(lidar|fusion) case n field-text
       fusion:=$fus relay:=$RELAY extra_params:="$EXTRA" map:="$MAP" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 ..."; for _ in $(seq 1 60); do ros2 action list 2>/dev/null | grep -q navigate_to_pose && break; sleep 1; done; sleep 3
-  setsid ros2 bag record -o "$BAG_DIR/${step}_${mode}_${case}" $BAG_TOPICS > "$LOG_DIR/bag_${step}.log" 2>&1 &
+  local topics="$BAG_TOPICS"
+  if [ "$mode" = fusion ]; then
+    if ! wait_detections "$LOG_DIR/nav_${step}_${mode}_${case}.log"; then
+      echo "step $step stopped (no fusion)"; cleanup; return; fi
+    [ "$RECORD_IMAGE" = true ] && topics="$topics /detections/image /camera/camera_info"
+  fi
+  setsid ros2 bag record -o "$BAG_DIR/${step}_${mode}_${case}" $topics > "$LOG_DIR/bag_${step}.log" 2>&1 &
   BAG_PID=$!; sleep 2
   local cue_arg=""; [[ "$case" == cross_* ]] && cue_arg="-p cue_along:=$CUE"
   ros2 run perception_final experiment_runner --ros-args $RUNNER_REMAP \

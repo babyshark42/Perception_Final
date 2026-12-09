@@ -16,6 +16,7 @@
 #   BOTTLE_LAT bottle offset, + = left [m]           (default 0 = on the robot's line)
 #   BOTTLE_R   bottle radius [m]                     (default 0.04)
 #   MODES      "lidar fusion" (default) | lidar | fusion
+#   RECORD_IMAGE  true (default): fusion mode also records /detections/image -> tools/bag_to_video.py
 #
 # Before: robot bringup running, robot clock synced (check_robot.py says OK).
 # Per mode the script: checks the robot -> starts Nav2 (+ fusion) -> records a bag ->
@@ -24,6 +25,7 @@
 # ════════════════════════════════════════════════════════════════════════════
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/env.sh"
+ros2 daemon stop > /dev/null 2>&1   # a stale daemon makes `ros2 action list` hang/fail; it restarts by itself
 N=${N:-5}
 DIST=${DIST:-2.5}
 BOTTLE_AT=${BOTTLE_AT:-1.2}
@@ -42,6 +44,17 @@ BAG_TOPICS="/scan_fixed /cmd_vel_nav /cmd_vel /plan /amcl_pose /fusion/scan /fus
 POSE_FILE="$RES_DIR/start_goal.txt"
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 NAV_PID=""; BAG_PID=""
+RECORD_IMAGE=${RECORD_IMAGE:-true}   # fusion mode: also record /detections/image (YOLO boxes)
+# fusion steps: YOLO must really publish. 9 Dec: after an NVIDIA driver update (no reboot) CUDA
+# was gone, yolo_tracker_node crashed on the first image and 5 "fusion" runs were LiDAR only.
+wait_detections() {   # $1 = launch log
+  echo "checking that YOLO publishes /detections ..."
+  python3 "$ROOT/tools/wait_topic.py" /detections vision_msgs/msg/Detection2DArray 30 && { echo "YOLO OK"; return 0; }
+  echo "!! no /detections in 30 s: YOLO is not running -> this would NOT be a fusion run."
+  grep -m3 -E "Invalid CUDA|cuda.is_available|Traceback|Error" "$1" | sed 's/^/   /'
+  echo "   check: nvidia-smi (\"Driver/library version mismatch\" = reboot the PC), camera on the robot"
+  return 1
+}
 
 banner() { echo; echo "════════════════════════════════════════════════════════════"; echo "  $*"; echo "════════════════════════════════════════════════════════════"; }
 stop_group() { local pid=$1; [ -z "$pid" ] && return; kill -INT -- -"$pid" 2>/dev/null
@@ -79,6 +92,12 @@ for mode in $MODES; do
   NAV_PID=$!
   echo "waiting for Nav2 ..."
   for _ in $(seq 1 60); do ros2 action list 2>/dev/null | grep -q navigate_to_pose && break; sleep 1; done; sleep 3
+  topics="$BAG_TOPICS"
+  if [ "$mode" = fusion ]; then
+    if ! wait_detections "$LOG_DIR/nav_${mode}.log"; then
+      echo "mode $mode stopped (no fusion)"; cleanup; continue; fi
+    [ "$RECORD_IMAGE" = true ] && topics="$topics /detections/image /camera/camera_info"
+  fi
 
   if [ ! -f "$POSE_FILE" ]; then
     echo
@@ -102,7 +121,7 @@ for mode in $MODES; do
   echo "FIELD: bottle $BOTTLE_AT m straight ahead of the start tape$( [ "$BOTTLE_LAT" != 0.0 ] && echo ", $BOTTLE_LAT m to the left (+) / right (-)" )."
   read -r -p "Bottle in place? Enter: " _
 
-  setsid ros2 bag record -o "$BAG_DIR/$mode" $BAG_TOPICS > "$LOG_DIR/bag_${mode}.log" 2>&1 &
+  setsid ros2 bag record -o "$BAG_DIR/$mode" $topics > "$LOG_DIR/bag_${mode}.log" 2>&1 &
   BAG_PID=$!; sleep 2
   ros2 run perception_final experiment_runner --ros-args $REMAP \
       --params-file "$CFG/experiment.yaml" \
