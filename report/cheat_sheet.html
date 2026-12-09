@@ -593,6 +593,7 @@ ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/exam_field
 python3 ~/Perception_Final/tools/map_from_bag.py bags/&lt;bag&gt; maps/exam_field
 </code></pre>
 <p>ตั้งชื่อใหม่เสมอ (<strong>อย่าทับ <code style="white-space:nowrap">l_field</code></strong> ซึ่งเป็น map ของผลทดลองในรายงาน)</p>
+<p><strong>map ที่มีอยู่แล้วใน <code style="white-space:nowrap">maps/</code></strong> (ดู <code style="white-space:nowrap">maps/README.md</code>): <code style="white-space:nowrap">l_field</code> (สนาม L, ผลในรายงาน), <code style="white-space:nowrap">big_room</code> (ห้องใหญ่ 26 ส.ค.), <code style="white-space:nowrap">square_room_icp</code> (ห้องสี่เหลี่ยม Week 8, แนะนำ), <code style="white-space:nowrap">square_room_hw7</code> (ห้องเดิม HW7) — ถ้าสอบในห้องเหล่านี้ใช้ <code style="white-space:nowrap">map:=</code> ได้เลย แต่ถ้าเฟอร์นิเจอร์ถูกย้าย ให้ทำ map ใหม่</p>
 <p><strong>2) ใช้ map ใหม่</strong></p>
 <pre style="font-size:7.5pt"><code class="language-bash"># Camera-LiDAR fusion
 ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_field.yaml

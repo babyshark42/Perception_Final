@@ -328,6 +328,8 @@ python3 ~/Perception_Final/tools/map_from_bag.py bags/<bag> maps/exam_field
 ```
 ตั้งชื่อใหม่เสมอ (**อย่าทับ `l_field`** ซึ่งเป็น map ของผลทดลองในรายงาน)
 
+**map ที่มีอยู่แล้วใน `maps/`** (ดู `maps/README.md`): `l_field` (สนาม L, ผลในรายงาน), `big_room` (ห้องใหญ่ 26 ส.ค.), `square_room_icp` (ห้องสี่เหลี่ยม Week 8, แนะนำ), `square_room_hw7` (ห้องเดิม HW7) — ถ้าสอบในห้องเหล่านี้ใช้ `map:=` ได้เลย แต่ถ้าเฟอร์นิเจอร์ถูกย้าย ให้ทำ map ใหม่
+
 **2) ใช้ map ใหม่**
 ```bash
 # Camera-LiDAR fusion
