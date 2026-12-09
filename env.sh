@@ -15,7 +15,17 @@ export PYTHONNOUSERSITE=1   # ignore numpy 2 in ~/.local (breaks cv_bridge / mat
 ROBOT_IP=${ROBOT_IP:-192.168.0.100}
 if [ -n "$ROBOT_IP" ] && [ "$ROBOT_IP" != none ]; then
   mkdir -p "$D/config_dds/active"
-  sed "s/ROBOT_IP_PLACEHOLDER/$ROBOT_IP/" "$D/config_dds/fastdds_unicast.xml" > "$D/config_dds/active/fastdds.xml"
+  # PC address on the robot's network (route lookup, no packet sent); DDS uses only that
+  # interface, so a second network (USB phone tether for internet) does not disturb ROS.
+  PC_IP=$(ip -4 route get "$ROBOT_IP" 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+  if [ -n "$PC_IP" ]; then
+    sed -e "s/ROBOT_IP_PLACEHOLDER/$ROBOT_IP/" -e "s/PC_IP_PLACEHOLDER/$PC_IP/" \
+        "$D/config_dds/fastdds_unicast.xml" > "$D/config_dds/active/fastdds.xml"
+  else   # robot network not up: no interface filter
+    echo "env.sh: no route to ROBOT_IP=$ROBOT_IP - DDS on all interfaces" >&2
+    sed -e "s/ROBOT_IP_PLACEHOLDER/$ROBOT_IP/" -e "/<interfaceWhiteList>/,/<\/interfaceWhiteList>/d" \
+        "$D/config_dds/fastdds_unicast.xml" > "$D/config_dds/active/fastdds.xml"
+  fi
   export FASTRTPS_DEFAULT_PROFILES_FILE="$D/config_dds/active/fastdds.xml"
   export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 else
