@@ -187,7 +187,7 @@ Nav2: AMCL + NavFn (global) + MPPI (local) ─/cmd_vel_nav─► velocity_smooth
 <li><strong>เลื่อนจากผิวหน้าไปจุดศูนย์กลาง</strong> (ออกห่างหุ่นอีก r) แล้วเก็บใน <code style="white-space:nowrap">self.objects</code> พร้อมเวลา (key = track id)</li>
 </ol>
 <h3>5.4 สมการ ground-plane (เขียนบนกระดานได้)</h3>
-<pre style="font-size:8.5pt"><code>d_cam = [(u − cx)/fx , (v − cy)/fy , 1]     ทิศรังสีใน frame กล้อง
+<pre style="font-size:7.0pt"><code>d_cam = [(u − cx)/fx , (v − cy)/fy , 1]     ทิศรังสีใน frame กล้อง
 d     = R · d_cam                           หมุนเข้า base_link
 p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z = 0  (c = ตำแหน่งกล้อง, c_z = 0.12)
 ถ้า d_z ≥ 0 → รังสีไม่ลงพื้น → ไม่มีคำตอบ
@@ -569,4 +569,163 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <td class="l">fusion ช้ากว่า 13–23 s (p 0.016, 0.008), สำเร็จ 15/15 vs 14/15</td>
 </tr>
 </tbody>
-</table></body></html>
+</table>
+<hr />
+<h2>16. ถ้าวันสอบเป็นสนามใหม่: ทำ map ใหม่ แล้วใช้ map นั้น</h2>
+<p>ทุกคำสั่งฝั่งคอมต้องทำ <code>source ~/Perception_Final/env.sh</code> ก่อน (ตั้ง ROS, venv, DDS unicast; ต้อง <code>export ROBOT_IP=&lt;IP หุ่น&gt;</code> ก่อน)</p>
+<p><strong>ฝั่งหุ่น</strong> (ssh): ตั้งเวลา → <code>export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01</code> → <code>ros2 launch turtlebot3_bringup robot.launch.py</code>
+(ทำ map <strong>ไม่ต้องเปิดกล้อง</strong>) แล้วฝั่งคอมเช็ก: <code>python3 ~/Perception_Final/tools/check_robot.py</code> → ต้องได้ ROBOT OK</p>
+<p><strong>1) ทำ map</strong> (วางหุ่นที่จุดเริ่ม: จุดนี้จะเป็น (0, 0) ของแผนที่)</p>
+<pre style="font-size:9.0pt"><code class="language-bash"># scan_fix + slam_toolbox (0.025 m/ช่อง) + RViz
+ros2 launch perception_final mapping.launch.py
+# อีก terminal: ขับช้า ๆ ให้ LiDAR เห็นผนังครบ
+ros2 run turtlebot3_teleop teleop_keyboard
+# (ไม่บังคับ) อัด bag ไว้กันพลาด
+~/Perception_Final/tools/record_bag.sh mapping --no-image
+# บันทึก map -&gt; exam_field.pgm + exam_field.yaml
+ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/exam_field
+# ถ้า map_saver ไม่สร้างไฟล์:
+python3 ~/Perception_Final/tools/map_from_bag.py bags/&lt;bag&gt; maps/exam_field
+</code></pre>
+<p>ตั้งชื่อใหม่เสมอ (<strong>อย่าทับ <code style="white-space:nowrap">l_field</code></strong> ซึ่งเป็น map ของผลทดลองในรายงาน)</p>
+<p><strong>2) ใช้ map ใหม่</strong></p>
+<pre style="font-size:7.5pt"><code class="language-bash"># Camera-LiDAR fusion
+ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_field.yaml
+# LiDAR อย่างเดียว (เทียบ)
+ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_field.yaml fusion:=false
+</code></pre>
+<p>ใน RViz: <strong>2D Pose Estimate</strong> (ชี้ตำแหน่ง+ทิศหุ่น) → <strong>2D Goal Pose</strong> (ชี้จุดหมาย)</p>
+<p><strong>3) ถ้าจะรันการทดลองอัตโนมัติบนสนามใหม่</strong> (ไม่จำเป็นสำหรับการสาธิต)</p>
+<ul>
+<li>ขับหุ่นไปจุดเริ่ม/จุดหมายแล้วอ่านพิกัด: <code>ros2 run perception_final where_am_i</code> → แก้ <code style="white-space:nowrap">start</code>, <code style="white-space:nowrap">goal</code>, <code style="white-space:nowrap">seg_a</code>, <code style="white-space:nowrap">seg_b</code> ใน <code style="white-space:nowrap">config/experiment.yaml</code></li>
+<li><code>MAP=~/Perception_Final/maps/exam_field.yaml STEPS="1 2" ~/Perception_Final/tools/run_fusion.sh</code></li>
+</ul>
+<h2>17. รันแยกทีละ node (โชว์ทีละส่วน)</h2>
+<p>ตั้ง <code>C=~/Perception_Final/ws/src/perception_final/config</code> ก่อน ทุกคำสั่งทดสอบแล้วว่ารันแยกได้
+(รันแยกแบบนี้ = <strong>ไม่ใช้ relay</strong>: node อ่าน <code style="white-space:nowrap">/odom</code>, <code style="white-space:nowrap">/tf</code> จากหุ่นตรง ๆ)</p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>ส่วน</th>
+<th>คำสั่ง</th>
+<th>ดูผล</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">แก้มุม LiDAR</td>
+<td class="l"><code>ros2 run perception_final scan_fix_node --ros-args --params-file $C/localization.yaml</code></td>
+<td class="l"><code>ros2 topic hz /scan_fixed</code> (~5 Hz)</td>
+</tr>
+<tr>
+<td class="l">relay</td>
+<td class="l"><code>ros2 run perception_final robot_relay</code></td>
+<td class="l"><code>ros2 topic hz /odom_pc</code></td>
+</tr>
+<tr>
+<td class="l">EKF</td>
+<td class="l"><code>ros2 run perception_final ekf_node --ros-args --params-file $C/localization.yaml</code></td>
+<td class="l"><code>ros2 topic echo /ekf/odom --field twist.twist</code></td>
+</tr>
+<tr>
+<td class="l">PID</td>
+<td class="l"><code>ros2 run perception_final drive_controller --ros-args --params-file $C/control.yaml</code></td>
+<td class="l">teleop เข้า <code style="white-space:nowrap">/cmd_vel_manual</code>, ดู <code style="white-space:nowrap">/drive_controller/debug</code></td>
+</tr>
+<tr>
+<td class="l">ภาพกล้อง</td>
+<td class="l"><code>ros2 run perception_final image_rotate_node --ros-args --params-file $C/fusion.yaml</code></td>
+<td class="l"><code>ros2 topic hz /camera/image_raw</code> (~30 Hz), RViz Image</td>
+</tr>
+<tr>
+<td class="l">YOLO</td>
+<td class="l"><code>ros2 run perception_final yolo_tracker_node --ros-args --params-file $C/fusion.yaml</code></td>
+<td class="l"><code>ros2 topic echo /detections --field detections</code></td>
+</tr>
+<tr>
+<td class="l">fusion ★</td>
+<td class="l"><code>ros2 run perception_final fusion_node --ros-args --params-file $C/fusion.yaml</code></td>
+<td class="l"><code>ros2 topic echo /fusion/objects</code>, RViz LaserScan <code style="white-space:nowrap">/fusion/scan</code></td>
+</tr>
+<tr>
+<td class="l">ภาพตรวจ calibration</td>
+<td class="l"><code>ros2 launch perception_final check_fusion.launch.py</code> (เปิด fusion ทั้งชุด + หน้าต่างภาพ, หุ่นไม่วิ่ง)</td>
+<td class="l">หน้าต่าง OpenCV / <code style="white-space:nowrap">/fusion/debug_image</code></td>
+</tr>
+<tr>
+<td class="l">TF กล้อง</td>
+<td class="l"><code>ros2 run tf2_ros static_transform_publisher --x 0.068 --y 0.04 --z 0.12 --roll -0.125 --pitch 0.036 --yaw -0.026 --frame-id base_footprint --child-frame-id camera_link</code></td>
+<td class="l"><code>ros2 run tf2_ros tf2_echo base_link camera_link</code></td>
+</tr>
+<tr>
+<td class="l">ตำแหน่งหุ่น</td>
+<td class="l"><code>ros2 run perception_final where_am_i</code> (ต้องมี AMCL)</td>
+<td class="l">พิมพ์ <code>[x, y, yaw]</code> ทุก 1 s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ลำดับที่แนะนำตอนโชว์ fusion แยกส่วน</strong> (หุ่นเปิด bringup + กล้อง):
+<code style="white-space:nowrap">scan_fix_node</code> → <code style="white-space:nowrap">image_rotate_node</code> → <code style="white-space:nowrap">yolo_tracker_node</code> (โชว์ <code style="white-space:nowrap">/detections</code>) → <code style="white-space:nowrap">fusion_node</code> (โชว์ <code style="white-space:nowrap">/fusion/objects</code> ว่า source = lidar/camera)
+→ ปิดทั้งหมดแล้ว <code style="white-space:nowrap">demo.launch.py</code> เพื่อโชว์ Nav2 หลบ</p>
+<p><strong>launch ทีละชุด:</strong> <code style="white-space:nowrap">fusion.launch.py</code> (กล้อง+YOLO+fusion+TF), <code>navigation.launch.py controller:=mppi fusion:=true relay:=true use_pid:=true extra_params:=mppi_narrow.yaml,fine_costmap.yaml</code> (= demo), <code style="white-space:nowrap">mapping.launch.py</code></p>
+<p><strong>คำสั่งดูระบบที่ใช้บ่อย:</strong> <code>ros2 node list</code> · <code>ros2 topic list -t</code> (มีชนิด) · <code>ros2 topic info /fusion/scan -v</code> · <code>ros2 topic hz &lt;topic&gt;</code> ·
+<code>ros2 interface show vision_msgs/msg/Detection2DArray</code> (ดูโครงสร้าง message) · <code>ros2 param get /fusion_node cam_z</code> · <code style="white-space:nowrap">rqt_graph</code></p>
+<h2>18. รูปแบบและชนิดของข้อมูล</h2>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>message</th>
+<th>topic</th>
+<th>field ที่ใช้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l"><code style="white-space:nowrap">sensor_msgs/LaserScan</code></td>
+<td class="l"><code style="white-space:nowrap">/scan</code>, <code style="white-space:nowrap">/scan_fixed</code>, <code style="white-space:nowrap">/fusion/scan</code></td>
+<td class="l"><code style="white-space:nowrap">ranges[]</code> [m], <code style="white-space:nowrap">angle_min</code>, <code style="white-space:nowrap">angle_increment</code> [rad]; มุม i = angle_min + i·inc; <code style="white-space:nowrap">inf</code> = ว่าง</td>
+</tr>
+<tr>
+<td class="l"><code>sensor_msgs/CompressedImage</code> → <code style="white-space:nowrap">Image</code></td>
+<td class="l"><code style="white-space:nowrap">/image_raw/compressed</code> → <code style="white-space:nowrap">/camera/image_raw</code></td>
+<td class="l">JPEG → BGR 240×320</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">sensor_msgs/CameraInfo</code></td>
+<td class="l"><code style="white-space:nowrap">/camera/camera_info</code></td>
+<td class="l"><code style="white-space:nowrap">k[9]</code>: fx = k[0], fy = k[4], cx = k[2], cy = k[5]</td>
+</tr>
+<tr>
+<td class="l"><code>vision_msgs/Detection2DArray</code></td>
+<td class="l"><code style="white-space:nowrap">/detections</code></td>
+<td class="l"><code style="white-space:nowrap">bbox.center.position.x/y</code>, <code style="white-space:nowrap">bbox.size_x/y</code> [px], <code>results[0].hypothesis.class_id/score</code>, <code style="white-space:nowrap">id</code> (track)</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">std_msgs/String</code> (JSON)</td>
+<td class="l"><code style="white-space:nowrap">/fusion/objects</code></td>
+<td class="l"><code>label, x, y, radius, distance, bearing_deg, source (lidar/camera), score</code> (x, y ใน base_link [m])</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">nav_msgs/Odometry</code></td>
+<td class="l"><code style="white-space:nowrap">/odom</code>, <code style="white-space:nowrap">/ekf/odom</code></td>
+<td class="l"><code style="white-space:nowrap">pose.pose</code>, <code style="white-space:nowrap">twist.twist.linear.x</code> (v), <code style="white-space:nowrap">angular.z</code> (ω)</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">sensor_msgs/Imu</code></td>
+<td class="l"><code style="white-space:nowrap">/imu</code></td>
+<td class="l"><code style="white-space:nowrap">angular_velocity.z</code> (gyro)</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">geometry_msgs/Twist</code></td>
+<td class="l"><code style="white-space:nowrap">/cmd_vel*</code></td>
+<td class="l"><code style="white-space:nowrap">linear.x</code> [m/s], <code style="white-space:nowrap">angular.z</code> [rad/s]</td>
+</tr>
+<tr>
+<td class="l"><code style="white-space:nowrap">nav_msgs/OccupancyGrid</code></td>
+<td class="l"><code style="white-space:nowrap">/map</code>, costmap</td>
+<td class="l">int8: −1 ไม่รู้, 0 ว่าง, 100 มีสิ่งกีดขวาง; 0.025 m/ช่อง</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ไฟล์:</strong> <code style="white-space:nowrap">summary.csv</code> (1 แถว/รอบ: status, t_total, min_front, min_all, n_stops, recoveries, note, …) ·
+<code style="white-space:nowrap">run_XX.csv</code> (20 Hz: t, x, y, yaw, v_cmd, w_cmd, min_front, cue, …) · <code style="white-space:nowrap">bags/</code> rosbag2 (.db3) · <code>maps/*.pgm + .yaml</code></p></body></html>

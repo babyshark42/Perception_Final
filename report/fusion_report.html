@@ -104,6 +104,30 @@ PC:        robot_relay ─► /odom_pc /tf_pc          image_rotate_node ─► 
 <tr><td class="l"><code style="white-space:nowrap">/fusion/objects</code></td><td>String (JSON)</td><td class="l">fusion_node → fusion_view_node, bag</td><td>10 Hz</td></tr>
 <tr><td class="l"><code style="white-space:nowrap">/cmd_vel_nav</code> → <code style="white-space:nowrap">/cmd_vel_auto</code> → <code style="white-space:nowrap">/cmd_vel</code></td><td>Twist</td><td class="l">MPPI → smoother → PID → หุ่น</td><td>20 Hz</td></tr>
 </table>
+<h3>2.2.2 รูปแบบและชนิดของข้อมูล</h3>
+<p>Message ที่ใช้ (field ที่โค้ดอ่าน/เขียนจริง)</p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ชนิด message</th><th>topic</th><th>รูปแบบข้อมูลที่ใช้</th></tr></thead>
+<tr><td class="l"><code style="white-space:nowrap">sensor_msgs/LaserScan</code></td><td class="l">/scan, /scan_fixed, /fusion/scan</td><td class="l"><code style="white-space:nowrap">ranges[]</code> ระยะ [m] ทีละมุม, <code style="white-space:nowrap">angle_min</code>, <code style="white-space:nowrap">angle_increment</code> [rad], <code style="white-space:nowrap">range_min/max</code>; มุม i = angle_min + i·angle_increment; <code style="white-space:nowrap">inf</code> = ไม่เจอ (fusion ใช้ล้าง costmap)</td></tr>
+<tr><td class="l"><code>sensor_msgs/CompressedImage → Image</code></td><td class="l">/image_raw/compressed → /camera/image_raw</td><td class="l">JPEG bytes → ภาพ BGR 8 bit 240×320 (หลังหมุน), frame <code style="white-space:nowrap">camera_optical_frame</code></td></tr>
+<tr><td class="l"><code style="white-space:nowrap">sensor_msgs/CameraInfo</code></td><td class="l">/camera/camera_info</td><td class="l"><code style="white-space:nowrap">k[9]</code> = intrinsic 3×3: fx = k[0], fy = k[4], cx = k[2], cy = k[5]; <code style="white-space:nowrap">width</code>, <code style="white-space:nowrap">height</code></td></tr>
+<tr><td class="l"><code>vision_msgs/Detection2DArray</code></td><td class="l">/detections</td><td class="l">ต่อ detection: <code style="white-space:nowrap">bbox.center.position.x/y</code>, <code style="white-space:nowrap">bbox.size_x/y</code> [pixel], <code>results[0].hypothesis.class_id</code> (เช่น "bottle"), <code style="white-space:nowrap">.score</code> (0–1), <code style="white-space:nowrap">id</code> = track id ของ ByteTrack</td></tr>
+<tr><td class="l"><code>std_msgs/String (JSON)</code></td><td class="l">/fusion/objects</td><td class="l">list ของวัตถุ (ตัวอย่าง): <code>{"label":"bottle","x":1.21,"y":-0.02,"radius":0.04,"distance":1.21,"bearing_deg":-0.9,"source":"camera","score":0.81}</code> — x, y [m] ใน base_link, source = lidar | camera</td></tr>
+<tr><td class="l"><code>visualization_msgs/MarkerArray</code></td><td class="l">/fusion/markers</td><td class="l">ทรงกระบอก (รัศมีตาม class) + ข้อความ สำหรับ RViz</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">nav_msgs/Odometry</code></td><td class="l">/odom, /odom_pc, /ekf/odom</td><td class="l"><code style="white-space:nowrap">pose.pose</code> (x, y, quaternion), <code style="white-space:nowrap">twist.twist.linear.x</code> = v [m/s], <code style="white-space:nowrap">angular.z</code> = ω [rad/s]</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">sensor_msgs/Imu</code></td><td class="l">/imu</td><td class="l"><code style="white-space:nowrap">angular_velocity.z</code> = อัตราหมุนจาก gyro [rad/s] (EKF ใช้ค่านี้)</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">geometry_msgs/Twist</code></td><td class="l">/cmd_vel_nav, /cmd_vel_auto, /cmd_vel</td><td class="l"><code style="white-space:nowrap">linear.x</code> = v [m/s], <code style="white-space:nowrap">angular.z</code> = ω [rad/s]</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">tf2_msgs/TFMessage</code></td><td class="l">/tf, /tf_static (/tf_pc)</td><td class="l">transform ระหว่าง frame: map → odom → base_footprint → base_link → base_scan / camera_link → camera_optical_frame</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">nav_msgs/OccupancyGrid</code></td><td class="l">/map, costmap</td><td class="l">ตาราง int8: −1 = ไม่รู้, 0 = ว่าง, 100 = สิ่งกีดขวาง; <code style="white-space:nowrap">info.resolution</code> 0.025 m/ช่อง</td></tr>
+</table>
+<p>ไฟล์ข้อมูลที่บันทึก</p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ไฟล์</th><th>รูปแบบ / เนื้อหา</th></tr></thead>
+<tr><td class="l"><code>results/&lt;session&gt;/&lt;กรณี&gt;/summary.csv</code></td><td class="l">CSV 1 แถวต่อรอบ: run, controller, case, stamp, status, t_total, t_straight, path_len, max_abs_lat, mean_abs_lat, heading_drift_deg, min_front, min_all, n_stops, recoveries, final_err, note</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">results/…/run_XX.csv</code></td><td class="l">CSV 20 Hz ต่อรอบ: t, x, y, yaw, along, lateral, v_cmd, w_cmd, v_odom, w_odom, min_front, min_all, recoveries, cue</td></tr>
+<tr><td class="l"><code>results/…/SESSION.md, logs/</code></td><td class="l">วันเวลา, git commit, ค่าที่ใช้ / log ของทุก launch</td></tr>
+<tr><td class="l"><code>bags/&lt;session&gt;/ (rosbag2, sqlite3 .db3)</code></td><td class="l">ทุก topic ข้างบนระหว่างวิ่ง (ไม่ขึ้น git) ใช้วิเคราะห์ย้อนหลัง (analyze_fusion.py)</td></tr>
+<tr><td class="l"><code>maps/&lt;name&gt;.pgm + .yaml</code></td><td class="l">แผนที่: รูป grayscale + resolution 0.025, origin, threshold (สร้างด้วย slam_toolbox + map_saver_cli)</td></tr>
+<tr><td class="l"><code style="white-space:nowrap">report/fusion_stats.csv</code></td><td class="l">ผลสถิติ: mean, SD, median, p ต่อกรณี/ตัวชี้วัด</td></tr>
+</table>
 <h3>2.3 ขั้นตอนใน fusion_node (ต่อ 1 detection)</h3>
 <ol>
 <li><b>กรอง:</b> ใช้เฉพาะ class ที่สนใจ (bottle, person, cup, chair, ...) และ score ≥ 0.35</li>
@@ -397,7 +421,7 @@ fusion จึงใช้กล้องหาวัตถุ แล้วใช
 </tbody>
 </table>
 <p><strong>สมการของ <code style="white-space:nowrap">ground_point()</code>:</strong></p>
-<pre style="font-size:7.5pt"><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
+<pre style="font-size:7.0pt"><code>d_cam = [(u − cx)/fx, (v − cy)/fy, 1]      ทิศของรังสีใน frame กล้อง
 d     = R · d_cam                          หมุนเข้า frame base
 p     = c + s·d,   s = −c_z / d_z          จุดที่รังสีตัดพื้น (c = ตำแหน่งกล้อง, c_z = ความสูงกล้อง)
 </code></pre>
@@ -700,7 +724,7 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <h2 style="page-break-before:always">ภาคผนวก ค: ติดตั้งและวิธีรัน</h2>
 <h3>ค.1 ติดตั้ง</h3>
 <p>ต้องมี: Ubuntu 22.04, ROS 2 Humble, Nav2, <code style="white-space:nowrap">turtlebot3_msgs</code>, GPU (NVIDIA) แนะนำสำหรับ YOLO</p>
-<pre style="font-size:8.5pt"><code class="language-bash">git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
+<pre style="font-size:7.0pt"><code class="language-bash">git clone https://github.com/babyshark42/Perception_Final.git ~/Perception_Final
 cd ~/Perception_Final
 # venv ที่มี ultralytics (YOLOv8) — ค่าเริ่มต้นใน env.sh ชี้ไปที่ ~/Perception_Week10/.venv
 #   และโมเดล yolov8n.pt (แก้ path ได้ที่ config/fusion.yaml: yolo_tracker_node.model)
@@ -711,7 +735,7 @@ cd ~/Perception_Final
 
 <h3>ค.2 วิธีรัน</h3>
 <h4>1. ฝั่งหุ่น (ssh เข้า Raspberry Pi)</h4>
-<pre style="font-size:7.5pt"><code class="language-bash">ssh ubuntu@&lt;ROBOT_IP&gt;
+<pre style="font-size:7.0pt"><code class="language-bash">ssh ubuntu@&lt;ROBOT_IP&gt;
 # นาฬิกา Pi ไม่มี RTC: ถ้า router ไม่มีเน็ต ให้ตั้งเวลาจากคอมก่อน (รันบนคอม)
 #   ssh -t ubuntu@&lt;ROBOT_IP&gt; &quot;sudo date -s @$(date +%s)&quot;
 export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01
@@ -733,7 +757,7 @@ python3 ~/Perception_Final/tools/check_robot.py --camera
 <code style="white-space:nowrap">/fusion/objects</code> ได้ระยะถูก จุด LiDAR ต้องพาดผ่านวัตถุที่สูงประมาณ 17 cm; ปรับค่า <code style="white-space:nowrap">cam_*</code> ใน
 <code style="white-space:nowrap">config/fusion.yaml</code> (ไม่ต้อง build ใหม่)</p>
 <h4>4. การทดลองตามแผน (LiDAR vs Fusion)</h4>
-<pre style="font-size:9.0pt"><code class="language-bash">STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
+<pre style="font-size:8.5pt"><code class="language-bash">STEPS=&quot;1 2&quot; ~/Perception_Final/tools/run_fusion.sh     # ขวดใส: 1 = LiDAR, 2 = fusion
 STEPS=&quot;3 4&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ขวา→ซ้าย
 STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ้าย→ขวา
 </code></pre>
@@ -741,12 +765,13 @@ STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเด�
 + RViz + อัด bag เอง; ผลอยู่ที่ <code>results/fusion_&lt;วันเวลา&gt;/</code> และ <code>bags/fusion_&lt;วันเวลา&gt;/</code>
 ตัวเลือก: <code style="white-space:nowrap">RVIZ=false</code>, <code style="white-space:nowrap">RELAY=false</code></p>
 <p><strong>สาธิตด้วยคำสั่งเดียว (ไม่ผ่านสคริปต์ทดลอง)</strong> — ใช้ค่าเดียวกับการทดลอง แล้วส่ง goal เองใน RViz ("2D Goal Pose"):</p>
-<pre style="font-size:8.0pt"><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
+<pre style="font-size:7.0pt"><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
 ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่างเดียว (ไว้เปรียบเทียบ)
 </code></pre>
 <p>ตรวจกล้อง/fusion โดยหุ่นไม่วิ่ง: <code>ros2 launch perception_final check_fusion.launch.py</code> (หรือ <code style="white-space:nowrap">tools/check_fusion.sh</code>)</p>
+<p>สนามอื่น: ทำ map ด้วย <code>ros2 launch perception_final mapping.launch.py</code> + teleop แล้ว <code>ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/&lt;ชื่อ&gt;</code> จากนั้นเพิ่ม <code>map:=~/Perception_Final/maps/&lt;ชื่อ&gt;.yaml</code> ท้ายคำสั่ง demo (หรือ <code>MAP=... tools/run_fusion.sh</code>); คำสั่งรันแยกทีละ node อยู่ใน cheat sheet หัวข้อ 16–17</p>
 <h4>5. วิเคราะห์ผล</h4>
-<pre style="font-size:9.0pt"><code class="language-bash">cd ~/Perception_Final
+<pre style="font-size:7.5pt"><code class="language-bash">cd ~/Perception_Final
 python3 tools/analyze_fusion.py bags/fusion_&lt;วันเวลา&gt;   # วิเคราะห์จาก bag
 python3 tools/report_stats.py         # สถิติ + กราฟในรายงาน
 python3 tools/arch_diagram.py         # แผนภาพ architecture (SVG/PNG)

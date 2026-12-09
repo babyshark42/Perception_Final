@@ -292,6 +292,8 @@ ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่�
 ```
 ตรวจกล้อง/fusion โดยหุ่นไม่วิ่ง: `ros2 launch perception_final check_fusion.launch.py` (หรือ `tools/check_fusion.sh`)
 
+สนามอื่น: ทำ map ด้วย `ros2 launch perception_final mapping.launch.py` + teleop แล้ว `ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/<ชื่อ>` จากนั้นเพิ่ม `map:=~/Perception_Final/maps/<ชื่อ>.yaml` ท้ายคำสั่ง demo (หรือ `MAP=... tools/run_fusion.sh`); คำสั่งรันแยกทีละ node อยู่ใน [cheat sheet หัวข้อ 16–17](docs/CHEAT_SHEET.md)
+
 ### 5. วิเคราะห์ผล
 ```bash
 cd ~/Perception_Final
@@ -359,4 +361,4 @@ COMMANDS.md                             คำสั่งทั้งหมด�
   ตรวจแล้วว่าถูกที่กลางภาพ (ขวดที่ 1.20 m วัดได้ 1.20–1.26 m, มุม 0°) แต่ขอบภาพยังคลาด
   (roll ~7° ชดเชยใน config แล้ว, focal length ยังไม่ได้ calibrate; รายงานหัวข้อ 4.7) — งานต่อจากนี้อยู่ที่ branch `calib-wip`
 - ขวดใสหน้าผนังสีขาว YOLO แทบมองไม่เห็น (fusion ช่วยได้เฉพาะเมื่อ YOLO เห็น)
-- เวอร์ชันที่ส่งงาน: tag [`v2.9-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.9-submit)
+- เวอร์ชันที่ส่งงาน: tag [`v2.10-submit`](https://github.com/babyshark42/Perception_Final/tree/v2.10-submit)

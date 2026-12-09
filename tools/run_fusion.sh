@@ -30,6 +30,7 @@ SESSION=${SESSION:-fusion_$(date +%Y%m%d_%H%M)}
 RES_DIR="$ROOT/results/$SESSION"; BAG_DIR="$ROOT/bags/$SESSION"; LOG_DIR="$RES_DIR/logs"
 CFG="$ROOT/ws/src/perception_final/config"
 EXTRA="$CFG/nav2/mppi_narrow.yaml,$CFG/nav2/fine_costmap.yaml"
+MAP=${MAP:-$ROOT/maps/l_field.yaml}   # another field: MAP=~/Perception_Final/maps/<name>.yaml
 mkdir -p "$RES_DIR" "$BAG_DIR" "$LOG_DIR"
 # RELAY=true (default): the throttled Pi sends /odom and /tf ONCE to robot_relay on the PC,
 # every PC node reads /odom_pc /tf_pc /tf_static_pc. 8 Dec: without it /odom fell to 8.6 Hz,
@@ -67,7 +68,7 @@ run_step() {   # step mode(lidar|fusion) case n field-text
     read -r -p "!! robot data missing or late - Enter to check again: " _; done
   local fus=false; [ "$mode" = fusion ] && fus=true
   setsid ros2 launch perception_final navigation.launch.py controller:=mppi rviz:=$RVIZ \
-      fusion:=$fus relay:=$RELAY extra_params:="$EXTRA" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
+      fusion:=$fus relay:=$RELAY extra_params:="$EXTRA" map:="$MAP" > "$LOG_DIR/nav_${step}_${mode}_${case}.log" 2>&1 &
   NAV_PID=$!
   echo "waiting for Nav2 ..."; for _ in $(seq 1 60); do ros2 action list 2>/dev/null | grep -q navigate_to_pose && break; sleep 1; done; sleep 3
   setsid ros2 bag record -o "$BAG_DIR/${step}_${mode}_${case}" $BAG_TOPICS > "$LOG_DIR/bag_${step}.log" 2>&1 &

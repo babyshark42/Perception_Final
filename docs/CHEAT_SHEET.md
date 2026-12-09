@@ -293,3 +293,84 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 | สนาม | ทาง 77 cm, ขาแรก 2.65 m + ขาสอง 2.3 m, ขวด 1.20 m (ขาแรก), GO ที่ 1.3 m ของขาสอง, 5 รอบ/กรณี |
 | ระบบ | 30 node (9 node เขียนเอง) |
 | ผล | fusion ช้ากว่า 13–23 s (p 0.016, 0.008), สำเร็จ 15/15 vs 14/15 |
+
+---
+
+## 16. ถ้าวันสอบเป็นสนามใหม่: ทำ map ใหม่ แล้วใช้ map นั้น
+
+ทุกคำสั่งฝั่งคอมต้องทำ `source ~/Perception_Final/env.sh` ก่อน (ตั้ง ROS, venv, DDS unicast; ต้อง `export ROBOT_IP=<IP หุ่น>` ก่อน)
+
+**ฝั่งหุ่น** (ssh): ตั้งเวลา → `export ROS_DOMAIN_ID=30 TURTLEBOT3_MODEL=burger LDS_MODEL=LDS-01` → `ros2 launch turtlebot3_bringup robot.launch.py`
+(ทำ map **ไม่ต้องเปิดกล้อง**) แล้วฝั่งคอมเช็ก: `python3 ~/Perception_Final/tools/check_robot.py` → ต้องได้ ROBOT OK
+
+**1) ทำ map** (วางหุ่นที่จุดเริ่ม: จุดนี้จะเป็น (0, 0) ของแผนที่)
+```bash
+# scan_fix + slam_toolbox (0.025 m/ช่อง) + RViz
+ros2 launch perception_final mapping.launch.py
+# อีก terminal: ขับช้า ๆ ให้ LiDAR เห็นผนังครบ
+ros2 run turtlebot3_teleop teleop_keyboard
+# (ไม่บังคับ) อัด bag ไว้กันพลาด
+~/Perception_Final/tools/record_bag.sh mapping --no-image
+# บันทึก map -> exam_field.pgm + exam_field.yaml
+ros2 run nav2_map_server map_saver_cli -f ~/Perception_Final/maps/exam_field
+# ถ้า map_saver ไม่สร้างไฟล์:
+python3 ~/Perception_Final/tools/map_from_bag.py bags/<bag> maps/exam_field
+```
+ตั้งชื่อใหม่เสมอ (**อย่าทับ `l_field`** ซึ่งเป็น map ของผลทดลองในรายงาน)
+
+**2) ใช้ map ใหม่**
+```bash
+# Camera-LiDAR fusion
+ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_field.yaml
+# LiDAR อย่างเดียว (เทียบ)
+ros2 launch perception_final demo.launch.py map:=~/Perception_Final/maps/exam_field.yaml fusion:=false
+```
+ใน RViz: **2D Pose Estimate** (ชี้ตำแหน่ง+ทิศหุ่น) → **2D Goal Pose** (ชี้จุดหมาย)
+
+**3) ถ้าจะรันการทดลองอัตโนมัติบนสนามใหม่** (ไม่จำเป็นสำหรับการสาธิต)
+- ขับหุ่นไปจุดเริ่ม/จุดหมายแล้วอ่านพิกัด: `ros2 run perception_final where_am_i` → แก้ `start`, `goal`, `seg_a`, `seg_b` ใน `config/experiment.yaml`
+- `MAP=~/Perception_Final/maps/exam_field.yaml STEPS="1 2" ~/Perception_Final/tools/run_fusion.sh`
+
+## 17. รันแยกทีละ node (โชว์ทีละส่วน)
+
+ตั้ง `C=~/Perception_Final/ws/src/perception_final/config` ก่อน ทุกคำสั่งทดสอบแล้วว่ารันแยกได้
+(รันแยกแบบนี้ = **ไม่ใช้ relay**: node อ่าน `/odom`, `/tf` จากหุ่นตรง ๆ)
+
+| ส่วน | คำสั่ง | ดูผล |
+|---|---|---|
+| แก้มุม LiDAR | `ros2 run perception_final scan_fix_node --ros-args --params-file $C/localization.yaml` | `ros2 topic hz /scan_fixed` (~5 Hz) |
+| relay | `ros2 run perception_final robot_relay` | `ros2 topic hz /odom_pc` |
+| EKF | `ros2 run perception_final ekf_node --ros-args --params-file $C/localization.yaml` | `ros2 topic echo /ekf/odom --field twist.twist` |
+| PID | `ros2 run perception_final drive_controller --ros-args --params-file $C/control.yaml` | teleop เข้า `/cmd_vel_manual`, ดู `/drive_controller/debug` |
+| ภาพกล้อง | `ros2 run perception_final image_rotate_node --ros-args --params-file $C/fusion.yaml` | `ros2 topic hz /camera/image_raw` (~30 Hz), RViz Image |
+| YOLO | `ros2 run perception_final yolo_tracker_node --ros-args --params-file $C/fusion.yaml` | `ros2 topic echo /detections --field detections` |
+| fusion ★ | `ros2 run perception_final fusion_node --ros-args --params-file $C/fusion.yaml` | `ros2 topic echo /fusion/objects`, RViz LaserScan `/fusion/scan` |
+| ภาพตรวจ calibration | `ros2 launch perception_final check_fusion.launch.py` (เปิด fusion ทั้งชุด + หน้าต่างภาพ, หุ่นไม่วิ่ง) | หน้าต่าง OpenCV / `/fusion/debug_image` |
+| TF กล้อง | `ros2 run tf2_ros static_transform_publisher --x 0.068 --y 0.04 --z 0.12 --roll -0.125 --pitch 0.036 --yaw -0.026 --frame-id base_footprint --child-frame-id camera_link` | `ros2 run tf2_ros tf2_echo base_link camera_link` |
+| ตำแหน่งหุ่น | `ros2 run perception_final where_am_i` (ต้องมี AMCL) | พิมพ์ `[x, y, yaw]` ทุก 1 s |
+
+**ลำดับที่แนะนำตอนโชว์ fusion แยกส่วน** (หุ่นเปิด bringup + กล้อง):
+`scan_fix_node` → `image_rotate_node` → `yolo_tracker_node` (โชว์ `/detections`) → `fusion_node` (โชว์ `/fusion/objects` ว่า source = lidar/camera)
+→ ปิดทั้งหมดแล้ว `demo.launch.py` เพื่อโชว์ Nav2 หลบ
+
+**launch ทีละชุด:** `fusion.launch.py` (กล้อง+YOLO+fusion+TF), `navigation.launch.py controller:=mppi fusion:=true relay:=true use_pid:=true extra_params:=mppi_narrow.yaml,fine_costmap.yaml` (= demo), `mapping.launch.py`
+
+**คำสั่งดูระบบที่ใช้บ่อย:** `ros2 node list` · `ros2 topic list -t` (มีชนิด) · `ros2 topic info /fusion/scan -v` · `ros2 topic hz <topic>` ·
+`ros2 interface show vision_msgs/msg/Detection2DArray` (ดูโครงสร้าง message) · `ros2 param get /fusion_node cam_z` · `rqt_graph`
+
+## 18. รูปแบบและชนิดของข้อมูล
+
+| message | topic | field ที่ใช้ |
+|---|---|---|
+| `sensor_msgs/LaserScan` | `/scan`, `/scan_fixed`, `/fusion/scan` | `ranges[]` [m], `angle_min`, `angle_increment` [rad]; มุม i = angle_min + i·inc; `inf` = ว่าง |
+| `sensor_msgs/CompressedImage` → `Image` | `/image_raw/compressed` → `/camera/image_raw` | JPEG → BGR 240×320 |
+| `sensor_msgs/CameraInfo` | `/camera/camera_info` | `k[9]`: fx = k[0], fy = k[4], cx = k[2], cy = k[5] |
+| `vision_msgs/Detection2DArray` | `/detections` | `bbox.center.position.x/y`, `bbox.size_x/y` [px], `results[0].hypothesis.class_id/score`, `id` (track) |
+| `std_msgs/String` (JSON) | `/fusion/objects` | `label, x, y, radius, distance, bearing_deg, source (lidar/camera), score` (x, y ใน base_link [m]) |
+| `nav_msgs/Odometry` | `/odom`, `/ekf/odom` | `pose.pose`, `twist.twist.linear.x` (v), `angular.z` (ω) |
+| `sensor_msgs/Imu` | `/imu` | `angular_velocity.z` (gyro) |
+| `geometry_msgs/Twist` | `/cmd_vel*` | `linear.x` [m/s], `angular.z` [rad/s] |
+| `nav_msgs/OccupancyGrid` | `/map`, costmap | int8: −1 ไม่รู้, 0 ว่าง, 100 มีสิ่งกีดขวาง; 0.025 m/ช่อง |
+
+**ไฟล์:** `summary.csv` (1 แถว/รอบ: status, t_total, min_front, min_all, n_stops, recoveries, note, …) ·
+`run_XX.csv` (20 Hz: t, x, y, yaw, v_cmd, w_cmd, min_front, cue, …) · `bags/` rosbag2 (.db3) · `maps/*.pgm + .yaml`

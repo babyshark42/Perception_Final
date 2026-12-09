@@ -45,7 +45,9 @@ def layout(doc):
     """
     def pre(m):
         text = html.unescape(re.sub(r'<[^>]+>', '', m.group(2)))
-        longest = max((len(x) for x in text.split('\n')), default=1)
+        # Thai glyphs come from a proportional fallback font and are wider than a mono cell
+        width = lambda line: sum(1.6 if '\u0e00' <= ch <= '\u0e7f' else 1 for ch in line)  # noqa: E731
+        longest = max((width(x) for x in text.split('\n')), default=1)
         pt = max(7.0, min(9.0, int(112 * 7 / max(longest, 1) * 2) / 2))
         return f'<pre style="font-size:{pt}pt"{m.group(1)}>{m.group(2)}</pre>'
     doc = re.sub(r'<pre(?: style="font-size:[\d.]+pt")?([^>]*)>(.*?)</pre>', pre, doc, flags=re.S)
