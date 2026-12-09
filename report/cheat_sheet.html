@@ -222,6 +222,8 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <li>ขอบผนังในภาพเอียง → <code style="white-space:nowrap">cam_roll</code></li>
 </ul>
 <hr />
+<p><img style="width:100%" alt="Ground-plane" src="figures/principle_ground_plane.png" /></p>
+<p><img style="width:100%" alt="Fusion" src="figures/principle_fusion.png" /></p>
 <h2>6. Nav2 (ส่วนที่ใช้ แต่ไม่ได้เขียนเอง — ต้องอธิบายหลักการได้)</h2>
 <table width="100%" border="1" cellpadding="3">
 <thead>
@@ -286,6 +288,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <li><strong>ต่างจาก DWB:</strong> DWB สุ่ม (v, ω) <strong>คงที่</strong> ทั้ง trajectory แล้วเลือกตัวดีสุดตัวเดียว; MPPI ให้ (v, ω) <strong>เปลี่ยนได้ทุก step</strong> แล้วเฉลี่ยถ่วงน้ำหนัก → ทางโค้ง/หลบลื่นกว่า</li>
 </ol>
 <hr />
+<p><img style="width:100%" alt="AMCL" src="figures/principle_amcl.png" /></p>
 <h2>7. Localization และเครือข่าย</h2>
 <ul>
 <li><strong><code style="white-space:nowrap">scan_fix_node</code>:</strong> LiDAR ติดหมุนไปทางซ้าย 1.8° (วัดใน Week 8) → เลื่อนมุมทุก scan +1.8° → แผนที่/AMCL/fusion ไม่เบี้ยว</li>
@@ -301,6 +304,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <p><strong>เวลา:</strong> Pi ไม่มี RTC + router ไม่มีเน็ต → เวลา Pi ผิดเป็นชั่วโมง/วัน → TF "extrapolation" → ต้องตั้งเวลาจากคอม (<code>sudo date -s @…</code>)</p>
 </li>
 </ul>
+<p><img style="width:100%" alt="EKF" src="figures/principle_ekf.png" /></p>
 <h2>8. Control: <code style="white-space:nowrap">drive_controller</code> (PID)</h2>
 <ul>
 <li>ปัญหา: หุ่นเลี้ยวเองประมาณ 1–2°/m (ล้อไม่เท่ากัน)</li>
@@ -308,6 +312,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <li><strong>Nav2 ยังเป็นคนตัดสินเส้นทาง</strong> PID แค่ทำให้หุ่นหมุนได้ตามที่สั่งจริง</li>
 </ul>
 <hr />
+<p><img style="width:100%" alt="PID" src="figures/principle_pid.png" /></p>
 <h2>9. การทดลอง</h2>
 <ul>
 <li>สนามรูปตัว L ทางกว้าง <strong>~77 cm</strong>: ขาแรก ~2.65 m → เลี้ยวขวา → ขาที่สอง ~2.3 m (รวม ~4.85 m), MPPI + costmap 2.5 cm + relay + PID <strong>เหมือนกันทุกโหมด</strong> ต่างแค่มี/ไม่มี fusion</li>

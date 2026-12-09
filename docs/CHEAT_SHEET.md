@@ -137,6 +137,10 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 
 ---
 
+![Ground-plane](../report/figures/principle_ground_plane.png)
+
+![Fusion](../report/figures/principle_fusion.png)
+
 ## 6. Nav2 (ส่วนที่ใช้ แต่ไม่ได้เขียนเอง — ต้องอธิบายหลักการได้)
 
 | ส่วน | หลักการ | ค่าที่ใช้ |
@@ -162,6 +166,8 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 
 ---
 
+![AMCL](../report/figures/principle_amcl.png)
+
 ## 7. Localization และเครือข่าย
 
 - **`scan_fix_node`:** LiDAR ติดหมุนไปทางซ้าย 1.8° (วัดใน Week 8) → เลื่อนมุมทุก scan +1.8° → แผนที่/AMCL/fusion ไม่เบี้ยว
@@ -171,12 +177,16 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
   วัด: ความเร็วล้อ v (σ 0.02), ω จากล้อ (σ 0.10 — ล้อลื่นตอนเลี้ยว), **ω จาก gyro (σ 0.02 — เชื่อกว่า)** → ได้อัตราหมุนที่ดีกว่า encoder อย่างเดียว
 - **เวลา:** Pi ไม่มี RTC + router ไม่มีเน็ต → เวลา Pi ผิดเป็นชั่วโมง/วัน → TF "extrapolation" → ต้องตั้งเวลาจากคอม (`sudo date -s @…`)
 
+![EKF](../report/figures/principle_ekf.png)
+
 ## 8. Control: `drive_controller` (PID)
 - ปัญหา: หุ่นเลี้ยวเองประมาณ 1–2°/m (ล้อไม่เท่ากัน)
 - **RATE mode:** `ω_out = ω_ref + PID(ω_ref − ω_measured)` (ω_measured จาก EKF) gains `[kp, ki, kd] = [0.5, 1.0, 0]`, แก้ได้ไม่เกิน ±0.3 rad/s, EKF ขาดเกิน 0.3 s → ส่งผ่านไม่แก้ (PASS)
 - **Nav2 ยังเป็นคนตัดสินเส้นทาง** PID แค่ทำให้หุ่นหมุนได้ตามที่สั่งจริง
 
 ---
+
+![PID](../report/figures/principle_pid.png)
 
 ## 9. การทดลอง
 

@@ -71,6 +71,7 @@ def main():
 
     # exam cheat sheet (docs/CHEAT_SHEET.md) with the same style
     cs = to_html((ROOT / 'docs/CHEAT_SHEET.md').read_text())
+    cs = cs.replace('src="../report/figures/', 'src="figures/').replace('<img ', '<img style="width:100%" ')  # md is in docs/, html in report/
     (ROOT / 'report/cheat_sheet.html').write_text(layout(
         f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Cheat Sheet</title>{css}'
         f'<style>body{{font-size:15pt}}</style></head><body>{cs}</body></html>'))
