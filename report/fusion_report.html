@@ -208,7 +208,7 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 9 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
 <h3>4.3 สถิติ: LiDAR กับ Fusion ต่างกันจริงไหม</h3>
 <p>ใช้ <b>Mann-Whitney U test</b> (two-sided) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ); p คำนวณแบบ exact เมื่อไม่มีค่าซ้ำ ส่วน † = มีค่าซ้ำ (เช่น recovery = 0 หลายรอบ) จึงใช้ normal approximation ที่แก้ค่าซ้ำ (tie correction)</p>
-<table width="100%" border="1" cellpadding="3"><thead><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (α = 0.05)</th></tr></thead>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>กรณี</th><th>ตัวชี้วัด</th><th>LiDAR mean ± SD</th><th>LiDAR median [min–max]</th><th>Fusion mean ± SD</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (ระดับนัยสำคัญ 0.05)</th></tr></thead>
 <tr><td>ขวดใส</td><td class="l">เวลาวิ่ง (s)</td><td>35.4 ± 0.6 (n=4)</td><td>35.5 [34.8–36.0]</td><td>58.7 ± 19.9 (n=5)</td><td>50.9 [39.2–90.9]</td><td>0.016</td><td class="l">ต่างอย่างมีนัยสำคัญ</td></tr>
 <tr><td>ขวดใส</td><td class="l">ระยะใกล้สุดด้านหน้า min_front (m)</td><td>0.265 ± 0.119 (n=5)</td><td>0.262 [0.150–0.433]</td><td>0.291 ± 0.018 (n=5)</td><td>0.299 [0.261–0.306]</td><td>0.841</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
 <tr><td>ขวดใส</td><td class="l">จำนวน recovery ต่อรอบ</td><td>3.2 ± 7.2 (n=5)</td><td>0.0 [0.0–16.0]</td><td>2.8 ± 4.1 (n=5)</td><td>1.0 [0.0–10.0]</td><td>0.264†</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
@@ -268,6 +268,31 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 — จุดนี้เป็นข้อด้อยสำคัญของการหาระยะด้วยกล้องอย่างเดียว</p>
 <p><b>ขวดใสกับพื้นหลัง:</b> ขวดใสใบเดียวกันที่ระยะใกล้เคียงกัน YOLO ให้ score 0.79–0.90 เมื่อด้านหลังมีของสีเข้ม แต่<b>ไม่เจอเลย</b>เมื่อด้านหลังเป็นผนังขาว
 (ทดสอบซ้ำโดยลดเกณฑ์ score ถึง 0.05 ก็ยังไม่เจอ) — ความสามารถของ fusion กับวัตถุใสจึงขึ้นกับฉากหลัง</p>
+<h3>4.8 ผลหลังปรับปรุง (9 ธ.ค.: GPU + calibrate + กล้องตำแหน่งใหม่)</h3>
+<p>Session <code style="white-space:nowrap">fusion_20261209_1418</code>, ขวดใสห่างจุดเริ่ม 1.20 m ตั้งค่า Nav2 เหมือนหัวข้อ 4.1 ทุกอย่าง
+LiDAR 5 รอบ, Fusion 3 รอบ (ตั้งใจ 5 รอบ แต่หยุดเพราะปัญหาเครือข่าย ดูหัวข้อ 7) ระหว่างวิ่ง YOLO บน GPU ได้ <b>20.4 Hz</b>
+เห็น <code style="white-space:nowrap">bottle</code> 169 ครั้ง และ fusion ส่งวัตถุเข้า costmap 117 ครั้ง (ระยะจาก LiDAR 103, จากกล้อง 18)</p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>ตัวชี้วัด</th><th>LiDAR median [min–max]</th><th>Fusion median [min–max]</th><th>p (Mann-Whitney U)</th><th>แปลผล (ระดับนัยสำคัญ 0.05)</th></tr></thead>
+<tr><td class="l">สำเร็จ</td><td>4/5 (รอบ 4 ABORTED, บันทึก "odom delay")</td><td>3/3</td><td>—</td><td class="l">—</td></tr>
+<tr><td class="l">เวลาวิ่ง (s, รอบที่สำเร็จ)</td><td>47.0 [37.4–53.4] (n=4)</td><td>51.6 [36.9–53.0] (n=3)</td><td>0.63</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+<tr><td class="l">min_front (m)</td><td>0.145 [0.140–0.168] (n=5)</td><td><b>0.286 [0.257–0.312]</b> (n=3)</td><td><b>0.036</b></td><td class="l">ต่างอย่างมีนัยสำคัญ (fusion ห่างกว่า)</td></tr>
+<tr><td class="l">recovery ต่อรอบ</td><td>5 [3–22] (n=5)</td><td>2 [1–3] (n=3)</td><td>0.051</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ (ใกล้เกณฑ์)</td></tr>
+<tr><td class="l">ความยาวเส้นทาง (m)</td><td>5.26 [4.81–5.86] (n=4)</td><td>4.93 [4.84–4.95] (n=3)</td><td>0.40</td><td class="l">ไม่พบความต่างที่มีนัยสำคัญ</td></tr>
+</table>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_20261209_metrics.png" style="width:100%"><figcaption class="note">รูปที่ 12 ผลรายรอบ 9 ธ.ค.: จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = รอบ ABORTED</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_20261209_frames.png" style="width:70%"><figcaption class="note">รูปที่ 13 ภาพจริงจาก bag (<code style="white-space:nowrap">/detections/image</code>) ระหว่างวิ่ง fusion:
+(ซ้าย) ขวดใสระยะใกล้ กรอบคลุมทั้งขวด; (ขวา) ขวดใสระยะไกล กรอบคลุมแค่ส่วนบนของขวด ขอบล่างของกรอบจึงไม่ใช่จุดแตะพื้น (ข้อจำกัดในหัวข้อ 4.7)</figcaption></figure>
+<p><b>อ่านผล:</b></p>
+<ul>
+<li><b>fusion ไม่ช้ากว่า LiDAR แล้ว:</b> 8 ธ.ค. (YOLO บน CPU, ค่ากล้องเดา) fusion ช้ากว่า +23 s (p = 0.016) แต่หลังปรับปรุงเวลาไม่ต่างกัน (p = 0.63)
+สอดคล้องกับที่ไม่พบ phantom obstacle ที่ขอบขวาของภาพอีก</li>
+<li><b>fusion เว้นระยะมากกว่า:</b> min_front ของ fusion ทุกรอบ (0.26–0.31 m) มากกว่า LiDAR ทุกรอบ (0.14–0.17 m), p = 0.036
+min_front วัดจากจุด LiDAR (ผนังและของที่ LiDAR เห็น) จึงบอกว่าหุ่นวิ่งในแนวที่ห่างสิ่งกีดขวางมากกว่า ไม่ได้วัดระยะถึงขวดใสโดยตรง</li>
+<li><b>ข้อจำกัด:</b> fusion มีเพียง 3 รอบ (p ต่ำสุดที่เป็นไปได้สำหรับ 3 กับ 5 รอบคือ 0.036) ผลจึงควรยืนยันด้วยการเก็บเพิ่ม
+ไม่มีการบันทึกว่าชนขวดในทั้งสองโหมด</li>
+<li><b>ทดลองเสริม (n = 1):</b> หลังแก้ DDS วางขวดทึบ 2 ใบระหว่างทาง (<code style="white-space:nowrap">fusion_20261209_dds</code>) เส้นทางสองโหมดแทบทับกันเพราะ LiDAR เห็นขวดทึบเอง
+fusion ใช้ 61.6 s เทียบกับ 46.3 s ของ LiDAR เพราะหยุดรวม 25.5 s (LiDAR 10.4 s) มีโหมดละรอบเดียวจึงสรุปเชิงสถิติไม่ได้</li>
+</ul>
 <h2>5. เปรียบเทียบข้อดีข้อด้อย</h2>
 <table width="100%" border="1" cellpadding="3"><thead><tr><th>หัวข้อ</th><th>LiDAR อย่างเดียว</th><th>Camera-LiDAR Fusion</th></tr></thead>
 <tr><td class="l">วัตถุใส / เตี้ยกว่าระนาบสแกน</td><td class="l">❌ ไม่เห็น ขวดใสโปร่งต่อ laser (Assignment 10 รอบ 9, sim ทับขวด)</td><td class="l">✅ เห็นได้จากกล้อง + ระยะจากจุดตัดพื้น (sim อ้อมผ่าน +8.7 cm) — แต่บนหุ่นจริง YOLO เห็นขวดใสเฉพาะเมื่อพื้นหลังมีสี/ลวดลาย; หน้าผนังขาวมองไม่เห็นเลย (หัวข้อ 4.7)</td></tr>
@@ -286,17 +311,21 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 (2) <b>กำลังประมวลผล</b> ให้ YOLO ทันเวลา, (3) <b>ความแม่นของ detector</b> (false positive และขวดใสที่ระยะไกล)
 เมื่อเงื่อนไขไม่ครบ fusion เพิ่ม phantom obstacle จนวิ่งช้ากว่า LiDAR อย่างเดียว ในสนามนี้ LiDAR อย่างเดียวจึงให้ผลดีกว่าในเชิงเวลาและความสม่ำเสมอ
 ส่วน fusion เป็นทางเลือกที่จำเป็นเมื่อมีวัตถุที่ LiDAR มองไม่เห็นในเส้นทางจริง</p>
+<p><b>หลังปรับปรุง (หัวข้อ 4.8):</b> เมื่อ YOLO อยู่บน GPU (20 Hz) และ calibrate กล้องแล้ว fusion ไม่ช้ากว่า LiDAR อย่างมีนัยสำคัญอีก (p = 0.63)
+และเว้นระยะสิ่งกีดขวางด้านหน้ามากกว่า (p = 0.036, fusion 3 รอบ) แสดงว่าจุดอ่อนข้อ (1) และ (2) แก้ได้จริง ส่วนข้อ (3) ยังเหลือ
+(กรอบ YOLO ไม่ถึงก้นขวดใสที่ระยะไกล, ไม่เห็นขวดใสหน้าผนังขาว)</p>
 
 <h2>6. สถานะและงานที่เหลือ</h2>
 <ul>
 <li>✅ เก็บข้อมูลครบ: LiDAR vs Fusion × (ขวด, คน ขวา→ซ้าย, คน ซ้าย→ขวา) อย่างละ 5 รอบ; Assignment 10 คน ซ้าย→ขวา (DWB, MPPI)</li>
 <li>✅ ปรับปรุง: YOLO บน GPU (2.4 → 23.5 Hz), calibrate กล้อง, ย้ายกล้องให้ตรงขึ้น (phantom obstacle ที่ขอบขวาไม่พบอีกหลังย้าย)</li>
-<li>⚠️ รอบปรับปรุงมีเพียง 1 รอบ (ขวดใส, กล้องตำแหน่งเดิมที่ calibrate แล้ว) — ยังสรุปผลก่อน/หลังเชิงสถิติไม่ได้</li>
+<li>✅ ทดลองหลังปรับปรุง 9 ธ.ค.: LiDAR 5 รอบ vs Fusion 3 รอบ (หัวข้อ 4.8), บันทึกภาพจาก YOLO ลง bag แล้วทำเป็นวิดีโอได้</li>
+<li>⚠️ Fusion หลังปรับปรุงมี 3 รอบ (ไม่ครบ 5) — ควรเก็บเพิ่มเพื่อยืนยัน</li>
 <li>⏳ intrinsic calibration (focal length) ด้วย ArUco/checkerboard และตรวจระยะที่ขอบภาพ</li>
 <li>⏳ ตัวกรองพื้นหลังสำหรับขวดใสที่อยู่ใกล้ผนัง (<code style="white-space:nowrap">background_gap</code>)</li>
 </ul>
 
-<h2>7. ปัญหาที่พบระหว่างทดลอง (สรุป; รายละเอียดใน <code style="white-space:nowrap">docs/PROBLEMS.md</code> ข้อ 17–33)</h2>
+<h2>7. ปัญหาที่พบระหว่างทดลอง (สรุป; รายละเอียดใน <code style="white-space:nowrap">docs/PROBLEMS.md</code> ข้อ 17–35)</h2>
 <table width="100%" border="1" cellpadding="3"><thead><tr><th>ปัญหา</th><th>สาเหตุ</th><th>การแก้</th></tr></thead>
 <tr><td class="l">delay ทุก topic เป็นวัน/ชั่วโมง</td><td class="l">Pi ไม่มี RTC, router ไม่มีเน็ต</td><td class="l">ตั้งเวลาผ่าน ssh, check_robot.py วินิจฉัยอัตโนมัติ</td></tr>
 <tr><td class="l">Pi ไฟตก 0x50005, 600 MHz</td><td class="l">จ่ายไฟจาก OpenCR</td><td class="l">ลดโหลด (relay, ปิดกล้องเมื่อไม่ใช้)</td></tr>
@@ -309,6 +338,8 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">ภาพเอียง 7° หลังย้ายกล้อง</td><td class="l">ขายึดกล้องเอียง</td><td class="l"><code style="white-space:nowrap">cam_roll</code> −0.125 จากความลาดขอบผนังในภาพ</td></tr>
 <tr><td class="l">YOLO ไม่เห็นขวดใสหน้าผนังขาว</td><td class="l">วัตถุใสไม่มี contrast กับพื้นหลัง</td><td class="l">ข้อจำกัด (บันทึกในรายงาน)</td></tr>
 <tr><td class="l">ระยะจากกล้องคลาดที่ขอบภาพ</td><td class="l">กรอบ YOLO ไม่ถึงก้นขวด, focal length เดา</td><td class="l">⏳ intrinsic calibration</td></tr>
+<tr><td class="l">รอบ "fusion" 5 รอบไม่มี detection เลย</td><td class="l">driver NVIDIA อัปเดตเองแล้วไม่รีบูต → CUDA ใช้ไม่ได้ → YOLO crash แต่ Nav2 วิ่งต่อ</td><td class="l">รีบูต; ทิ้งข้อมูลชุดนั้น (<code style="white-space:nowrap">_INVALID_nogpu</code>); สคริปต์หยุดเองถ้า 30 s ไม่มี /detections</td></tr>
+<tr><td class="l">ภาพกล้องไม่มาเมื่อเปิด Nav2 ทั้งชุด</td><td class="l">คอมต่อสองเครือข่าย (WiFi หุ่น + เน็ตมือถือทาง USB) DDS ประกาศทั้งสอง IP</td><td class="l">FastDDS ใช้เฉพาะ interface ที่ไปถึงหุ่น (env.sh) → ภาพ 30 fps, หน่วง 55 ms</td></tr>
 </table>
 <h2 style="page-break-before:always">ภาคผนวก ก: อธิบายโค้ดแบบละเอียด</h2>
 <p>เอกสารนี้อธิบายโค้ดทีละส่วน เรียงตามเส้นทางของข้อมูล ตั้งแต่เซนเซอร์บนหุ่นจนถึงคำสั่งเคลื่อนที่ และเครื่องมือที่ใช้ทดลองและวิเคราะห์ผล
@@ -1054,6 +1085,20 @@ python3 ~/Perception_Final/tools/report_stats.py      # สถิติ + กร
 <h3>ขวดใส — Fusion หลังปรับปรุง (GPU + calibrate)</h3><p class="note"><code>results/fusion_20261208_1643/mppi_fusion_static_bottle/summary.csv</code></p>
 <table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>
 <tr><td>1</td><td>SUCCEEDED</td><td>83.33</td><td>17.1</td><td>0.264</td><td>0.237</td><td>0.123</td><td>0</td><td>3</td><td class="l">1 round</td></tr>
+</table>
+<h3>ขวดใส 9 ธ.ค. — LiDAR</h3><p class="note"><code>results/fusion_20261209_1418/mppi_lidar_static_bottle/summary.csv</code></p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุ</th></tr></thead>
+<tr><td>1</td><td>SUCCEEDED</td><td>37.43</td><td>15.45</td><td>0.214</td><td>0.168</td><td>0.121</td><td>0</td><td>4</td><td class="l">2 bottle right side</td></tr>
+<tr><td>2</td><td>SUCCEEDED</td><td>40.84</td><td>16.15</td><td>0.169</td><td>0.143</td><td>0.124</td><td>0</td><td>3</td><td class="l">2 bottle right side</td></tr>
+<tr><td>3</td><td>SUCCEEDED</td><td>53.36</td><td>15.75</td><td>0.192</td><td>0.14</td><td>0.125</td><td>0</td><td>5</td><td class="l">2 bottle right side (backward before go)</td></tr>
+<tr><td>4</td><td>ABORTED</td><td>26.49</td><td>0.0</td><td></td><td>0.145</td><td>0.145</td><td>0</td><td>22</td><td class="l">odom delay</td></tr>
+<tr><td>5</td><td>SUCCEEDED</td><td>53.21</td><td>16.0</td><td>0.197</td><td>0.155</td><td>0.15</td><td>0</td><td>9</td><td class="l">2 bottle right side</td></tr>
+</table>
+<h3>ขวดใส 9 ธ.ค. — Fusion (GPU + calibrate + กล้องตำแหน่งใหม่)</h3><p class="note"><code>results/fusion_20261209_1418/mppi_fusion_static_bottle/summary.csv</code></p>
+<table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุ</th></tr></thead>
+<tr><td>1</td><td>SUCCEEDED</td><td>36.94</td><td>16.1</td><td>0.217</td><td>0.312</td><td>0.139</td><td>0</td><td>3</td><td class="l"></td></tr>
+<tr><td>2</td><td>SUCCEEDED</td><td>52.95</td><td>16.45</td><td>0.191</td><td>0.257</td><td>0.156</td><td>0</td><td>1</td><td class="l">odom delay</td></tr>
+<tr><td>3</td><td>SUCCEEDED</td><td>51.6</td><td>15.35</td><td>0.205</td><td>0.286</td><td>0.146</td><td>0</td><td>2</td><td class="l"></td></tr>
 </table>
 <h3>Assignment 10: คน ซ้าย→ขวา — DWB</h3><p class="note"><code>results/final_20261208_1550/dwb_cross_lr/summary.csv</code></p>
 <table width="100%" border="1" cellpadding="3"><thead><tr><th>รอบ</th><th>สถานะ</th><th>เวลา (s)</th><th>ช่วงตรง (s)</th><th>เบี่ยงข้างสูงสุด (m)</th><th>min_front (m)</th><th>min_all (m)</th><th>หยุด</th><th>recovery</th><th>หมายเหตุผู้ทดลอง</th></tr></thead>

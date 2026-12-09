@@ -305,6 +305,24 @@
 - **ต่อ:** intrinsic calibration (ArUco/checkerboard) + วัดตำแหน่งวัตถุด้วยตลับเมตรหลายจุดทั่วภาพ
 - **สถานะ:** ⏳
 
+## 34. รอบ "fusion" 5 รอบไม่มี detection เลย (9 ธ.ค.)
+- **อาการ:** step fusion วิ่งครบ 5/5 เร็วผิดปกติ (~35.5 s) ภาพใน RViz ไม่อัปเดต
+- **สาเหตุ:** driver NVIDIA อัปเดตอัตโนมัติ 09:42 (580.178 → 580.196) แต่ยังไม่รีบูต → `nvidia-smi`: Driver/library version mismatch,
+  `torch.cuda.is_available()` False → `yolo_tracker_node` (device 0) crash ที่ภาพแรก แต่ launch ไม่หยุด Nav2 จึงวิ่งแบบ LiDAR ล้วน
+  (bag: /detections 0, /fusion/objects ว่างทั้ง 4317 ข้อความ)
+- **แก้:** รีบูตคอม; ข้อมูลชุดนั้นเปลี่ยนชื่อเป็น `*_INVALID_nogpu`; `run_fusion.sh` / `bottle_test.sh` รอ /detections 30 s ก่อนเริ่ม ไม่มีก็หยุด
+  (`tools/wait_topic.py`); ป้องกันซ้ำได้ด้วย `sudo apt-mark hold` แพ็กเกจ nvidia
+- **สถานะ:** ✅
+
+## 35. ภาพกล้องไม่มาเมื่อเปิด Nav2 ทั้งชุด (9 ธ.ค.)
+- **อาการ:** `check_robot.py` เห็นกล้อง 30 Hz และ fusion อย่างเดียว (`check_fusion`) ทำงาน แต่เมื่อเปิด `navigation.launch.py fusion:=true`
+  `image_rotate_node` ขึ้น "No compressed frames received yet" ตลอด, controller_server ขึ้นไม่ครบ
+- **สาเหตุ:** คอมต่อสองเครือข่าย: WiFi หุ่น (192.168.0.x) + เน็ตมือถือผ่าน USB (10.116.x, เป็น default route)
+  FastDDS ประกาศทุก IP ของคอม เมื่อมี participant จำนวนมาก (Nav2) การส่งภาพจากหุ่นจึงไม่ถึง
+- **แก้:** `env.sh` หา IP ของคอมฝั่งหุ่น (`ip route get $ROBOT_IP`) แล้วให้ FastDDS ใช้ UDP เฉพาะ interface นั้น + loopback + SHM
+  (`config_dds/fastdds_unicast.xml`, interfaceWhiteList) → ภาพ 30 fps, stamp age 55 ms (เดิม ~140 ms), YOLO 30 FPS
+- **สถานะ:** ✅
+
 ## ข้อสังเกตอื่น
 
 - **หุ่นวิ่งเบี้ยวไหม:** ทิศที่วิ่งจริงเทียบกับทิศที่หุ่นหัน (AMCL) ต่างกัน median −0.5° (dwb_static 10 รอบ)
