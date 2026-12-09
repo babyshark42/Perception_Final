@@ -10,7 +10,6 @@ in the corner so a frame can be matched to run_XX.csv / the bag.
 """
 import argparse
 import os
-import statistics
 
 import cv2
 import numpy as np
@@ -51,8 +50,10 @@ def main():
         frames.append((t, deserialize_message(data, get_message(mtype))))
     if not frames:
         raise SystemExit(f'no messages on {a.topic}')
-    gaps = [(b[0] - f[0]) * 1e-9 for f, b in zip(frames, frames[1:])]
-    fps = max(1.0, min(60.0, a.speed / statistics.median(gaps))) if gaps else 10.0
+    # average rate over the whole bag (frames / duration): the median gap is the camera's
+    # 30 fps, but dropped frames make the real rate lower -> the video would play too fast
+    dur_s = (frames[-1][0] - frames[0][0]) * 1e-9
+    fps = max(1.0, min(60.0, a.speed * (len(frames) - 1) / dur_s)) if dur_s > 0 else 10.0
 
     t0, writer = frames[0][0], None
     for t, m in frames:
