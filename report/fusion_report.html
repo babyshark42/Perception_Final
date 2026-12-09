@@ -177,7 +177,7 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 
 <h3>4.2 ดูด้วยกราฟ</h3>
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_metrics.png" style="width:100%"><figcaption class="note">รูปที่ 2 ผลทุกรอบ: จุด = 1 รอบ, เส้นดำ = median, จุดกลวง = รอบที่ไม่สำเร็จ — fusion (ส้ม) ใช้เวลานานกว่าในกรณีขวดและคนเดินขวาไปซ้าย และมี recovery มากกว่า ส่วนระยะใกล้สุดด้านหน้าใกล้เคียงกัน</figcaption></figure>
-<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 3 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะสิ่งกีดขวางผี แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
+<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_progress.png" style="width:100%"><figcaption class="note">รูปที่ 3 ระยะที่หุ่นวิ่งได้หลังส่ง goal: LiDAR (น้ำเงิน) ออกตัวทันทีทุกรอบ, fusion (ส้ม) หลายรอบ "ค้าง" ที่ประมาณ 0.2 m นาน 15–40 s เพราะ phantom obstacle (สิ่งกีดขวางที่ไม่มีอยู่จริง) แล้วจึงวิ่งต่อด้วยความเร็วเท่าเดิม</figcaption></figure>
 <figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_paths.png" style="width:100%"><figcaption class="note">รูปที่ 4 เส้นทางในแผนที่ กรณีขวดใส 5 รอบ: ทั้งสองโหมดผ่านขวดได้โดยไม่ชน (ยืนยันจากผู้ทดลอง) ตำแหน่งขวดเป็นค่าประมาณจากการวัด ใช้ตัดสินระยะห่างระดับ cm ไม่ได้</figcaption></figure>
 <h3>4.3 สถิติ: LiDAR กับ Fusion ต่างกันจริงไหม</h3>
 <p>ใช้ <b>Mann-Whitney U test</b> (two-sided) เทียบ 5 รอบ LiDAR กับ 5 รอบ Fusion ในแต่ละกรณี เลือกวิธีนี้เพราะข้อมูลน้อย (n = 5) และไม่ควรสมมติว่าข้อมูลกระจายแบบปกติ จึงใช้ลำดับ (rank) แทนค่าจริง ทนต่อรอบผิดปกติ เช่น 102 s ได้ดี; เกณฑ์ α = 0.05 (เวลาใช้เฉพาะรอบที่สำเร็จ); p คำนวณแบบ exact เมื่อไม่มีค่าซ้ำ ส่วน † = มีค่าซ้ำ (เช่น recovery = 0 หลายรอบ) จึงใช้ normal approximation ที่แก้ค่าซ้ำ (tie correction)</p>
@@ -196,13 +196,13 @@ LiDAR ขวดใส รอบ 2 ABORTED (ผู้ทดลองไม่ท�
 <h3>4.4 สิ่งที่ข้อมูลบอก</h3>
 <ol>
 <li><b>Fusion ช้ากว่า LiDAR ชัดเจน</b> (ขวด +23 s, คน ขวา→ซ้าย +13 s) และมี recovery มากกว่า
-ส่วนใหญ่ไม่ได้มาจากการหลบขวดจริง แต่มาจาก "สิ่งกีดขวางผี" (ข้อ 3)</li>
+ส่วนใหญ่ไม่ได้มาจากการหลบขวดจริง แต่มาจาก phantom obstacle (ข้อ 3)</li>
 <li><b>Fusion แทบไม่เห็นคนในชุดเก็บข้อมูลหลัก:</b> YOLO รันบน CPU ได้เพียง ~2 Hz ระหว่างวิ่ง (CPU ถูก Nav2, RViz, EKF ใช้)
 ชุดคนเดิน ซ้าย→ขวา 3 ใน 5 รอบ fusion ไม่ได้รับ detection ของคนเลย คนเดินผ่านมุมกล้อง ~48° ในเวลาไม่ถึง 1 s
 ผลของ "fusion" ในชุดคนเดินจึงแทบเป็น LiDAR อย่างเดียวที่ทำงานพร้อมภาระเพิ่ม
 ย้าย YOLO ไป GPU (GTX 960M) แล้วได้ 23.5 Hz ระหว่างวิ่ง<figure style="margin:8pt 0;text-align:center"><img src="figures/fusion_yolo_rate.png" style="width:100%"><figcaption class="note">รูปที่ 5 ความเร็ว YOLO: บน CPU ระหว่างวิ่งเหลือ 2.4 Hz เพราะแย่ง CPU กับ Nav2, ย้ายไป GPU ได้ 23.5 Hz</figcaption></figure>
 </li>
-<li><b>สิ่งกีดขวางผีทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.17–0.21 m ใน 15 s แรกและหมุนถึง 78°
+<li><b>phantom obstacle ทางด้านขวา:</b> ชุดขวดใส fusion รอบ 2–5 หุ่นขยับได้เพียง 0.17–0.21 m ใน 15 s แรกและหมุนถึง 78°
 (LiDAR อย่างเดียวขยับ ~2 m) รอบปรับปรุงหุ่นค้างที่จุดเริ่ม ~80 s ระหว่างนั้น YOLO ตรวจจับ "bottle" ~240 ครั้ง
 แต่<b>ทุกกรอบชิดขอบขวาของภาพ</b> ไม่ใช่ขวดใสกลางทาง ขวดใสจริงตรวจจับได้เพียงครั้งเดียวที่ระยะ ~0.8 m
 — หลังย้ายกล้องไม่พบกรอบที่ขอบขวาอีก (หัวข้อ 4.7)</li>
@@ -246,7 +246,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">วัตถุใส / เตี้ยกว่าระนาบสแกน</td><td class="l">❌ ไม่เห็น ขวดใสโปร่งต่อ laser (Assignment 10 รอบ 9, sim ทับขวด)</td><td class="l">✅ เห็นได้จากกล้อง + ระยะจากจุดตัดพื้น (sim อ้อมผ่าน +8.7 cm) — แต่บนหุ่นจริง YOLO เห็นขวดใสเฉพาะเมื่อพื้นหลังมีสี/ลวดลาย; หน้าผนังขาวมองไม่เห็นเลย (หัวข้อ 4.7)</td></tr>
 <tr><td class="l">รู้ชนิดวัตถุ</td><td class="l">❌ ทุกอย่างเป็นจุด เว้นระยะเท่ากันหมด</td><td class="l">✅ เว้นระยะจากคนมากกว่า (social margin 0.25 m), ต่อยอดพฤติกรรมตาม class ได้</td></tr>
 <tr><td class="l">ความแม่นของระยะ</td><td class="l">✅ ระดับ cm ไม่ขึ้นกับการติดตั้งกล้อง</td><td class="l">⚠️ ถ้า LiDAR ไม่เห็น ระยะมาจากกล้อง ขึ้นกับ calibration มาก (ค่าเดาให้ระยะครึ่งเดียวของจริง); LiDAR ทะลุขวดใสไปโดนผนังหลังขวดทำให้ได้ระยะผนังแทน</td></tr>
-<tr><td class="l">ความน่าเชื่อถือ / false positive</td><td class="l">✅ ไม่มี "ของผี" จาก classifier; ผลซ้ำได้ (เวลา median 35–39 s)</td><td class="l">❌ YOLO ตรวจจับผิดหรือระยะผิด → สิ่งกีดขวางผี หุ่นหมุน/ค้าง (fusion ขวด 58.7 s vs 35.4 s, ค้าง 80 s)</td></tr>
+<tr><td class="l">ความน่าเชื่อถือ / false positive</td><td class="l">✅ ไม่มี phantom obstacle จาก classifier; ผลซ้ำได้ (เวลา median 35–39 s)</td><td class="l">❌ YOLO ตรวจจับผิดหรือระยะผิด → phantom obstacle หุ่นหมุน/ค้าง (fusion ขวด 58.7 s vs 35.4 s, ค้าง 80 s)</td></tr>
 <tr><td class="l">มุมมอง</td><td class="l">✅ 360°</td><td class="l">⚠️ กล้อง ~48° ด้านหน้าเท่านั้น คนที่เดินตัดอยู่ในภาพไม่ถึง 1 s</td></tr>
 <tr><td class="l">ทรัพยากร</td><td class="l">✅ เบา: scan 5 Hz</td><td class="l">❌ ภาพ 30 fps ผ่าน WiFi (ping ถึง 345 ms), YOLO ต้องใช้ GPU (CPU ได้ 2 Hz ระหว่างวิ่ง)</td></tr>
 <tr><td class="l">การติดตั้ง / ดูแล</td><td class="l">✅ ใช้ได้ทันที (แก้มุม LiDAR 1.8°)</td><td class="l">❌ ต้อง calibrate ตำแหน่ง/มุมกล้อง, ต้องจูน score, ตัวกรองพื้นหลัง, hold time</td></tr>
@@ -257,13 +257,13 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <p>Fusion มีความสามารถที่ LiDAR ไม่มี คือเห็นวัตถุใสและรู้ว่าวัตถุเป็นอะไร ซึ่งพิสูจน์ได้ใน simulation
 แต่บนหุ่นจริง ประโยชน์นั้นขึ้นกับ 3 เงื่อนไขที่ข้อมูลชี้ว่าเป็นจุดอ่อน: (1) <b>calibration</b> ของกล้อง,
 (2) <b>กำลังประมวลผล</b> ให้ YOLO ทันเวลา, (3) <b>ความแม่นของ detector</b> (false positive และขวดใสที่ระยะไกล)
-เมื่อเงื่อนไขไม่ครบ fusion เพิ่มสิ่งกีดขวางผีจนวิ่งช้ากว่า LiDAR อย่างเดียว ในสนามนี้ LiDAR อย่างเดียวจึงให้ผลดีกว่าในเชิงเวลาและความสม่ำเสมอ
+เมื่อเงื่อนไขไม่ครบ fusion เพิ่ม phantom obstacle จนวิ่งช้ากว่า LiDAR อย่างเดียว ในสนามนี้ LiDAR อย่างเดียวจึงให้ผลดีกว่าในเชิงเวลาและความสม่ำเสมอ
 ส่วน fusion เป็นทางเลือกที่จำเป็นเมื่อมีวัตถุที่ LiDAR มองไม่เห็นในเส้นทางจริง</p>
 
 <h2>6. สถานะและงานที่เหลือ</h2>
 <ul>
 <li>✅ เก็บข้อมูลครบ: LiDAR vs Fusion × (ขวด, คน ขวา→ซ้าย, คน ซ้าย→ขวา) อย่างละ 5 รอบ; Assignment 10 คน ซ้าย→ขวา (DWB, MPPI)</li>
-<li>✅ ปรับปรุง: YOLO บน GPU (2.4 → 23.5 Hz), calibrate กล้อง, ย้ายกล้องให้ตรงขึ้น (สิ่งกีดขวางผีที่ขอบขวาไม่พบอีกหลังย้าย)</li>
+<li>✅ ปรับปรุง: YOLO บน GPU (2.4 → 23.5 Hz), calibrate กล้อง, ย้ายกล้องให้ตรงขึ้น (phantom obstacle ที่ขอบขวาไม่พบอีกหลังย้าย)</li>
 <li>⚠️ รอบปรับปรุงมีเพียง 1 รอบ (ขวดใส, กล้องตำแหน่งเดิมที่ calibrate แล้ว) — ยังสรุปผลก่อน/หลังเชิงสถิติไม่ได้</li>
 <li>⏳ intrinsic calibration (focal length) ด้วย ArUco/checkerboard และตรวจระยะที่ขอบภาพ</li>
 <li>⏳ ตัวกรองพื้นหลังสำหรับขวดใสที่อยู่ใกล้ผนัง (<code style="white-space:nowrap">background_gap</code>)</li>
@@ -278,7 +278,7 @@ Fusion อ้อมผ่านห่าง +8.7 cm — แสดงว่า<b>
 <tr><td class="l">หุ่นไม่วิ่ง</td><td class="l">torque OFF; multicast PC→หุ่นหาย (/cmd_vel ไม่ถึง)</td><td class="l">/motor_power; FastDDS unicast ใน env.sh</td></tr>
 <tr><td class="l">fusion ไม่เห็นคน</td><td class="l">YOLO บน CPU 2 Hz</td><td class="l">GPU 23.5 Hz, ภาพ debug 5 fps</td></tr>
 <tr><td class="l">ระยะ/มุมจากกล้องผิด</td><td class="l">ค่าติดตั้งกล้องเดา, กล้องเยื้อง</td><td class="l">วัดจริง + เทียบจุด LiDAR บนผนัง</td></tr>
-<tr><td class="l">สิ่งกีดขวางผีด้านขวา</td><td class="l">YOLO "bottle" ที่ขอบขวาของภาพ (กล้องตำแหน่งเดิม)</td><td class="l">หลังย้ายกล้องไม่พบอีก</td></tr>
+<tr><td class="l">phantom obstacle ด้านขวา</td><td class="l">YOLO "bottle" ที่ขอบขวาของภาพ (กล้องตำแหน่งเดิม)</td><td class="l">หลังย้ายกล้องไม่พบอีก</td></tr>
 <tr><td class="l">ภาพเอียง 7° หลังย้ายกล้อง</td><td class="l">ขายึดกล้องเอียง</td><td class="l"><code style="white-space:nowrap">cam_roll</code> −0.125 จากความลาดขอบผนังในภาพ</td></tr>
 <tr><td class="l">YOLO ไม่เห็นขวดใสหน้าผนังขาว</td><td class="l">วัตถุใสไม่มี contrast กับพื้นหลัง</td><td class="l">ข้อจำกัด (บันทึกในรายงาน)</td></tr>
 <tr><td class="l">ระยะจากกล้องคลาดที่ขอบภาพ</td><td class="l">กรอบ YOLO ไม่ถึงก้นขวด, focal length เดา</td><td class="l">⏳ intrinsic calibration</td></tr>
@@ -761,9 +761,86 @@ python3 ~/Perception_Final/tools/check_robot.py --camera
 STEPS=&quot;3 4&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ขวา→ซ้าย
 STEPS=&quot;5 6&quot; ~/Perception_Final/tools/run_fusion.sh     # คนเดิน ซ้าย→ขวา
 </code></pre>
-<p>แต่ละ step = 5 รอบ (Enter เริ่มทีละรอบ, คนเดินเมื่อขึ้น <strong>GO</strong>); สคริปต์เปิด Nav2 (MPPI) + fusion (เฉพาะ step คู่)
-+ RViz + อัด bag เอง; ผลอยู่ที่ <code>results/fusion_&lt;วันเวลา&gt;/</code> และ <code>bags/fusion_&lt;วันเวลา&gt;/</code>
-ตัวเลือก: <code style="white-space:nowrap">RVIZ=false</code>, <code style="white-space:nowrap">RELAY=false</code></p>
+<p>แต่ละ step = 5 รอบ; สคริปต์เปิด Nav2 (MPPI) + fusion (เฉพาะ step คู่) + RViz + อัด bag เอง;
+ผลอยู่ที่ <code>results/fusion_&lt;วันเวลา&gt;/</code> และ <code>bags/fusion_&lt;วันเวลา&gt;/</code>; ตัวเลือก: <code style="white-space:nowrap">RVIZ=false</code>, <code style="white-space:nowrap">RELAY=false</code>, <code style="white-space:nowrap">N=10</code>, <code style="white-space:nowrap">MAP=...</code></p>
+<p><strong>เตรียมสนามแต่ละ step</strong></p>
+<table width="100%" border="1" cellpadding="3">
+<thead>
+<tr>
+<th>step</th>
+<th>โหมด</th>
+<th>กรณี</th>
+<th>กล้องบนหุ่น</th>
+<th>จัดสนาม / คนทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="l">1</td>
+<td class="l">LiDAR</td>
+<td class="l">ขวดใส</td>
+<td class="l"><strong>ปิด</strong></td>
+<td class="l">ขวดใสในขาแรก ห่างเทปจุดเริ่ม 1.20 m ห่างผนังขวา ~30 cm (อยู่บนแนวที่หุ่นวิ่ง); ไม่มีของอื่น</td>
+</tr>
+<tr>
+<td class="l">2</td>
+<td class="l">Fusion</td>
+<td class="l">ขวดใส</td>
+<td class="l"><strong>เปิด</strong></td>
+<td class="l">เหมือน step 1</td>
+</tr>
+<tr>
+<td class="l">3</td>
+<td class="l">LiDAR</td>
+<td class="l">คน ขวา→ซ้าย</td>
+<td class="l">ปิด</td>
+<td class="l">ไม่มีของวาง; คนยืนนอกทางด้าน<strong>ขวา</strong>ของหุ่นในขาที่สอง (~1.3–2 m หลังหัวมุม); ได้ยิน <strong>GO</strong> แล้วเดินข้ามด้วยความเร็วคงที่</td>
+</tr>
+<tr>
+<td class="l">4</td>
+<td class="l">Fusion</td>
+<td class="l">คน ขวา→ซ้าย</td>
+<td class="l">เปิด</td>
+<td class="l">เหมือน step 3</td>
+</tr>
+<tr>
+<td class="l">5</td>
+<td class="l">LiDAR</td>
+<td class="l">คน ซ้าย→ขวา</td>
+<td class="l">ปิด</td>
+<td class="l">เหมือน step 3 แต่คนยืนด้าน<strong>ซ้าย</strong></td>
+</tr>
+<tr>
+<td class="l">6</td>
+<td class="l">Fusion</td>
+<td class="l">คน ซ้าย→ขวา</td>
+<td class="l">เปิด</td>
+<td class="l">เหมือน step 5</td>
+</tr>
+</tbody>
+</table>
+<p>เปิด/ปิดกล้องที่หุ่น (terminal R2): เปิดด้วยคำสั่ง <code style="white-space:nowrap">v4l2_camera_node</code> ในขั้น 1, ปิดด้วย Ctrl+C;
+สคริปต์ตรวจกล้องให้เองก่อน step fusion (<code>check_robot.py --camera</code>)</p>
+<p><strong>ทำอะไรในแต่ละรอบ</strong> (สคริปต์ถามทีละขั้นใน terminal)</p>
+<ol>
+<li>สคริปต์แสดงวิธีจัดสนามของ step → จัดสนาม → <strong>Enter</strong> (หรือ <code style="white-space:nowrap">s</code> = ข้าม step)</li>
+<li>สคริปต์ตรวจหุ่น (<code style="white-space:nowrap">check_robot.py</code>) → เปิด Nav2 + fusion + อัด bag อัตโนมัติ</li>
+<li>
+<p>วางหุ่นบนเทปจุดเริ่ม หันไปตามทาง → <code>[run 1/5] Enter = start</code> (รอบแรกส่ง initial pose ให้เอง;
+   ถ้า AMCL ไม่ตรง ให้ใช้ 2D Pose Estimate ใน RViz แล้วกด <code style="white-space:nowrap">i</code>)</p>
+</li>
+<li>
+<p>หุ่นวิ่งเอง (กรณีคน: มีเสียงและคำว่า <strong>GO</strong> เมื่อหุ่นถึง 1.3 m ในขาที่สอง → คนเริ่มเดิน)</p>
+</li>
+<li>
+<p>จบรอบ สคริปต์แสดงผล → พิมพ์<strong>หมายเหตุ</strong> (เช่น "ชนขวด", "คนเดินช้า") หรือ Enter = ไม่มี; <code style="white-space:nowrap">x</code> = ทิ้งรอบนี้ (ไม่บันทึก แล้วทำรอบเดิมซ้ำ)
+   — สคริปต์เตือนให้ทิ้งเองถ้า <code style="white-space:nowrap">/odom</code> ช้าเกิน 0.5 s หรือหุ่นขยับไม่ถึง 0.5 m</p>
+</li>
+<li>
+<p><code>clear the field, Enter</code> → เก็บของ/คนออกจากทาง → Enter → หุ่นขับกลับจุดเริ่มเอง → กลับไปข้อ 3 จนครบ 5 รอบ</p>
+</li>
+<li>ครบ step สคริปต์ปิด Nav2 และ bag แล้วไป step ถัดไป; ทำต่อจากที่ค้าง: <code>SESSION=fusion_&lt;วันเวลา&gt; tools/run_fusion.sh &lt;step&gt;</code></li>
+</ol>
 <p><strong>สาธิตด้วยคำสั่งเดียว (ไม่ผ่านสคริปต์ทดลอง)</strong> — ใช้ค่าเดียวกับการทดลอง แล้วส่ง goal เองใน RViz ("2D Goal Pose"):</p>
 <pre style="font-size:7.0pt"><code class="language-bash">ros2 launch perception_final demo.launch.py                  # Camera-LiDAR fusion
 ros2 launch perception_final demo.launch.py fusion:=false    # LiDAR อย่างเดียว (ไว้เปรียบเทียบ)
@@ -860,7 +937,7 @@ tools/build_report_pdf.sh             # รายงาน PDF/DOCX (หน้�
 <tr><td class="l"><b>odom / odometry</b></td><td class="l">การประมาณการเคลื่อนที่จากล้อ (encoder)</td></tr>
 <tr><td class="l"><b>OpenCR</b></td><td class="l">บอร์ดควบคุมมอเตอร์และ IMU ของ TurtleBot3</td></tr>
 <tr><td class="l"><b>particle filter</b></td><td class="l">การประมาณตำแหน่งด้วยจุดเดาจำนวนมาก ให้น้ำหนักตามความเข้ากับข้อมูลเซนเซอร์ (หลักการของ AMCL)</td></tr>
-<tr><td class="l"><b>phantom obstacle</b></td><td class="l">สิ่งกีดขวางผี: ระบบคิดว่ามีสิ่งกีดขวาง แต่จริง ๆ ไม่มี</td></tr>
+<tr><td class="l"><b>phantom obstacle</b></td><td class="l">สิ่งกีดขวางที่ไม่มีอยู่จริงแต่ระบบใส่ลงใน costmap เกิดจากการตรวจจับผิด (false positive) หรือคำนวณตำแหน่งผิด ทำให้หุ่นหยุดหรือหลบโดยไม่จำเป็น</td></tr>
 <tr><td class="l"><b>PID</b></td><td class="l">controller แบบ Proportional-Integral-Derivative แก้ค่าผิดพลาดจากปัจจุบัน สะสม และอัตราการเปลี่ยน</td></tr>
 <tr><td class="l"><b>ping</b></td><td class="l">เวลาที่ข้อมูลไป-กลับระหว่างคอมกับหุ่น (ms) ใช้ดูความหน่วงของ WiFi</td></tr>
 <tr><td class="l"><b>pinhole model</b></td><td class="l">แบบจำลองกล้องรูเข็ม ใช้แปลงจุด 3D เป็นพิกเซล</td></tr>

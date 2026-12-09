@@ -17,7 +17,7 @@ table{max-width:100%}code{overflow-wrap:anywhere}
 <p>LiDAR 2D ของ TurtleBot3 วัดระยะแม่นแต่ <strong>ไม่รู้ว่าเป็นอะไร</strong> และ <strong>ยิงทะลุของใส</strong> (ขวดน้ำ) ส่วนกล้อง <strong>รู้ว่าเป็นอะไร/อยู่ทิศไหน</strong> แต่ <strong>ไม่รู้ระยะ</strong>
 package <code style="white-space:nowrap">perception_final</code> ใช้ <strong>YOLOv8n</strong> หาวัตถุในภาพ แล้วหาระยะด้วย <strong>จุด LiDAR ที่ตกในกรอบ</strong> (ถ้ามี) หรือ <strong>จุดที่วัตถุแตะพื้นในภาพ (ground-plane)</strong> (ถ้า LiDAR ไม่เห็น)
 จากนั้นแปลงเป็น <strong>LaserScan เสมือน <code style="white-space:nowrap">/fusion/scan</code></strong> ป้อนเข้า <strong>costmap layer แยก (<code style="white-space:nowrap">fusion_layer</code>)</strong> ของ Nav2 — Nav2 จึงหลบวัตถุที่ LiDAR มองไม่เห็นได้ โดยไม่ต้องแก้ Nav2 และเว้นระยะจาก <strong>คน</strong> มากกว่าสิ่งของ (+0.25 m)
-ผลจริง 5 รอบ/กรณี: fusion <strong>สำเร็จ 15/15</strong> (LiDAR 14/15) แต่ <strong>ช้ากว่า 13–23 s อย่างมีนัยสำคัญ</strong> เพราะ "สิ่งกีดขวางผี" จาก calibration กล้องและ YOLO บน CPU ช้า (2.4 Hz → ย้ายไป GPU ได้ 23.5 Hz)
+ผลจริง 5 รอบ/กรณี: fusion <strong>สำเร็จ 15/15</strong> (LiDAR 14/15) แต่ <strong>ช้ากว่า 13–23 s อย่างมีนัยสำคัญ</strong> เพราะ phantom obstacle จาก calibration กล้องและ YOLO บน CPU ช้า (2.4 Hz → ย้ายไป GPU ได้ 23.5 Hz)
 สรุป: fusion <strong>เพิ่มความสามารถ</strong> (เห็นของใส, รู้ชนิด) แต่ <strong>ขึ้นกับ calibration, กำลังประมวลผล และความแม่นของ detector</strong></p>
 </blockquote>
 <hr />
@@ -349,7 +349,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <ul>
 <li><strong>min_front คน ซ้าย→ขวา:</strong> fusion 0.169 vs LiDAR 0.224 m, <strong>p = 0.008</strong> → fusion เข้าใกล้คน <em>มากกว่า</em> (ผิดคาด) เพราะ YOLO บน CPU 2.4 Hz → 3 ใน 5 รอบ fusion <strong>ไม่ได้ detection ของคนเลย</strong> (คนผ่านมุมกล้อง 48° ใน &lt; 1 s)</li>
 <li>recovery: fusion มากกว่าแต่ไม่มีนัยสำคัญ</li>
-<li>รอบปรับปรุง (GPU + calibrate) 1 รอบ: 83 s — ค้างที่จุดเริ่ม ~80 s เพราะ "ขวด" ผีที่ขอบขวาของภาพ (~240 detection) → หลังย้ายกล้องไม่พบอีก</li>
+<li>รอบปรับปรุง (GPU + calibrate) 1 รอบ: 83 s — ค้างที่จุดเริ่ม ~80 s เพราะ phantom "bottle" ที่ขอบขวาของภาพ (~240 detection) → หลังย้ายกล้องไม่พบอีก</li>
 <li><strong>sim (Gazebo):</strong> LiDAR อย่างเดียวทับตำแหน่งขวด (−13 cm = ชน), fusion อ้อมห่าง +8.7 cm → หลักการใช้ได้เมื่อ calibration ถูก</li>
 <li><strong>การชน:</strong> ผู้ทดลองยืนยันไม่ชนในชุดขวดใส + คน ขวา→ซ้าย (ชุดอื่นไม่ได้บันทึก)</li>
 </ul>
@@ -394,7 +394,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 </tr>
 <tr>
 <td class="l">ความน่าเชื่อถือ</td>
-<td class="l">✅ ไม่มีของผี</td>
+<td class="l">✅ ไม่มี phantom obstacle</td>
 <td class="l">❌ false positive → ค้าง/หมุน (ช้ากว่า 13–23 s)</td>
 </tr>
 <tr>
@@ -462,7 +462,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <td class="l">วัดจริง 0.12 m + หามุมจากภาพ</td>
 </tr>
 <tr>
-<td class="l">ขวดผีขอบขวา</td>
+<td class="l">phantom "bottle" ที่ขอบขวาของภาพ</td>
 <td class="l">กล้องตำแหน่งเดิม/YOLO ผิด</td>
 <td class="l">ย้ายกล้อง → ไม่พบอีก</td>
 </tr>
@@ -498,7 +498,7 @@ p     = c + s·d ,   s = −c_z / d_z          จุดตัดพื้น z 
 <li><strong>+inf ใน virtual scan มีไว้ทำไม?</strong> — บอกว่า "มุมนี้ว่าง" → Nav2 ลบวัตถุเก่าที่ไม่อยู่แล้ว</li>
 <li><strong><code style="white-space:nowrap">raytrace_min_range</code> 0.6 ทำไม?</strong> — วัตถุใกล้มากหลุดมุมกล้องด้านล่าง → ถ้า clear จะลืมวัตถุตอนกำลังผ่าน</li>
 <li><strong>hold_time 0.4 s ทำไม?</strong> — YOLO หลุดบางเฟรม → กันวัตถุกระพริบหายจาก costmap</li>
-<li><strong>ทำไม fusion ช้ากว่า?</strong> — สิ่งกีดขวางผี (false positive + ระยะคลาด) → หุ่นค้าง/หมุนหลบตอนเริ่ม 15–40 s (เห็นในกราฟระยะ-เวลา) + YOLO ช้า</li>
+<li><strong>ทำไม fusion ช้ากว่า?</strong> — phantom obstacle (false positive + ระยะคลาด) → หุ่นค้าง/หมุนหลบตอนเริ่ม 15–40 s (เห็นในกราฟระยะ-เวลา) + YOLO ช้า</li>
 <li><strong>ทำไม fusion เข้าใกล้คนมากกว่าในกรณีซ้าย→ขวา?</strong> — YOLO 2.4 Hz บน CPU → 3/5 รอบไม่เห็นคนเลย → เท่ากับ LiDAR + ภาระเพิ่ม</li>
 <li><strong>calibrate ยังไง?</strong> — วัด x,y,z ด้วยไม้บรรทัด, หา pitch/yaw จากวัตถุที่รู้ตำแหน่ง/จุด LiDAR บนผนัง, roll จากความเอียงของขอบในภาพ; ดูผลใน <code style="white-space:nowrap">fusion_view_node</code></li>
 <li><strong>ระยะจากกล้องคลาดเท่าไร ทำไม?</strong> — Δd ≈ d²/h·Δθ: h 0.12 m ที่ 1 m มุมผิด 1° → 13–17 cm; 10 px → 30–40 cm</li>

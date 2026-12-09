@@ -15,8 +15,9 @@
 #   N=10 ~/Perception_Final/tools/run_fusion.sh
 #   SESSION=fusion_20261208_2000 ~/Perception_Final/tools/run_fusion.sh 3  # continue at step 3
 #
-# Robot: robot.launch.py AND the camera (v4l2_camera, 320x240, 10 fps) in EVERY step, so the
-# WiFi/CPU load is the same for both modes; only the use of the camera differs.
+# Robot: robot.launch.py in every step; the camera (v4l2_camera) ONLY in fusion steps (2, 4, 6).
+# (Planned: camera in every step for equal load; 8 Dec the 30 fps stream overloaded the Pi + WiFi,
+#  so LiDAR-only steps ran with the camera OFF - check_robot.py --camera is only used for fusion.)
 # Controller: MPPI (+ mppi_narrow.yaml), costmaps 2.5 cm (fine_costmap.yaml) in both modes.
 # Results: results/<SESSION>/mppi_lidar_* and mppi_fusion_*, bags: bags/<SESSION>/
 # ════════════════════════════════════════════════════════════════════════════
@@ -87,17 +88,18 @@ started: $(date '+%Y-%m-%d %H:%M'), git $(git -C "$ROOT" rev-parse --short HEAD)
 MPPI + mppi_narrow.yaml + fine_costmap.yaml (2.5 cm); fusion steps add fusion.launch.py + fusion_layer.yaml
 runs per step: $N, GO cue at $CUE m (crossing), relay: $RELAY
 EOT
-BOTTLE="Put the CLEAR alcohol bottle in leg 2 about 1 m after the corner, 12 cm from the
-corridor centre toward the INNER side (on the robot's usual line). No other obstacles.
-Camera ON (v4l2_camera on the robot) in every step."
-CROSS="No static obstacles. Person waits OUTSIDE the walk zone on the robot's RIGHT.
-At GO: walk straight across at a steady pace. Camera ON."
+BOTTLE="Put the CLEAR bottle in LEG 1, 1.20 m ahead of the start tape, ~30 cm from the RIGHT wall
+(on the robot's line). No other obstacles. Camera: OFF in LiDAR steps (odd), ON in fusion steps (even)."
+CROSS="No static obstacles. Person waits OUTSIDE the corridor on the robot's RIGHT in LEG 2
+(~1.3-2 m after the corner). At GO (beep, robot 1.3 m into leg 2): walk straight across at a steady pace.
+Camera: OFF in LiDAR steps (odd), ON in fusion steps (even)."
 run_step 1 lidar  static_bottle "$N" "$BOTTLE"
 run_step 2 fusion static_bottle "$N" "$BOTTLE"
 run_step 3 lidar  cross_rl      "$N" "$CROSS"
 run_step 4 fusion cross_rl      "$N" "$CROSS"
-CROSS_LR="No static obstacles. Person waits OUTSIDE the walk zone on the robot's LEFT.
-At GO: walk straight across (left -> right) at a steady pace."
+CROSS_LR="No static obstacles. Person waits OUTSIDE the corridor on the robot's LEFT in LEG 2
+(~1.3-2 m after the corner). At GO: walk straight across (left -> right) at a steady pace.
+Camera: OFF in LiDAR steps (odd), ON in fusion steps (even)."
 run_step 5 lidar  cross_lr      "$N" "$CROSS_LR"
 run_step 6 fusion cross_lr      "$N" "$CROSS_LR"
 banner "ALL DONE   results: $RES_DIR   bags: $BAG_DIR"
